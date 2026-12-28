@@ -1,0 +1,3118 @@
+{
+  "_about": "Single source for every external asset. tools/build.mjs embeds this file in the game and copies the sizes and budgets into tools/prep_for_threejs.py. Metres and degrees. Mount offsets are measured from the palm of the bone in the hand frame of a character with arms hanging: +z forward out of the fist, -y along the fingers, +x to the character's left.",
+  "NEGATIVE_PROMPT": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo",
+  "SHADING": {
+    "bands": 3,
+    "shadowTint": "#4A4F86",
+    "outlineHex": "#121218",
+    "outlineWidthM": 0.006,
+    "rimStrength": 0.55
+  },
+  "EXPORT_RULES": {
+    "weapon": "Length along +Z in Blender (+Y in three.js), tip up, cutting edge toward Blender -Y, origin at the palm center of the grip, all transforms applied.",
+    "character": "Faces Blender -Y, feet center at the origin, all transforms applied, metres.",
+    "floating": "Objects named FX_float_* bob and FX_spin_* rotate. Both are left out of the height measurement.",
+    "sway": "Bones named sway_* swing by physics.",
+    "compression": "Draco",
+    "yUp": true
+  },
+  "SHARED_CLIPS": "./assets/animations/humanoid_clips.glb",
+  "PROPORTION_DATA": {
+    "tall_male": {
+      "heightM": [
+        1.86,
+        1.95
+      ],
+      "headsTall": [
+        7.8,
+        8
+      ],
+      "shoulderToHeadWidth": [
+        2.1,
+        2.3
+      ],
+      "legFraction": [
+        0.51,
+        0.53
+      ],
+      "notes": "Lean waist, narrow angular jaw, slim almond eyes."
+    },
+    "adult_female": {
+      "heightM": [
+        1.66,
+        1.72
+      ],
+      "headsTall": [
+        7.4,
+        7.6
+      ],
+      "notes": "Poised athletic frame, refined oval-tapered jaw, sharp composed eyes that are not oversized."
+    },
+    "mentor_male": {
+      "heightM": [
+        1.76,
+        1.85
+      ],
+      "headsTall": [
+        7.6,
+        7.7
+      ],
+      "notes": "Grounded stance, broader ribcage, natural maturity lines."
+    },
+    "construct_tall": {
+      "heightM": [
+        1.94,
+        1.94
+      ],
+      "headsTall": [
+        8.2,
+        8.2
+      ],
+      "forearmScale": 1.12,
+      "notes": "Gaunt, narrower waist, slight forward slump."
+    },
+    "boss_male": {
+      "heightM": [
+        1.96,
+        2.02
+      ],
+      "headsTall": [
+        8,
+        8.2
+      ],
+      "shoulderToHeadWidth": [
+        2.3,
+        2.5
+      ],
+      "notes": "Wide coat or mantle silhouette."
+    },
+    "boss_female": {
+      "heightM": [
+        1.82,
+        1.82
+      ],
+      "headsTall": [
+        7.8,
+        7.8
+      ],
+      "notes": "Regal, sharp shoulder silhouette, sweeping cloak."
+    },
+    "boss_architect": {
+      "heightM": [
+        2.18,
+        2.18
+      ],
+      "headsTall": [
+        8.5,
+        8.5
+      ],
+      "notes": "Towering monochrome, symmetrical, elongated coat tails, floating ring halo."
+    }
+  },
+  "CHARACTER_DATA": {
+    "renji": {
+      "file": "./assets/models/renji.glb",
+      "name": "Renji Sato",
+      "role": "protagonist",
+      "gender": "male",
+      "age": 21,
+      "heightM": 1.88,
+      "proportion": "tall_male",
+      "triBudget": [
+        20000,
+        40000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#181A22",
+          "roughness": 0.62,
+          "metallic": 0
+        },
+        {
+          "part": "hair rim",
+          "hex": "#394058",
+          "roughness": 0.62,
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#2E3545",
+          "metallic": 0
+        },
+        {
+          "part": "eyes awakened glint",
+          "hex": "#C93A43",
+          "metallic": 0,
+          "emissive": true
+        },
+        {
+          "part": "tactical knit shirt",
+          "hex": "#1B1D24",
+          "roughness": 0.85,
+          "metallic": 0
+        },
+        {
+          "part": "hand wraps",
+          "hex": "#23252D",
+          "roughness": 0.9,
+          "metallic": 0
+        },
+        {
+          "part": "scarf",
+          "hex": "#9E1D28",
+          "roughness": 0.92,
+          "metallic": 0
+        },
+        {
+          "part": "scarf shadow",
+          "hex": "#5E1017",
+          "roughness": 0.92,
+          "metallic": 0
+        },
+        {
+          "part": "waist jacket crimson",
+          "hex": "#8E1B24",
+          "metallic": 0
+        },
+        {
+          "part": "waist jacket charcoal",
+          "hex": "#1F2129",
+          "metallic": 0
+        },
+        {
+          "part": "cargo trousers",
+          "hex": "#20232B",
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "part": "combat boots",
+          "hex": "#16171C",
+          "roughness": 0.48,
+          "metallic": 0
+        },
+        {
+          "part": "boot soles",
+          "hex": "#2A2C34",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "obsidian and charcoal": 70,
+        "crimson": 22,
+        "skin and steel": 8
+      },
+      "rim": "#394058",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#C93A43",
+          "intensity": 0.35
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "weapon grip",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "leftHand",
+          "use": "dual weapon and ward",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "Awakening aura",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Scarf tail, about 0.65 m, over the left back: name its bones sway_scarf_01, sway_scarf_02 and so on.",
+      "clips": [
+        "Idle",
+        "Run",
+        "Dash",
+        "Attack1",
+        "Attack2",
+        "Attack3",
+        "ParryStance",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man aged 21, tall lean athletic proportions, 7.8 to 8.0 heads tall, shoulders 2.1 to 2.3 times head width, long legs, lean waist, narrow angular jaw, slim almond eyes. Near-black #181A22 hair in layered medium-short ribbon locks, uneven parted bangs falling past the right brow, tapered nape. Ash-slate #2E3545 eyes. Obsidian #1B1D24 short-sleeve tactical knit shirt, fingerless charcoal #23252D hand wraps. Deep-crimson #9E1D28 ribbed knit scarf wrapped twice with one long tail over the left back. Cropped crimson #8E1B24 and charcoal #1F2129 jacket tied at the waist by its sleeves. Charcoal #20232B cargo trousers, dark leather #16171C combat boots with #2A2C34 soles. Color balance 70% obsidian and charcoal, 22% crimson, 8% skin and steel. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "akane": {
+      "file": "./assets/models/akane.glb",
+      "name": "Akane Shimizu",
+      "role": "ally",
+      "gender": "female",
+      "age": 21,
+      "heightM": 1.7,
+      "proportion": "adult_female",
+      "triBudget": [
+        20000,
+        40000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#6A1B27",
+          "roughness": 0.55,
+          "metallic": 0
+        },
+        {
+          "part": "hair mid",
+          "hex": "#8C2332",
+          "roughness": 0.55,
+          "metallic": 0
+        },
+        {
+          "part": "hair shadow",
+          "hex": "#3C0E16",
+          "roughness": 0.55,
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#2C6BC4",
+          "metallic": 0
+        },
+        {
+          "part": "collared shirt",
+          "hex": "#EAEAE6",
+          "roughness": 0.8,
+          "metallic": 0
+        },
+        {
+          "part": "necktie",
+          "hex": "#911F29",
+          "metallic": 0
+        },
+        {
+          "part": "blazer",
+          "hex": "#B6936B",
+          "roughness": 0.78,
+          "metallic": 0
+        },
+        {
+          "part": "blazer lining",
+          "hex": "#4A3A2B",
+          "roughness": 0.78,
+          "metallic": 0
+        },
+        {
+          "part": "pleated skirt",
+          "hex": "#22242C",
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "part": "opaque tights",
+          "hex": "#191A20",
+          "roughness": 0.88,
+          "metallic": 0
+        },
+        {
+          "part": "ankle boots",
+          "hex": "#15161A",
+          "roughness": 0.38,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "off-white and camel": 45,
+        "charcoal": 35,
+        "crimson": 20
+      },
+      "rim": "#8C2332",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "leftForearm",
+          "use": "floating crimson tactical needle ring",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "healing and shield ward ring",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Hair lengths and blazer hem: sway_hair_*, sway_blazer_*.",
+      "clips": [
+        "Idle",
+        "Run",
+        "Dash",
+        "Attack1",
+        "Attack2",
+        "Attack3",
+        "ParryStance",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult woman aged 21, poised athletic adult proportions, 7.4 to 7.6 heads tall, refined oval tapered jaw, sharp composed eyes that are not oversized. Long sleek dark-crimson #6A1B27 hair to the mid-back with #8C2332 mid tones and side-swept bangs. Cobalt #2C6BC4 eyes. Off-white #EAEAE6 collared shirt with folded cuffs, loose crimson #911F29 necktie. Tan-camel #B6936B blazer with #4A3A2B lining draped off the shoulders like a cape-coat. Charcoal #22242C pleated knee-length skirt, opaque black #191A20 tights, polished #15161A ankle boots. Color balance 45% off-white and camel, 35% charcoal, 20% crimson. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "riku": {
+      "file": "./assets/models/riku.glb",
+      "name": "Riku Takahashi",
+      "role": "ally",
+      "gender": "male",
+      "age": 22,
+      "heightM": 1.86,
+      "proportion": "tall_male",
+      "triBudget": [
+        20000,
+        40000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#EDEFF4",
+          "roughness": 0.6,
+          "metallic": 0
+        },
+        {
+          "part": "hair shade",
+          "hex": "#B8C1D1",
+          "roughness": 0.6,
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#35D4FF",
+          "metallic": 0,
+          "emissiveIntensity": 0.45
+        },
+        {
+          "part": "compression top",
+          "hex": "#171A21",
+          "roughness": 0.72,
+          "metallic": 0
+        },
+        {
+          "part": "wrist tape strip",
+          "hex": "#30E8FF",
+          "metallic": 0
+        },
+        {
+          "part": "utility belt",
+          "hex": "#1E1D21",
+          "metallic": 0
+        },
+        {
+          "part": "belt buckle",
+          "hex": "#4A505C",
+          "metallic": 0.85
+        },
+        {
+          "part": "martial trousers",
+          "hex": "#DDE1E8",
+          "roughness": 0.86,
+          "metallic": 0
+        },
+        {
+          "part": "trouser crease",
+          "hex": "#9BA4B5",
+          "roughness": 0.86,
+          "metallic": 0
+        },
+        {
+          "part": "sneakers dark",
+          "hex": "#20242E",
+          "roughness": 0.5,
+          "metallic": 0
+        },
+        {
+          "part": "sneakers light",
+          "hex": "#E6E8ED",
+          "roughness": 0.5,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "white and light gray": 52,
+        "black": 40,
+        "cyan": 8
+      },
+      "rim": "#35D4FF",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#35D4FF",
+          "intensity": 0.45
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "cyan kinetic surge punch emitter",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "leftHand",
+          "use": "cyan kinetic surge punch emitter",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": null,
+      "clips": [
+        "Idle",
+        "Run",
+        "Dash",
+        "Attack1",
+        "Attack2",
+        "Attack3",
+        "ParryStance",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man aged 22, tall lean athletic proportions, 7.8 to 8.0 heads tall, shoulders 2.1 to 2.3 times head width, long legs, lean waist, narrow angular jaw, slim almond eyes. Upward-swept spiky snow-white #EDEFF4 hair with #B8C1D1 shade. Electric-cyan #35D4FF eyes. Black #171A21 short-sleeve compression top with seam panels, black wrist tape with one cyan #30E8FF strip. Utility belt #1E1D21 with gunmetal #4A505C buckle. Wide-tapered off-white #DDE1E8 martial trousers with #9BA4B5 creases, #20242E and #E6E8ED sneakers. Color balance 52% white and light gray, 40% black, 8% cyan. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    }
+  },
+  "ENEMY_DATA": {
+    "drifter": {
+      "file": "./assets/models/drifter.glb",
+      "name": "Hollowed Drifter",
+      "tier": 1,
+      "role": "spirit construct",
+      "gender": "none",
+      "age": null,
+      "heightM": 1.94,
+      "proportion": "construct_tall",
+      "triBudget": [
+        12000,
+        25000
+      ],
+      "weapon": null,
+      "palette": [
+        {
+          "part": "cranial plate",
+          "hex": "#14121A",
+          "roughness": 0.68,
+          "metallic": 0
+        },
+        {
+          "part": "slit eyes",
+          "hex": "#8A4FFF",
+          "metallic": 0,
+          "emissiveIntensity": 1.2
+        },
+        {
+          "part": "inner musculature",
+          "hex": "#201B29",
+          "roughness": 0.85,
+          "metallic": 0
+        },
+        {
+          "part": "energy seams",
+          "hex": "#6132A8",
+          "metallic": 0,
+          "emissiveIntensity": 0.65
+        },
+        {
+          "part": "ink-cloth drapes",
+          "hex": "#1A1622",
+          "roughness": 0.92,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "obsidian and ash": 76,
+        "slate grooves": 16,
+        "violet": 8
+      },
+      "rim": "#6132A8",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#8A4FFF",
+          "intensity": 1.2
+        },
+        {
+          "match": "seam|energy",
+          "hex": "#6132A8",
+          "intensity": 0.65
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "Siphon Lunge trail",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "leftHand",
+          "use": "Siphon Lunge trail",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "hips",
+          "use": "Rift Spikes, projected to the floor",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "head",
+          "use": "eye flash telegraph",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Cloth drapes: sway_drape_*.",
+      "clips": [
+        "Idle",
+        "Run",
+        "Attack1",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, abstract obsidian spirit construct, not a person, gaunt elongated proportions, 8.2 heads tall, narrow waist, forearms 12 percent longer than human, slight forward slump. Smooth elongated featureless obsidian #14121A cranial plate with hairline fractures, no mouth and no nose, two narrow violet #8A4FFF slit eyes, swept-back ragged dark-smoke crest ribs. Rib-like armor ridges over charcoal #201B29 inner form, violet #6132A8 energy seams on sternum, clavicles, shoulders and forearms. Tattered ink-cloth #1A1622 drapes. Elongated obsidian forearms, stylized stone-claw hands, calves wrapped in dark fractured stone bands, pointed feet flat on the ground. Color balance 76% obsidian and ash, 16% slate grooves, 8% violet. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "warden": {
+      "file": "./assets/models/warden.glb",
+      "name": "Masked Warden",
+      "tier": 2,
+      "role": "elite",
+      "gender": "male",
+      "age": 32,
+      "heightM": 1.95,
+      "proportion": "tall_male",
+      "triBudget": [
+        12000,
+        25000
+      ],
+      "weapon": "warden_spear",
+      "palette": [
+        {
+          "part": "hood",
+          "hex": "#1B1D26",
+          "roughness": 0.9,
+          "metallic": 0
+        },
+        {
+          "part": "ceramic mask",
+          "hex": "#E5E2D9",
+          "roughness": 0.42,
+          "metallic": 0
+        },
+        {
+          "part": "amber eye slits",
+          "hex": "#FFA82E",
+          "metallic": 0,
+          "emissiveIntensity": 1.1
+        },
+        {
+          "part": "armored tunic",
+          "hex": "#1E202B",
+          "roughness": 0.82,
+          "metallic": 0
+        },
+        {
+          "part": "crimson piping",
+          "hex": "#A8242F",
+          "metallic": 0
+        },
+        {
+          "part": "iron pauldrons",
+          "hex": "#3D414A",
+          "roughness": 0.42,
+          "metallic": 0.82
+        },
+        {
+          "part": "bronze studs",
+          "hex": "#8A7045",
+          "metallic": 0.8
+        },
+        {
+          "part": "split coat tails",
+          "hex": "#191B24",
+          "metallic": 0
+        },
+        {
+          "part": "tail lining",
+          "hex": "#66151C",
+          "metallic": 0
+        },
+        {
+          "part": "bracers",
+          "hex": "#3B4049",
+          "metallic": 0
+        },
+        {
+          "part": "obi crimson",
+          "hex": "#7D1B24",
+          "metallic": 0
+        },
+        {
+          "part": "obi black",
+          "hex": "#1D1E24",
+          "metallic": 0
+        },
+        {
+          "part": "iron-shin boots",
+          "hex": "#17181E",
+          "roughness": 0.52,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "slate and charcoal": 64,
+        "iron": 18,
+        "crimson": 10,
+        "ceramic and amber": 8
+      },
+      "rim": "#FFA82E",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#FFA82E",
+          "intensity": 1.1
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "head",
+          "use": "Gaze of Paralysis",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "hips",
+          "use": "Cage of Chains",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "Cage of Chains",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "rightHand",
+          "use": "warden_spear.glb",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Split coat tails: sway_tail_L_*, sway_tail_R_*.",
+      "clips": [
+        "Idle",
+        "Run",
+        "Attack1",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, masked adult man aged 32, tall lean athletic proportions, 7.8 to 8.0 heads tall, shoulders 2.1 to 2.3 times head width, long legs, lean waist, narrow angular jaw, slim almond eyes. Dark-slate #1B1D26 hood over a pale bone-ceramic #E5E2D9 mask with asymmetrical charcoal ink markings and one vertical mark over the left brow, amber #FFA82E eye slits, high-collar wrap. Armored trench tunic #1E202B with crimson #A8242F piping, brushed-iron #3D414A pauldrons with bronze #8A7045 studs. Split knee-length coat tails #191B24 lined in #66151C, crossed leather chest straps with an iron sternum clasp, spectral chain-spindle at the back of the waist. Iron-leather #3B4049 bracers, crimson and black obi, tactical trousers, iron-shin #17181E boots. Color balance 64% slate and charcoal, 18% iron, 10% crimson, 8% ceramic and amber. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "captain": {
+      "file": "./assets/models/captain.glb",
+      "name": "White-Coat Captain",
+      "tier": 3,
+      "role": "elite",
+      "gender": "male",
+      "age": 29,
+      "heightM": 1.91,
+      "proportion": "tall_male",
+      "triBudget": [
+        12000,
+        25000
+      ],
+      "weapon": "kurosawa_katana",
+      "weaponAlternate": "nodachi",
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#1E2333",
+          "roughness": 0.52,
+          "metallic": 0
+        },
+        {
+          "part": "hair highlight",
+          "hex": "#43506E",
+          "roughness": 0.52,
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#5BA4C9",
+          "metallic": 0
+        },
+        {
+          "part": "officer coat",
+          "hex": "#ECEBE6",
+          "roughness": 0.78,
+          "metallic": 0
+        },
+        {
+          "part": "navy trim",
+          "hex": "#253046",
+          "metallic": 0
+        },
+        {
+          "part": "silver clasps",
+          "hex": "#B8C0CC",
+          "roughness": 0.26,
+          "metallic": 0.9
+        },
+        {
+          "part": "half-epaulette mantle",
+          "hex": "#232E44",
+          "metallic": 0
+        },
+        {
+          "part": "mantle trim",
+          "hex": "#AEB6C4",
+          "metallic": 0
+        },
+        {
+          "part": "sword belt",
+          "hex": "#1C1E24",
+          "metallic": 0
+        },
+        {
+          "part": "gloves",
+          "hex": "#22252E",
+          "roughness": 0.6,
+          "metallic": 0
+        },
+        {
+          "part": "trousers",
+          "hex": "#1C2230",
+          "roughness": 0.8,
+          "metallic": 0
+        },
+        {
+          "part": "officer boots",
+          "hex": "#15171D",
+          "roughness": 0.32,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "white": 55,
+        "navy and charcoal": 34,
+        "silver and skin": 11
+      },
+      "rim": "#5BA4C9",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "kurosawa_katana.glb or nodachi.glb",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "Mirror Step",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "head",
+          "use": "Executioner's Verdict",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "chest",
+          "use": "Executioner's Verdict",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Split coat tails: sway_tail_L_*, sway_tail_R_*.",
+      "clips": [
+        "Idle",
+        "Run",
+        "Attack1",
+        "ParryStance",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man aged 29, tall lean athletic proportions, 7.8 to 8.0 heads tall, shoulders 2.1 to 2.3 times head width, long legs, lean waist, narrow angular jaw, slim almond eyes. Slicked-back dark-indigo #1E2333 hair with #43506E highlights and one loose strand at the left temple, slate-cyan #5BA4C9 eyes. High-collar alabaster #ECEBE6 officer coat with navy #253046 trim, silver #B8C0CC clasps and split mid-thigh tails. Navy #232E44 half-epaulette mantle on the left shoulder trimmed in #AEB6C4, empty #1C1E24 belt with silver buckle. Charcoal #22252E gloves, navy #1C2230 trousers, polished #15171D officer boots. Color balance 55% white, 34% navy and charcoal, 11% silver and skin. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "kagero": {
+      "file": "./assets/models/kagero.glb",
+      "name": "Kagero, The Pale Arbiter",
+      "tier": "boss",
+      "arc": 1,
+      "role": "boss",
+      "district": "Kurosawa Ward",
+      "gender": "male",
+      "age": 30,
+      "heightM": 1.96,
+      "proportion": "boss_male",
+      "triBudget": [
+        25000,
+        45000
+      ],
+      "weapon": "nodachi",
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#F0F0F5",
+          "roughness": 0.56,
+          "metallic": 0
+        },
+        {
+          "part": "hair shade",
+          "hex": "#B4B8C4",
+          "roughness": 0.56,
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#D92838",
+          "metallic": 0,
+          "emissiveIntensity": 0.6,
+          "emissiveIntensityPhase2": 1.4
+        },
+        {
+          "part": "high-collar tunic",
+          "hex": "#17181E",
+          "roughness": 0.78,
+          "metallic": 0
+        },
+        {
+          "part": "haori overcoat",
+          "hex": "#EAE9EC",
+          "roughness": 0.8,
+          "metallic": 0
+        },
+        {
+          "part": "sleeve lining",
+          "hex": "#181920",
+          "metallic": 0
+        },
+        {
+          "part": "crimson trim",
+          "hex": "#9B1926",
+          "metallic": 0
+        },
+        {
+          "part": "obi charcoal",
+          "hex": "#22242C",
+          "metallic": 0
+        },
+        {
+          "part": "obi crimson",
+          "hex": "#8E1924",
+          "metallic": 0
+        },
+        {
+          "part": "wrist guards",
+          "hex": "#252730",
+          "metallic": 0.72
+        },
+        {
+          "part": "hakama trousers",
+          "hex": "#1B1C22",
+          "roughness": 0.84,
+          "metallic": 0
+        },
+        {
+          "part": "greave-boots",
+          "hex": "#14151A",
+          "roughness": 0.4,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "white": 48,
+        "obsidian": 34,
+        "crimson": 15,
+        "steel and brass": 3
+      },
+      "rim": "#D92838",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#D92838",
+          "intensity": 0.6,
+          "phase2": 1.4
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "nodachi.glb",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "3.5 s intro crimson-black aura and floating debris ring",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "head",
+          "use": "Sky-Split Reckoning, overhead",
+          "offset": [
+            0,
+            1.8,
+            0
+          ]
+        },
+        {
+          "bone": "hips",
+          "use": "matte-black and brass scabbard, authored as a separate accessory",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Mid-back hair and haori hem: sway_hair_*, sway_haori_*.",
+      "clips": [
+        "Idle",
+        "IntroAura",
+        "Run",
+        "Attack1",
+        "Attack2",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "introAuraSec": 3.5,
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 40,
+      "refPrompt": "Original character design, adult man aged 30, imposing adult proportions, 8.0 to 8.2 heads tall, shoulders 2.3 to 2.5 times head width, wide coat silhouette. Long stark-white #F0F0F5 hair to the mid-back with #B4B8C4 shade, parted bangs framing the left cheekbone, crimson #D92838 eyes. Obsidian #17181E high-collar tunic with silver-gray embroidery, knee-length white #EAE9EC haori overcoat with obsidian-lined wide sleeves and crimson #9B1926 trim, raised pale ash shoulder collar fins. Charcoal and crimson obi, wrist guards #252730 with crimson cords, pleated #1B1C22 hakama-style trousers, #14151A greave-boots. Color balance 48% white, 34% obsidian, 15% crimson, 3% steel and brass. Neutral standing A-pose, front view, arms abducted 40 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "soryu": {
+      "file": "./assets/models/soryu.glb",
+      "name": "Soryu, The Iron Banner",
+      "tier": "boss",
+      "arc": 2,
+      "role": "boss",
+      "district": "Shirono Sanctum",
+      "gender": "male",
+      "age": 34,
+      "heightM": 2,
+      "proportion": "boss_male",
+      "triBudget": [
+        25000,
+        45000
+      ],
+      "weapon": "soryu_banner_spear",
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#1E2129",
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#D99E38",
+          "metallic": 0
+        },
+        {
+          "part": "chest and clavicle plating",
+          "hex": "#3A3F4A",
+          "metallic": 0.86
+        },
+        {
+          "part": "alabaster tunic",
+          "hex": "#E6E4DD",
+          "metallic": 0
+        },
+        {
+          "part": "vermilion lacquer",
+          "hex": "#B8302A",
+          "metallic": 0
+        },
+        {
+          "part": "antique-gold crest",
+          "hex": "#A6894D",
+          "metallic": 0.85
+        },
+        {
+          "part": "banner cloak vermilion",
+          "hex": "#9A2520",
+          "metallic": 0
+        },
+        {
+          "part": "banner cloak ivory",
+          "hex": "#DFDCD2",
+          "metallic": 0
+        },
+        {
+          "part": "pleated trousers",
+          "hex": "#32353E",
+          "metallic": 0
+        },
+        {
+          "part": "trouser shade",
+          "hex": "#202229",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "gunmetal": 40,
+        "ivory and charcoal": 32,
+        "vermilion": 22,
+        "gold": 6
+      },
+      "rim": "#D99E38",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "soryu_banner_spear.glb",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "banner aura wave",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "leftHand",
+          "use": "shockwave",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Banner cloak from spine2: sway_cloak_*.",
+      "clips": [
+        "Idle",
+        "IntroAura",
+        "Run",
+        "Attack1",
+        "Attack2",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 40,
+      "refPrompt": "Original character design, adult man aged 34 with a squared jaw, imposing adult proportions, 8.0 to 8.2 heads tall, shoulders 2.3 to 2.5 times head width, wide coat silhouette. Charcoal-slate #1E2129 hair in a high tied warrior knot with loose bangs, amber-gold #D99E38 eyes. Gunmetal #3A3F4A chest and clavicle plating over an alabaster #E6E4DD tunic, vermilion #B8302A lacquer, antique-gold #A6894D crest, lamellar shoulder guards, vermilion #9A2520 and ivory #DFDCD2 banner cloak. Split tassets over pleated #32353E trousers, iron shin plates. Color balance 40% gunmetal, 32% ivory and charcoal, 22% vermilion, 6% gold. Neutral standing A-pose, front view, arms abducted 40 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "vespera": {
+      "file": "./assets/models/vespera.glb",
+      "name": "Vespera, The Hollow Crown",
+      "tier": "boss",
+      "arc": 3,
+      "role": "boss",
+      "district": "Ash Dunes",
+      "gender": "female",
+      "age": 29,
+      "heightM": 1.82,
+      "proportion": "boss_female",
+      "triBudget": [
+        25000,
+        45000
+      ],
+      "weapon": null,
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#DCDCE4",
+          "metallic": 0
+        },
+        {
+          "part": "hair shade",
+          "hex": "#9699A8",
+          "metallic": 0
+        },
+        {
+          "part": "broken crescent crown",
+          "hex": "#C4AA6D",
+          "metallic": 0.88
+        },
+        {
+          "part": "eyes",
+          "hex": "#A278FF",
+          "metallic": 0
+        },
+        {
+          "part": "coat-gown",
+          "hex": "#E9E5DC",
+          "metallic": 0
+        },
+        {
+          "part": "inner sleeves",
+          "hex": "#1C1B22",
+          "metallic": 0
+        },
+        {
+          "part": "hem embroidery",
+          "hex": "#B3985E",
+          "metallic": 0.7
+        },
+        {
+          "part": "fitted boots",
+          "hex": "#1D1C22",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "bone white": 58,
+        "obsidian": 27,
+        "tarnished gold": 10,
+        "violet": 5
+      },
+      "rim": "#A278FF",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#A278FF",
+          "intensity": 0.5
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "head",
+          "use": "crown shard emitter",
+          "offset": [
+            0,
+            0.08,
+            0
+          ]
+        },
+        {
+          "bone": "leftHand",
+          "use": "card-soul vortex orbit",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "rightHand",
+          "use": "card-soul vortex orbit",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Waist-length hair and split skirt panels: sway_hair_*, sway_skirt_*.",
+      "floating": "Crown hovers 0.08 m above the brow. Name the object FX_float_crown so it bobs and is left out of the height measurement.",
+      "clips": [
+        "Idle",
+        "IntroAura",
+        "Run",
+        "Attack1",
+        "Attack2",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 40,
+      "refPrompt": "Original character design, adult woman aged 29, regal adult proportions, 7.8 heads tall, sharp shoulders, sweeping cloak silhouette. Platinum-ash #DCDCE4 waist-length hair with #9699A8 shade, floating broken pale-gold #C4AA6D crescent crown hovering just above the brow, pale-violet #A278FF eyes. High-collared bone-white #E9E5DC desert-monastic coat-gown with obsidian #1C1B22 inner sleeves and tarnished gold #B3985E hem embroidery, billowing split skirt panels over tall dark fitted #1D1C22 boots. Modest full coverage. Neutral standing A-pose, front view, arms abducted 40 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "raizen": {
+      "file": "./assets/models/raizen.glb",
+      "name": "Raizen, The Severed King",
+      "tier": "boss",
+      "arc": 4,
+      "role": "boss",
+      "district": "Kurogane Spire",
+      "gender": "male",
+      "age": 36,
+      "heightM": 2.02,
+      "proportion": "boss_male",
+      "triBudget": [
+        25000,
+        45000
+      ],
+      "weapon": null,
+      "weaponNote": "Storm greatblade socket on rightHand. The specification names no greatblade file yet.",
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#262E40",
+          "metallic": 0
+        },
+        {
+          "part": "hair tips",
+          "hex": "#7BC8E6",
+          "metallic": 0
+        },
+        {
+          "part": "slit eyes",
+          "hex": "#FFE169",
+          "metallic": 0,
+          "emissiveIntensity": 0.6
+        },
+        {
+          "part": "storm-navy longcoat",
+          "hex": "#1B212E",
+          "metallic": 0
+        },
+        {
+          "part": "conduit seams",
+          "hex": "#3BAFFF",
+          "metallic": 0,
+          "emissiveIntensity": 0.75
+        },
+        {
+          "part": "shoulder coils",
+          "hex": "#424854",
+          "metallic": 0.88
+        },
+        {
+          "part": "chest straps",
+          "hex": "#17181D",
+          "metallic": 0
+        },
+        {
+          "part": "insulated boots",
+          "hex": "#15171C",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "storm navy": 62,
+        "gunmetal": 22,
+        "cyan-cobalt": 12,
+        "gold": 4
+      },
+      "rim": "#7BC8E6",
+      "glow": [
+        {
+          "match": "eye",
+          "hex": "#FFE169",
+          "intensity": 0.6
+        },
+        {
+          "match": "seam|conduit",
+          "hex": "#3BAFFF",
+          "intensity": 0.75
+        }
+      ],
+      "anchors": [
+        {
+          "bone": "spine2",
+          "use": "arc-lightning coil, left shoulder",
+          "offset": [
+            0.24,
+            0.12,
+            -0.06
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "arc-lightning coil, right shoulder",
+          "offset": [
+            -0.24,
+            0.12,
+            -0.06
+          ]
+        },
+        {
+          "bone": "rightHand",
+          "use": "storm greatblade socket",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Longcoat tails: sway_coat_*.",
+      "clips": [
+        "Idle",
+        "IntroAura",
+        "Run",
+        "Attack1",
+        "Attack2",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 40,
+      "refPrompt": "Original character design, adult man aged 36, imposing adult proportions, 8.0 to 8.2 heads tall, shoulders 2.3 to 2.5 times head width, wide coat silhouette. Wild swept-back steel-blue and charcoal #262E40 hair tipped in #7BC8E6, electric-gold #FFE169 slit eyes, healed pale line through one brow. Storm-navy #1B212E longcoat with glowing cyan-cobalt #3BAFFF conduit seams, gunmetal #424854 shoulder coils, dark chest straps, heavy insulated boots. Neutral standing A-pose, front view, arms abducted 40 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "architect": {
+      "file": "./assets/models/architect.glb",
+      "name": "The Nameless Architect",
+      "tier": "boss",
+      "arc": 5,
+      "role": "boss",
+      "district": "Fractured Dream",
+      "gender": "none",
+      "age": null,
+      "heightM": 2.18,
+      "proportion": "boss_architect",
+      "triBudget": [
+        25000,
+        45000
+      ],
+      "weapon": null,
+      "palette": [
+        {
+          "part": "porcelain head plate",
+          "hex": "#F2F2F4",
+          "roughness": 0.35,
+          "metallic": 0
+        },
+        {
+          "part": "overcoat obsidian half",
+          "hex": "#14151A",
+          "metallic": 0
+        },
+        {
+          "part": "overcoat chalk half",
+          "hex": "#EAEAF0",
+          "metallic": 0
+        },
+        {
+          "part": "silver drafting-grid inlays",
+          "hex": "#B4BAC4",
+          "metallic": 0.9
+        }
+      ],
+      "colorBalance": {
+        "obsidian": 47,
+        "chalk white": 47,
+        "silver": 6
+      },
+      "rim": "#EAEAF0",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "spine2",
+          "use": "rotating Veil Ring",
+          "offset": [
+            0,
+            0.1,
+            -0.35
+          ]
+        },
+        {
+          "bone": "rightHand",
+          "use": "monochrome beam emitter",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "leftHand",
+          "use": "monochrome beam emitter",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Coat tails: sway_tail_L_*, sway_tail_R_*.",
+      "floating": "Concentric Veil Ring Halo, about 1.5 m across, behind the shoulders. Name the object FX_spin_halo so it rotates and is left out of the height measurement.",
+      "clips": [
+        "Idle",
+        "IntroAura",
+        "Run",
+        "Attack1",
+        "Attack2",
+        "SkillCast",
+        "Hit",
+        "Death"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 40,
+      "refPrompt": "Original character design, ageless faceless construct, not a person, towering symmetrical proportions, 8.5 heads tall, elongated coat tails. Featureless alabaster porcelain #F2F2F4 head plate with one vertical ink-black and silver seam, no eyes, nose or mouth. Rotating concentric ring halo about 1.5 m across floating behind the shoulders. Ankle-length double-breasted overcoat split exactly down the center, half obsidian #14151A and half chalk-white #EAEAF0, silver #B4BAC4 drafting-grid inlays. Neutral standing A-pose, front view, arms abducted 40 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    }
+  },
+  "NPC_DATA": {
+    "kuroda": {
+      "file": "./assets/models/kuroda.glb",
+      "name": "Kuroda, Moss Shrine Mentor",
+      "role": "mentor",
+      "gender": "male",
+      "age": 48,
+      "heightM": 1.85,
+      "proportion": "mentor_male",
+      "triBudget": [
+        8000,
+        16000
+      ],
+      "palette": [
+        {
+          "part": "hair dark",
+          "hex": "#3E4148",
+          "metallic": 0
+        },
+        {
+          "part": "hair gray",
+          "hex": "#8A8D94",
+          "metallic": 0
+        },
+        {
+          "part": "eyes",
+          "hex": "#2A2D33",
+          "metallic": 0
+        },
+        {
+          "part": "field coat",
+          "hex": "#3A3C35",
+          "roughness": 0.9,
+          "metallic": 0
+        },
+        {
+          "part": "ribbed turtleneck",
+          "hex": "#222328",
+          "metallic": 0
+        },
+        {
+          "part": "satchel strap",
+          "hex": "#4A3528",
+          "roughness": 0.62,
+          "metallic": 0
+        },
+        {
+          "part": "forearm linen wrap",
+          "hex": "#C8C2B4",
+          "metallic": 0
+        },
+        {
+          "part": "canvas trousers",
+          "hex": "#25272C",
+          "roughness": 0.88,
+          "metallic": 0
+        },
+        {
+          "part": "boots",
+          "hex": "#26201B",
+          "roughness": 0.68,
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "olive and charcoal": 75,
+        "brown leather": 18,
+        "linen and gray hair": 7
+      },
+      "rim": "#8A8D94",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "gesture",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "spine2",
+          "use": "teaching aura",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": "Coat hem: sway_coat_*.",
+      "idleNote": "Slightly slouched, hands near the coat pockets.",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man aged 48, grounded mature adult proportions, 7.6 to 7.7 heads tall, broader ribcage, natural maturity lines. Messy salt-and-pepper #3E4148 and #8A8D94 hair brushed back, light stubble, faint healed diagonal mark across the left cheek and nose bridge, tired dark #2A2D33 eyes. Knee-length olive-charcoal #3A3C35 field coat over a ribbed #222328 turtleneck, brown leather #4A3528 satchel strap, pale linen #C8C2B4 wrap on the left forearm. Slate #25272C canvas trousers, dark-brown #26201B boots. Color balance 75% olive and charcoal, 18% brown leather, 7% linen and gray hair. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "ramen_vendor": {
+      "file": "./assets/models/ramen_vendor.glb",
+      "name": "Stall Keeper",
+      "role": "vendor",
+      "gender": "male",
+      "age": 45,
+      "heightM": 1.78,
+      "proportion": "mentor_male",
+      "triBudget": [
+        8000,
+        16000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#3A3B40",
+          "metallic": 0
+        },
+        {
+          "part": "headband",
+          "hex": "#23304A",
+          "metallic": 0
+        },
+        {
+          "part": "samue top",
+          "hex": "#1F2736",
+          "roughness": 0.86,
+          "metallic": 0
+        },
+        {
+          "part": "canvas apron",
+          "hex": "#2E3034",
+          "metallic": 0
+        },
+        {
+          "part": "pocket towel",
+          "hex": "#D8D6D0",
+          "metallic": 0
+        },
+        {
+          "part": "work trousers and clogs",
+          "hex": "#191B1E",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "navy": 50,
+        "charcoal": 40,
+        "towel and skin": 10
+      },
+      "rim": "#5A6B92",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "ladle gesture",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": null,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man aged 45, grounded mature adult proportions, 7.6 to 7.7 heads tall, broader ribcage, natural maturity lines. Short dark salt-and-pepper hair tied back under an indigo #23304A headband, warm weathered face with smile lines. Navy #1F2736 samue top with rolled sleeves, charcoal #2E3034 canvas apron, pocket towel #D8D6D0, dark work trousers and #191B1E clogs. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "pawnbroker": {
+      "file": "./assets/models/pawnbroker.glb",
+      "name": "Back-Alley Appraiser",
+      "role": "shop",
+      "gender": "male",
+      "age": 42,
+      "heightM": 1.76,
+      "proportion": "mentor_male",
+      "triBudget": [
+        8000,
+        16000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#2C2522",
+          "metallic": 0
+        },
+        {
+          "part": "round glasses",
+          "hex": "#555A66",
+          "metallic": 0.9
+        },
+        {
+          "part": "waistcoat",
+          "hex": "#262930",
+          "metallic": 0
+        },
+        {
+          "part": "rolled-sleeve shirt",
+          "hex": "#5C222D",
+          "metallic": 0
+        },
+        {
+          "part": "slacks",
+          "hex": "#1D1F25",
+          "metallic": 0
+        },
+        {
+          "part": "loafers",
+          "hex": "#16171B",
+          "metallic": 0
+        },
+        {
+          "part": "brass loupe cord",
+          "hex": "#9A7E4B",
+          "metallic": 0.8
+        }
+      ],
+      "colorBalance": {
+        "charcoal": 62,
+        "burgundy": 28,
+        "brass and skin": 10
+      },
+      "rim": "#9A7E4B",
+      "glow": [],
+      "anchors": [
+        {
+          "bone": "rightHand",
+          "use": "loupe inspection",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sway": null,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man aged 42, grounded mature adult proportions, 7.6 to 7.7 heads tall, broader ribcage, natural maturity lines. Neatly parted dark-brown #2C2522 hair, thin round gunmetal #555A66 glasses, sharp eyes. Charcoal #262930 waistcoat over a burgundy #5C222D shirt with rolled sleeves, #1D1F25 slacks, #16171B loafers, brass #9A7E4B loupe on a neck cord. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "civilian_m": {
+      "file": "./assets/models/civilian_m.glb",
+      "name": "Commuter",
+      "role": "ambient",
+      "gender": "male",
+      "age": [
+        21,
+        26
+      ],
+      "heightM": 1.78,
+      "proportion": "mentor_male",
+      "build": "lean",
+      "triBudget": [
+        8000,
+        16000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#282320",
+          "metallic": 0
+        },
+        {
+          "part": "trench commuter coat",
+          "hex": "#4B525E",
+          "metallic": 0
+        },
+        {
+          "part": "crew-neck",
+          "hex": "#7D828C",
+          "metallic": 0
+        },
+        {
+          "part": "trousers",
+          "hex": "#24262C",
+          "metallic": 0
+        },
+        {
+          "part": "messenger bag",
+          "hex": "#2B2A2C",
+          "metallic": 0
+        },
+        {
+          "part": "leather shoes",
+          "hex": "#1A1A1D",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "slate": 55,
+        "gray": 20,
+        "dark": 25
+      },
+      "rim": "#7D828C",
+      "glow": [],
+      "anchors": [],
+      "sway": null,
+      "idleNote": "Neutral, oblivious walk.",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult man in his mid twenties with a lean build, grounded mature adult proportions, 7.6 to 7.7 heads tall, broader ribcage, natural maturity lines. Dark-brown #282320 layered hair. Slate #4B525E trench commuter coat over a gray #7D828C crew-neck, dark trousers, messenger bag worn crosswise, leather shoes. Low saturation, unremarkable commuter. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "civilian_f": {
+      "file": "./assets/models/civilian_f.glb",
+      "name": "Commuter",
+      "role": "ambient",
+      "gender": "female",
+      "age": [
+        21,
+        26
+      ],
+      "heightM": 1.66,
+      "proportion": "adult_female",
+      "triBudget": [
+        8000,
+        16000
+      ],
+      "palette": [
+        {
+          "part": "hair",
+          "hex": "#352724",
+          "metallic": 0
+        },
+        {
+          "part": "cardigan",
+          "hex": "#B8AFA2",
+          "metallic": 0
+        },
+        {
+          "part": "top",
+          "hex": "#26282E",
+          "metallic": 0
+        },
+        {
+          "part": "wide-leg trousers",
+          "hex": "#232B3B",
+          "metallic": 0
+        },
+        {
+          "part": "loafers",
+          "hex": "#1B1B1F",
+          "metallic": 0
+        },
+        {
+          "part": "tote bag",
+          "hex": "#A79F92",
+          "metallic": 0
+        }
+      ],
+      "colorBalance": {
+        "oatmeal": 40,
+        "navy": 35,
+        "dark": 25
+      },
+      "rim": "#B8AFA2",
+      "glow": [],
+      "anchors": [],
+      "sway": null,
+      "idleNote": "Neutral, oblivious walk.",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": 35,
+      "refPrompt": "Original character design, adult woman in her mid twenties, poised athletic adult proportions, 7.4 to 7.6 heads tall, refined oval tapered jaw, sharp composed eyes that are not oversized. Dark chestnut #352724 bob. Oatmeal #B8AFA2 cardigan over a dark #26282E top, navy #232B3B wide-leg trousers, low dark loafers, tote bag on the right shoulder. Low saturation, unremarkable commuter. Neutral standing A-pose, front view, arms abducted 35 degrees from the torso, empty open hands with nothing held or worn at the hip, full body visible from head to toe with feet flat, clean 3-band anime cel shading with crisp panel lines, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom, no perspective tilt.",
+      "turnaroundSuffix": "Three-view orthographic turnaround sheet of the same character: front view, left profile, back view, matched height with thin horizontal alignment lines at crown, chin, shoulder, hip, knee and sole, identical outfit and colors in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    }
+  },
+  "WEAPON_DATA": {
+    "kurosawa_katana": {
+      "file": "./assets/weapons/kurosawa_katana.glb",
+      "name": "Kurosawa Katana",
+      "hands": 1,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "lengthM": 1.08,
+      "gripFromBaseM": 0.14,
+      "handleM": 0.28,
+      "trail": [
+        0.18,
+        0.94
+      ],
+      "palette": [
+        {
+          "part": "grip wrap",
+          "hex": "#21232B",
+          "metallic": 0
+        },
+        {
+          "part": "under-wrap",
+          "hex": "#C8C5BC",
+          "metallic": 0
+        },
+        {
+          "part": "rectangular tsuba",
+          "hex": "#2C3039",
+          "metallic": 0.8
+        },
+        {
+          "part": "tsuba inner ring",
+          "hex": "#A61C28",
+          "metallic": 0
+        },
+        {
+          "part": "blade",
+          "hex": "#8C95A6",
+          "roughness": 0.28,
+          "metallic": 0.9
+        },
+        {
+          "part": "blade bevel",
+          "hex": "#DCE4F0",
+          "roughness": 0.28,
+          "metallic": 0.9
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy katana prop, 1.08 m long with a 0.28 m handle, #21232B grip wrap over #C8C5BC under-wrap, rectangular iron #2C3039 guard with a crimson #A61C28 inner ring, blue-steel #8C95A6 blade with a bright #DCE4F0 bevel. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "nodachi": {
+      "file": "./assets/weapons/nodachi.glb",
+      "name": "Severing Nodachi",
+      "hands": 2,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "lengthM": 1.58,
+      "gripFromBaseM": 0.26,
+      "handleM": 0.42,
+      "trail": [
+        0.24,
+        1.32
+      ],
+      "palette": [
+        {
+          "part": "blade spine",
+          "hex": "#262933",
+          "metallic": 0.85
+        },
+        {
+          "part": "crimson edge channel",
+          "hex": "#B82230",
+          "metallic": 0,
+          "emissiveIntensity": 0.35
+        },
+        {
+          "part": "pommel ring",
+          "hex": "#7A6238",
+          "metallic": 0.8
+        }
+      ],
+      "glow": [
+        {
+          "match": "edge|channel",
+          "hex": "#B82230",
+          "intensity": 0.35
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy two-handed nodachi prop, 1.58 m long with a 0.42 m grip, dark #262933 blade spine, crimson #B82230 edge channel, dark-brass pommel ring. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "ashen_staff": {
+      "file": "./assets/weapons/ashen_staff.glb",
+      "name": "Ashen Spirit Staff",
+      "hands": 2,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "lengthM": 1.82,
+      "gripFromBaseM": 0.95,
+      "trail": [
+        0.3,
+        0.87
+      ],
+      "palette": [
+        {
+          "part": "charred-ash wood",
+          "hex": "#2E2824",
+          "roughness": 0.78,
+          "metallic": 0
+        },
+        {
+          "part": "aged-bronze ferrules",
+          "hex": "#8F7448",
+          "metallic": 0.8
+        },
+        {
+          "part": "suspended crystal",
+          "hex": "#4FA8FF",
+          "metallic": 0,
+          "emissiveIntensity": 0.8
+        }
+      ],
+      "glow": [
+        {
+          "match": "crystal",
+          "hex": "#4FA8FF",
+          "intensity": 0.8
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy staff prop, 1.82 m long, charred-ash #2E2824 wood, aged-bronze #8F7448 ferrules, twin crescent prongs at the top framing a suspended cobalt-violet #4FA8FF crystal octahedron. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "iron_wraps": {
+      "file": "./assets/weapons/iron_wraps_R.glb",
+      "name": "Iron Wraps",
+      "hands": 2,
+      "dual": true,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": 1,
+      "left": {
+        "file": "./assets/weapons/iron_wraps_L.glb",
+        "bone": "leftHand",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "lengthM": 0.3,
+      "gripFromBaseM": 0.19,
+      "trail": [
+        0.02,
+        0.11
+      ],
+      "palette": [
+        {
+          "part": "wraps",
+          "hex": "#23262E",
+          "metallic": 0
+        },
+        {
+          "part": "straps",
+          "hex": "#191A1F",
+          "metallic": 0
+        },
+        {
+          "part": "knuckle plates",
+          "hex": "#4A505C",
+          "metallic": 0.85
+        },
+        {
+          "part": "cyan seams",
+          "hex": "#2BD9FF",
+          "metallic": 0,
+          "emissiveIntensity": 0.8
+        }
+      ],
+      "glow": [
+        {
+          "match": "seam",
+          "hex": "#2BD9FF",
+          "intensity": 0.8
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy right-hand gauntlet wrap prop, 0.30 m long, open and empty inside, #23262E wraps, #191A1F straps, gunmetal #4A505C knuckle plates at the top, glowing cyan #2BD9FF seams. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "warden_spear": {
+      "file": "./assets/weapons/warden_spear.glb",
+      "name": "Warden Naginata",
+      "hands": 2,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "lengthM": 2.05,
+      "gripFromBaseM": 0.85,
+      "bladeM": 0.53,
+      "trail": [
+        0.67,
+        1.2
+      ],
+      "palette": [
+        {
+          "part": "walnut-black shaft",
+          "hex": "#1E1C1A",
+          "metallic": 0
+        },
+        {
+          "part": "iron collars",
+          "hex": "#3B3E47",
+          "metallic": 0.8
+        },
+        {
+          "part": "curved blade",
+          "hex": "#8F96A3",
+          "metallic": 0.9
+        },
+        {
+          "part": "torn pennant",
+          "hex": "#7E1822",
+          "metallic": 0
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy naginata prop, 2.05 m long, walnut-black #1E1C1A shaft, iron #3B3E47 collars, 0.53 m curved #8F96A3 blade, small torn crimson #7E1822 pennant below the blade. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "soryu_banner_spear": {
+      "file": "./assets/weapons/soryu_banner_spear.glb",
+      "name": "Iron Banner Spear",
+      "hands": 2,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "lengthM": 2.35,
+      "gripFromBaseM": 1,
+      "trail": [
+        0.95,
+        1.35
+      ],
+      "palette": [
+        {
+          "part": "shaft",
+          "hex": "#323640",
+          "metallic": 0.6
+        },
+        {
+          "part": "antique-gold guard",
+          "hex": "#A6894D",
+          "metallic": 0.85
+        },
+        {
+          "part": "banner vermilion",
+          "hex": "#9A2520",
+          "metallic": 0
+        },
+        {
+          "part": "banner ivory",
+          "hex": "#DFDCD2",
+          "metallic": 0
+        }
+      ],
+      "sway": "Banner: sway_banner_*.",
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy banner spear prop, 2.35 m long, #323640 shaft, flared spearhead with an antique-gold #A6894D guard, weathered vermilion #9A2520 and ivory #DFDCD2 banner hanging below the head. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "reaper_scythe": {
+      "file": "./assets/weapons/reaper_scythe.glb",
+      "name": "Reaper Scythe",
+      "hands": 2,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "lengthM": 2,
+      "gripFromBaseM": 0.8,
+      "bladeArcM": 0.92,
+      "trail": [
+        0.7,
+        1.2
+      ],
+      "palette": [
+        {
+          "part": "obsidian rod",
+          "hex": "#1B1E26",
+          "metallic": 0
+        },
+        {
+          "part": "bronze and iron clamp",
+          "hex": "#7D6A48",
+          "metallic": 0.8
+        },
+        {
+          "part": "crescent blade crimson",
+          "hex": "#A11D29",
+          "metallic": 0
+        },
+        {
+          "part": "crescent blade edge",
+          "hex": "#D8DCE6",
+          "metallic": 0.9
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy scythe prop, 2.00 m obsidian #1B1E26 rod, bronze and iron clamp, crescent blade with a 0.92 m arc in crimson #A11D29 with a pale #D8DCE6 edge. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "twin_daggers": {
+      "file": "./assets/weapons/twin_dagger_R.glb",
+      "name": "Twin Daggers",
+      "hands": 2,
+      "dual": true,
+      "reverseGrip": true,
+      "bone": "rightHand",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": 1,
+      "left": {
+        "file": "./assets/weapons/twin_dagger_L.glb",
+        "bone": "leftHand",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 1
+      },
+      "lengthM": 0.44,
+      "gripFromBaseM": 0.07,
+      "trail": [
+        0.08,
+        0.37
+      ],
+      "palette": [
+        {
+          "part": "obsidian spine",
+          "hex": "#1B1D24",
+          "metallic": 0
+        },
+        {
+          "part": "brushed steel blade",
+          "hex": "#A9B0BD",
+          "metallic": 0.9
+        },
+        {
+          "part": "cord tassel",
+          "hex": "#A61C28",
+          "metallic": 0
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Stylized fantasy tanto dagger prop, 0.44 m long, obsidian spine, brushed steel blade, crimson cord tassel at the pommel. One isolated prop, perfectly vertical, tip pointing up, orthographic front view, full length visible with margin at both ends, no hands, no skin, no stand, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    }
+  },
+  "ACCESSORY_DATA": {
+    "crimson_scarf": {
+      "file": "./assets/accessories/crimson_scarf.glb",
+      "name": "Crimson Scarf",
+      "bone": "neck",
+      "position": [
+        0,
+        0.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 0.8,
+      "sizeAxis": "z",
+      "sizeSource": "derived",
+      "origin": "neck center",
+      "palette": [
+        {
+          "part": "ribbed knit",
+          "hex": "#9E1D28",
+          "roughness": 0.92,
+          "metallic": 0
+        }
+      ],
+      "sway": "Tail: sway_scarf_*.",
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Deep-crimson #9E1D28 ribbed knit scarf wrapped twice into a hollow loop with one long hanging tail. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "waist_jacket": {
+      "file": "./assets/accessories/waist_jacket.glb",
+      "name": "Tied Waist Jacket",
+      "bone": "hips",
+      "position": [
+        0,
+        0.06,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 0.34,
+      "sizeAxis": "x",
+      "sizeSource": "derived",
+      "waistCircumferenceM": [
+        0.8,
+        0.88
+      ],
+      "origin": "waist loop center",
+      "palette": [
+        {
+          "part": "crimson panels",
+          "hex": "#8E1B24",
+          "metallic": 0
+        },
+        {
+          "part": "charcoal panels",
+          "hex": "#1F2129",
+          "metallic": 0
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Cropped crimson #8E1B24 and charcoal #1F2129 jacket tied by its sleeves into a hollow waist loop, 0.80 to 0.88 m around, back panel hanging down. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "hollow_mask": {
+      "file": "./assets/accessories/hollow_mask.glb",
+      "name": "Hollow Mask",
+      "bone": "head",
+      "position": [
+        0,
+        0.07,
+        0.11
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 0.24,
+      "sizeAxis": "z",
+      "sizeSource": "derived",
+      "origin": "nose bridge",
+      "palette": [
+        {
+          "part": "bone ceramic",
+          "hex": "#E5E2D9",
+          "roughness": 0.42,
+          "metallic": 0
+        },
+        {
+          "part": "ink lines",
+          "hex": "#22232A",
+          "metallic": 0
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Pale bone-ceramic #E5E2D9 face mask with charcoal ink lines, hollow back, narrow eye openings. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "tattered_coat": {
+      "file": "./assets/accessories/tattered_coat.glb",
+      "name": "Warden's Tattered Coat",
+      "bone": "spine2",
+      "position": [
+        0,
+        0.12,
+        -0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 1.05,
+      "sizeAxis": "z",
+      "sizeSource": "derived",
+      "origin": "collar center",
+      "palette": [
+        {
+          "part": "coat",
+          "hex": "#1E202B",
+          "metallic": 0
+        },
+        {
+          "part": "crimson clasp",
+          "hex": "#A8242F",
+          "metallic": 0
+        }
+      ],
+      "sway": "Hem: sway_coat_*.",
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Long tattered dark-slate #1E202B coat worn as an open cape, frayed hem, crimson clasp at the collar, hollow inside. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "shrine_bell": {
+      "file": "./assets/accessories/shrine_bell.glb",
+      "name": "Cracked Shrine Bell",
+      "bone": "hips",
+      "position": [
+        -0.17,
+        -0.02,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 0.09,
+      "sizeAxis": "z",
+      "sizeSource": "spec",
+      "origin": "cord loop",
+      "palette": [
+        {
+          "part": "cracked aged brass",
+          "hex": "#9A7E4B",
+          "roughness": 0.5,
+          "metallic": 0.8
+        },
+        {
+          "part": "red and white cord",
+          "hex": "#A61C28",
+          "metallic": 0
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Small cracked aged-brass #9A7E4B shrine bell, 0.09 m, hanging from a red and white cord loop. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "iron_seal": {
+      "file": "./assets/accessories/iron_seal.glb",
+      "name": "Iron Seal",
+      "bone": "rightHand",
+      "position": [
+        0,
+        -0.085,
+        0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 0.028,
+      "sizeAxis": "z",
+      "sizeSource": "derived",
+      "origin": "ring center",
+      "palette": [
+        {
+          "part": "iron",
+          "hex": "#3B404C",
+          "roughness": 0.5,
+          "metallic": 0.85
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Heavy iron #3B404C signet ring with an engraved flat seal face. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    },
+    "kagero_broken_blade": {
+      "file": "./assets/accessories/kagero_broken_blade.glb",
+      "name": "Kagero's Broken Blade",
+      "bone": "hips",
+      "position": [
+        0.17,
+        -0.02,
+        0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "sizeM": 0.18,
+      "sizeAxis": "z",
+      "sizeSource": "spec",
+      "origin": "cord loop",
+      "palette": [
+        {
+          "part": "blade shard",
+          "hex": "#262933",
+          "metallic": 0.85
+        },
+        {
+          "part": "crimson cord",
+          "hex": "#9B1926",
+          "metallic": 0
+        }
+      ],
+      "triBudget": [
+        1200,
+        4500
+      ],
+      "textureSize": [
+        1024,
+        2048
+      ],
+      "aPoseArmAngleDeg": null,
+      "refPrompt": "Snapped dark #262933 blade shard charm, 0.18 m, dulled edges, tied with a crimson cord loop. One isolated prop, upright orthographic front view, hollow and empty, no body, no skin, no mannequin, full object visible with margin on every side, clean 3-band anime cel shading, flat even lighting, seamless light-gray #DCDFE3 backdrop, no cast shadow, no bloom.",
+      "turnaroundSuffix": "Three-view orthographic sheet of the same prop: front view, left profile, back view, matched height with thin horizontal alignment lines at base, grip and tip, identical materials in every view, same flat even lighting, seamless light-gray #DCDFE3 backdrop.",
+      "negativePrompt": "chibi, child, teen, big head, oversized round eyes, dynamic pose, tilted camera, holding weapon, scabbard attached, background scenery, floor shadows, bloom glare, cropped feet, cropped head, severed hand, gore, blood, watermark, text, logo"
+    }
+  },
+  "ENVIRONMENT_DATA": {
+    "kurosawa": {
+      "name": "Kurosawa Ward",
+      "file": "./assets/environments/kurosawa_ward.glb",
+      "hdri": "./assets/hdri/night_city.hdr",
+      "scale": 1,
+      "yaw": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "groundY": 0,
+      "light": 1,
+      "sky": 1,
+      "wet": 1,
+      "colliderPrefixes": [
+        "COL_",
+        "Wall_"
+      ],
+      "markers": [
+        "MARK_spawn",
+        "MARK_boss",
+        "MARK_akane",
+        "MARK_riku",
+        "MARK_kuroda",
+        "MARK_broker",
+        "MARK_vendor",
+        "MARK_ramen",
+        "MARK_plaza",
+        "MARK_gate"
+      ],
+      "contents": [
+        "rain-slicked college street",
+        "ramen nook",
+        "moss shrine courtyard",
+        "pawnbroker storefront",
+        "circular combat plaza"
+      ],
+      "palette": [
+        {
+          "part": "wet asphalt",
+          "hex": "#1C1F28"
+        },
+        {
+          "part": "moss",
+          "hex": "#3E4A34"
+        },
+        {
+          "part": "warm shop light",
+          "hex": "#FFB46A"
+        },
+        {
+          "part": "cool night fill",
+          "hex": "#7284C8"
+        }
+      ],
+      "refPrompt": "Original stylized anime night district: rain-slicked college street with a ramen nook, a moss shrine courtyard, a pawnbroker storefront and one wide circular combat plaza at the north end, open sight lines, clean cel-shaded materials, no people, no readable signs.",
+      "negativePrompt": "people, vehicles blocking the plaza, watermark, text, logo, gore, blood"
+    },
+    "shirono": {
+      "name": "Shirono Sanctum",
+      "file": "./assets/environments/shirono_sanctum.glb",
+      "hdri": "./assets/hdri/sanctum_sky.hdr",
+      "scale": 1,
+      "yaw": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "groundY": 0,
+      "light": 1,
+      "sky": 1,
+      "colliderPrefixes": [
+        "COL_",
+        "Wall_"
+      ],
+      "markers": [
+        "MARK_spawn",
+        "MARK_boss",
+        "MARK_rikuS",
+        "MARK_akaneS",
+        "MARK_isori",
+        "MARK_back",
+        "MARK_tea",
+        "MARK_court",
+        "MARK_ash"
+      ],
+      "contents": [
+        "chalk-white feudal plaster courtyard",
+        "vermilion arched bridge",
+        "timber eaves",
+        "lantern posts",
+        "boss arena"
+      ],
+      "palette": [
+        {
+          "part": "chalk plaster",
+          "hex": "#E9E5DC"
+        },
+        {
+          "part": "vermilion lacquer",
+          "hex": "#B8302A"
+        },
+        {
+          "part": "dark timber",
+          "hex": "#3A2E28"
+        },
+        {
+          "part": "lantern glow",
+          "hex": "#FFD9A0"
+        }
+      ],
+      "refPrompt": "Original stylized anime feudal sanctum: chalk-white plaster courtyard, vermilion arched bridge, dark timber eaves, lantern posts and one wide flat boss arena, soft late daylight, clean cel-shaded materials, no people, no readable signs.",
+      "negativePrompt": "people, vehicles, watermark, text, logo, gore, blood"
+    },
+    "ash": {
+      "name": "The Ash Dunes",
+      "file": "./assets/environments/ash_dunes.glb",
+      "hdri": "./assets/hdri/dune_sky.hdr",
+      "scale": 1,
+      "yaw": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "groundY": 0,
+      "light": 1,
+      "sky": 1,
+      "colliderPrefixes": [
+        "COL_",
+        "Wall_"
+      ],
+      "markers": [
+        "MARK_spawn",
+        "MARK_boss",
+        "MARK_back",
+        "MARK_kurogane"
+      ],
+      "contents": [
+        "pale quartz dunes",
+        "colossal white pillars",
+        "a field of dumped weapons",
+        "salvagers' camp",
+        "ring of broken columns",
+        "the seat of the Hollow Crown"
+      ],
+      "palette": [
+        {
+          "part": "quartz sand",
+          "hex": "#B9B5C2"
+        },
+        {
+          "part": "pillar marble",
+          "hex": "#DAD6D8"
+        },
+        {
+          "part": "moonlight",
+          "hex": "#B9C8FF"
+        },
+        {
+          "part": "camp fire",
+          "hex": "#FFB46A"
+        }
+      ],
+      "refPrompt": "Original stylized anime moonlit desert: pale quartz dunes, colossal white fluted pillars, thousands of weapons standing in the sand, one wide flat ring of broken columns, clean cel-shaded materials, no people, no readable signs.",
+      "negativePrompt": "people, vehicles, watermark, text, logo, gore, blood"
+    },
+    "kurogane": {
+      "name": "Kurogane Spire",
+      "file": "./assets/environments/kurogane_spire.glb",
+      "hdri": "./assets/hdri/storm_sky.hdr",
+      "scale": 1,
+      "yaw": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "groundY": 0,
+      "light": 1,
+      "sky": 1,
+      "wet": 0.8,
+      "colliderPrefixes": [
+        "COL_",
+        "Wall_"
+      ],
+      "markers": [
+        "MARK_spawn",
+        "MARK_boss",
+        "MARK_back",
+        "MARK_dream"
+      ],
+      "contents": [
+        "gutted steel skyscraper floor",
+        "torn girders and glazing",
+        "live conduits in the deck",
+        "capacitor coils",
+        "the great coil",
+        "ruined towers beyond"
+      ],
+      "palette": [
+        {
+          "part": "deck plate",
+          "hex": "#4A5364"
+        },
+        {
+          "part": "girder",
+          "hex": "#3C4656"
+        },
+        {
+          "part": "live conduit",
+          "hex": "#4FD8FF"
+        },
+        {
+          "part": "copper winding",
+          "hex": "#A8663C"
+        }
+      ],
+      "refPrompt": "Original stylized anime ruined steel skyscraper interior in a thunderstorm: riveted deck, torn girders, glowing cyan conduits, tall copper capacitor coils, one wide flat ring, clean cel-shaded materials, no people, no readable signs.",
+      "negativePrompt": "people, vehicles, watermark, text, logo, gore, blood"
+    },
+    "dream": {
+      "name": "The Fractured Dream",
+      "file": "./assets/environments/fractured_dream.glb",
+      "hdri": "./assets/hdri/ink_sky.hdr",
+      "scale": 1,
+      "yaw": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "groundY": 0,
+      "light": 1,
+      "sky": 1,
+      "colliderPrefixes": [
+        "COL_",
+        "Wall_"
+      ],
+      "markers": [
+        "MARK_spawn",
+        "MARK_boss",
+        "MARK_back"
+      ],
+      "contents": [
+        "paper-white square",
+        "ink pools",
+        "drawn facades",
+        "a second city hanging upside down",
+        "one red thread",
+        "clock-face ring"
+      ],
+      "palette": [
+        {
+          "part": "paper",
+          "hex": "#EDEBE4"
+        },
+        {
+          "part": "ink",
+          "hex": "#0E0E11"
+        },
+        {
+          "part": "thread",
+          "hex": "#C2202E"
+        }
+      ],
+      "refPrompt": "Original stylized monochrome ink-drawn city square: paper-white ground, black ink pools, hand-drawn window facades, a second city hanging upside down from the sky, a single red thread, clean cel-shaded materials, no people, no readable signs.",
+      "negativePrompt": "people, vehicles, watermark, text, logo, gore, blood"
+    },
+    "effect_gate_ring": {
+      "name": "District Gate Frame",
+      "file": "./assets/environments/effect_gate_ring.glb",
+      "hdri": null,
+      "optional": true,
+      "usedBy": "the gate from District 1 to District 2",
+      "scale": 1,
+      "yaw": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "groundY": 0,
+      "palette": [
+        {
+          "part": "weathered stone",
+          "hex": "#6E7079"
+        },
+        {
+          "part": "iron bands",
+          "hex": "#3B3E47"
+        }
+      ],
+      "refPrompt": "Original stone-and-iron torii gate frame prop, open center about 4.4 m wide and 4 m high, standing upright, flat even lighting, seamless light-gray #DCDFE3 backdrop, no portal effect inside.",
+      "negativePrompt": "people, watermark, text, logo"
+    }
+  }
+}
