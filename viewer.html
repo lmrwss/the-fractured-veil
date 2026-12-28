@@ -26,7 +26,7 @@ button:disabled{cursor:default}
 button:focus-visible{outline:.19rem solid var(--brass);outline-offset:.2rem}
 svg{display:block;overflow:visible}
 h1,h2,h3,b,strong{font-weight:900}
-kbd{font:900 .78rem/1 Satoshi,"Segoe UI",sans-serif;background:var(--bone);color:var(--ink);padding:.22rem .42rem;display:inline-block}
+kbd{font:900 max(11px,.78rem)/1 Satoshi,"Segoe UI",sans-serif;background:var(--bone);color:var(--ink);padding:.22rem .42rem;display:inline-block}
 .hide,[hidden]{display:none!important}
 
 /* a slab is a sheet of paper with a second, solid sheet showing behind it */
@@ -58,7 +58,7 @@ kbd{font:900 .78rem/1 Satoshi,"Segoe UI",sans-serif;background:var(--bone);color
 .pal .face svg{width:128%;margin:-.12rem 0 0 -14%}
 #life{padding:.65rem 2rem .8rem 5.7rem;--cut:polygon(0 0,100% 0,calc(100% - 1.6rem) 100%,0 100%)}
 #lv{position:absolute;left:-.25rem;top:50%;width:5.4rem;height:5.4rem;margin-top:-2.7rem;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.95rem;line-height:.86;color:var(--ink)}
-#lv svg{position:absolute;inset:0;width:100%;height:100%}#lv span{position:relative}#lv small{display:block;font-size:.72rem;font-weight:700;line-height:1;margin-bottom:.14rem}
+#lv svg{position:absolute;inset:0;width:100%;height:100%}#lv span{position:relative}#lv small{display:block;font-size:max(11px,.72rem);font-weight:700;line-height:1;margin-bottom:.14rem}
 #life .n{display:flex;align-items:baseline;gap:.4rem;font-variant-numeric:tabular-nums}
 #life .n b{font-size:2.15rem;line-height:.95;letter-spacing:-.035em}#life .n span{font-size:.95rem;color:var(--bone2)}#life .n em{margin-left:auto;font-style:normal;font-weight:700;font-size:.95rem;color:#a8cbd8}
 .bar{position:relative;height:.86rem;background:var(--ash);clip-path:polygon(0 0,100% 0,calc(100% - .5rem) 100%,0 100%);margin-top:.3rem;overflow:hidden}
@@ -82,7 +82,7 @@ kbd{font:900 .78rem/1 Satoshi,"Segoe UI",sans-serif;background:var(--bone);color
 .slot.next .bk{background:var(--brass);transform:translate(.34rem,.34rem)}
 .slot .cv{position:absolute;inset:0;background:var(--ink);opacity:.86;transform-origin:0 0;transform:scaleY(0)}
 .slot .cd{position:absolute;inset:0;height:6.1rem;display:grid;place-items:center;font-weight:900;font-size:1.9rem;letter-spacing:-.04em}
-.slot .c{display:flex;justify-content:space-between;margin-top:.4rem;font-size:.74rem;font-weight:700;background:var(--ink);padding:.02rem .3rem .08rem}.slot.none .c{background:none}.slot .c em{font-style:normal;color:#a8cbd8}
+.slot .c{display:flex;justify-content:space-between;margin-top:.4rem;font-size:max(11px,.74rem);font-weight:700;background:var(--ink);padding:.02rem .3rem .08rem}.slot.none .c{background:none}.slot .c em{font-style:normal;color:#a8cbd8}
 .slot.poor .im svg{opacity:.32}.slot.poor .c em{color:var(--flare)}
 .slot.none .im{padding:0;background:rgba(18,15,17,.86);border:.13rem dashed var(--smoke);clip-path:none;opacity:.7;display:grid;place-items:center;font-size:.85rem;text-align:center;color:var(--bone2)}.slot.none .bk{display:none}
 #chain{position:absolute;right:0;bottom:calc(100% + 1.05rem);display:flex;width:23.1rem;gap:.12rem}
@@ -132,7 +132,7 @@ kbd{font:900 .78rem/1 Satoshi,"Segoe UI",sans-serif;background:var(--bone);color
 .card .fc{position:relative;display:flex;flex-direction:column;background:var(--bone);clip-path:var(--cut);padding:.62em .5em .5em;height:calc(var(--w,7rem)*1.46)}
 .card .ar{height:62%;overflow:hidden;background:var(--ink)}.card .ar svg{width:100%;height:100%}
 .card .nm{font-weight:900;font-size:.98em;line-height:1.02;letter-spacing:-.02em;margin-top:.4em}
-.card .mt{margin-top:auto;font-size:.8em;font-weight:700;color:#5a4d3e;display:flex;justify-content:space-between}
+.card .mt{margin-top:auto;font-size:max(11px,.8em);font-weight:700;color:#5a4d3e;display:flex;justify-content:space-between}
 button.card{transition:transform .13s cubic-bezier(.2,.9,.2,1)}button.card:hover{transform:translateY(-.25rem)}
 .card .bk{display:none}.card.eq .bk{display:block;background:var(--brass)}.card.sel .bk{display:block;background:var(--crimson);transform:translate(.42em,.42em)}
 .card.sel .fc{background:var(--ink);color:var(--bone)}.card.sel .mt{color:var(--bone2)}
@@ -293,7 +293,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 }
 @media (max-width:760px){
   #hud{padding:0}#obj{left:.8rem;top:.8rem;width:min(16rem,60vw)}#obj p{font-size:1.1rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
-  #vit{left:.8rem;right:.8rem;bottom:10.6rem;width:auto}#pals{margin-bottom:.5rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:.8rem}
+  #vit{left:.8rem;right:.8rem;bottom:10.6rem;width:auto}#pals{margin-bottom:.5rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
   #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}
   #dlg .bu{left:1rem;bottom:11rem;height:15rem}#dlg.me .bu{right:1rem}#dlg .strip,#dlg.me .strip{left:0;right:0;min-height:10.4rem;padding:1.7rem 1.4rem 2.6rem;--cut:polygon(0 4%,100% 0,100% 97%,0 100%);bottom:1rem}#dlg .strip p{font-size:1.2rem}#dlg .who,#dlg.me .who{left:1rem}#dlg .nx{right:1.4rem;bottom:.8rem}
   #title h1{font-size:19vw}#title .go{flex-wrap:wrap}#title .ring{opacity:.22}
