@@ -54,7 +54,8 @@ Every encounter belongs to the story or a district bounty and is fought solo. Ch
 | `Space` | Jump |
 | `Tab` | Lock on to target |
 | `E` / `H` | Interact / Use healing charm |
-| `I` / `K` / `J` / `Esc` | Gear / Skill tree / Journal / Menu |
+| `I` / `K` / `J` / `M` / `Esc` | Gear / Skill tree / Journal / Map / Settings |
+| `N` | Toggle sound on or off |
 | `F9` | Debug & Training Mode skill drawer |
 
 ## Play Locally

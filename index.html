@@ -48,9 +48,26 @@ kbd{font:900 max(11px,.78rem)/1 Satoshi,"Segoe UI",sans-serif;background:var(--b
 .ticks i.d{background:var(--ink)}.ticks i.n{background:var(--crimson)}
 #purse{position:absolute;right:1.9rem;top:1.6rem;display:flex;gap:1.15rem;align-items:baseline;padding:.45rem 1.1rem .5rem 1.5rem;--back:var(--brass);--cut:polygon(.7rem 0,100% 0,100% 100%,0 100%);font-weight:700;font-size:.98rem;font-variant-numeric:tabular-nums}
 #purse b{font-size:1.3rem;letter-spacing:-.01em}
-#menus{position:absolute;right:1.9rem;top:5.2rem;display:grid;gap:.42rem;justify-items:end}
-#menus button{--back:transparent;--face:rgba(14,12,15,.84);--cut:polygon(.45rem 0,100% 0,100% 100%,0 100%);padding:.24rem .35rem .24rem 1rem;font-weight:700;font-size:.95rem;display:flex;gap:.6rem;align-items:center}
-#menus button:hover{--face:var(--bone);--back:var(--crimson);color:var(--ink)}#menus button:hover kbd{background:var(--ink);color:var(--bone)}
+#menus{position:absolute;right:1.9rem;top:5.2rem;display:grid;gap:.42rem;justify-items:end;z-index:6}
+#menuToggle{--face:rgba(14,12,15,.92);--back:var(--crimson);--cut:polygon(.55rem 0,100% 0,100% 100%,0 100%);padding:.38rem .85rem .42rem 1.05rem;font-weight:900;font-size:.96rem;letter-spacing:-.01em;display:flex;gap:.55rem;align-items:center;transition:transform .12s}
+#menuToggle svg{width:1.05rem;height:.85rem}
+#menuToggle .chev{width:0;height:0;border-left:.3rem solid transparent;border-right:.3rem solid transparent;border-top:.38rem solid currentColor;transition:transform .16s cubic-bezier(.2,.9,.2,1)}
+#menuToggle[aria-expanded=true] .chev{transform:rotate(180deg)}
+#menuToggle:hover,#menuToggle[aria-expanded=true]{--face:var(--bone);--back:var(--crimson);color:var(--ink)}
+#menuTray{width:12.8rem;padding:.45rem;--face:rgba(14,12,15,.96);--back:var(--crimson);--cut:polygon(.65rem 0,100% 0,100% 100%,0 100%);display:grid;gap:.24rem;animation:menuDrop .16s cubic-bezier(.16,1,.3,1)}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-.5rem)}}
+#menuTray button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.38rem .55rem .4rem .75rem;font-weight:700;font-size:.94rem;color:var(--bone);background:rgba(44,39,44,.42);clip-path:polygon(.35rem 0,100% 0,100% 100%,0 100%);transition:background .1s,color .1s,transform .1s}
+#menuTray button:hover,#menuTray button:focus-visible{background:var(--bone);color:var(--ink);transform:translateX(-.18rem)}
+#menuTray button:hover kbd,#menuTray button:focus-visible kbd{background:var(--ink);color:var(--bone)}
+#menuTray .sep{height:1px;background:var(--ash);margin:.15rem .3rem}
+#minimap{position:absolute;left:1.9rem;bottom:1.7rem;width:11.6rem;padding:.38rem .42rem .42rem;--face:rgba(14,12,15,.94);--back:var(--crimson);--cut:polygon(0 0,100% 0,calc(100% - .85rem) 100%,0 100%);display:grid;gap:.28rem;text-align:left;cursor:pointer;transition:transform .14s cubic-bezier(.2,.9,.2,1)}
+#minimap:hover{transform:translateY(-.22rem);--back:var(--brass)}
+#minimap .mm-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.8rem;font-weight:900;letter-spacing:-.01em;padding:0 .12rem}
+#minimap .mm-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#minimap .mm-head b{color:var(--brass);font-size:.76rem}
+#mmCv{width:100%;aspect-ratio:1/1;display:block;background:#131016;border:1px solid var(--ash)}
+#minimap .mm-foot{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:700;color:var(--bone2);padding:0 .55rem 0 .12rem}
+#minimap .mm-foot kbd{font-size:max(10px,.68rem);padding:.14rem .34rem}
 #vit{width:100%}
 #pals{display:flex;gap:.9rem;margin:0 0 0 .2rem}
 .pal{display:flex;align-items:flex-end;gap:.5rem;font-size:.9rem;line-height:1.15;font-weight:500;color:var(--bone2);text-shadow:.06rem .06rem 0 var(--ink)}
@@ -71,26 +88,18 @@ kbd{font:900 max(11px,.78rem)/1 Satoshi,"Segoe UI",sans-serif;background:var(--b
 #life .foot s{flex:1;height:.14rem;background:var(--ash);margin-left:.6rem;position:relative;text-decoration:none}#life .foot s i{position:absolute;inset:0;background:var(--brass);transform-origin:0 0}
 #life.low{--face:var(--crimson);--back:var(--bone)}#life.low .bar,#life.low .foot u,#life.low .foot s{background:var(--blood)}#life.low .bar i{background:var(--bone)}#life.low .bar b{background:var(--ink)}#life.low .n span,#life.low .n em{color:var(--bone)}
 #dock{position:absolute;right:1.9rem;bottom:1.7rem;display:flex;align-items:flex-end;gap:.7rem}
-#wepwrap{width:8.6rem;height:5.3rem;--back:var(--brass);--cut:polygon(0 0,100% 0,calc(100% - .9rem) 100%,0 100%);padding:.5rem .7rem;display:flex;flex-direction:column;justify-content:space-between}
-#wepwrap svg{width:7rem;height:2.1rem}#wepwrap .nm{font-weight:700;font-size:.93rem;line-height:1.1}
 .slot>kbd{position:absolute;left:-.3rem;top:-.6rem;z-index:3;box-shadow:.12rem .12rem 0 var(--ink)}
 #slots{display:flex;gap:.5rem}
 .slot{position:relative;width:5.4rem;transition:transform .14s cubic-bezier(.2,.9,.2,1)}
-.slot:hover:not(:disabled),.slot.next{transform:translateY(-.6rem)}
+.slot:hover:not(:disabled){transform:translateY(-.5rem)}
 .slot .im{display:block;position:relative;padding:.46rem .26rem .26rem;height:6.1rem;overflow:hidden;clip-path:var(--cut);background:var(--bone)}
 .slot .im svg{width:100%;height:100%}
 .slot.poor .im{background:var(--bone3)}.slot .bk{position:absolute;inset:0 0 auto;height:6.1rem;background:var(--back,var(--ink));clip-path:var(--cut);transform:translate(.22rem,.22rem)}
-.slot.next .bk{background:var(--brass);transform:translate(.34rem,.34rem)}
 .slot .cv{position:absolute;inset:0;background:var(--ink);opacity:.86;transform-origin:0 0;transform:scaleY(0)}
 .slot .cd{position:absolute;inset:0;height:6.1rem;display:grid;place-items:center;font-weight:900;font-size:1.9rem;letter-spacing:-.04em}
-.slot .c{display:flex;justify-content:space-between;margin-top:.4rem;font-size:max(11px,.74rem);font-weight:700;background:var(--ink);padding:.02rem .3rem .08rem}.slot.none .c{background:none}.slot .c em{font-style:normal;color:#a8cbd8}
+.slot .c{display:flex;justify-content:space-between;margin-top:.4rem;font-size:max(11px,.76rem);font-weight:700;background:var(--ink);padding:.06rem .38rem .1rem}.slot.none .c{background:none}.slot .c span{color:var(--bone2)}.slot .c em{font-style:normal;color:#a8cbd8}
 .slot.poor .im svg{opacity:.32}.slot.poor .c em{color:var(--flare)}
 .slot.none .im{padding:0;background:rgba(18,15,17,.86);border:.13rem dashed var(--smoke);clip-path:none;opacity:.7;display:grid;place-items:center;font-size:.85rem;text-align:center;color:var(--bone2)}.slot.none .bk{display:none}
-#chain{position:absolute;right:0;bottom:calc(100% + 1.05rem);display:flex;width:23.1rem;gap:.12rem}
-#chain div{flex:1;text-align:center;font-weight:700;font-size:.92rem;line-height:1.55rem;color:var(--smoke);background:rgba(14,12,15,.84);clip-path:polygon(0 0,calc(100% - .7rem) 0,100% 50%,calc(100% - .7rem) 100%,0 100%,.7rem 50%)}
-#chain div:first-child{clip-path:polygon(0 0,calc(100% - .7rem) 0,100% 50%,calc(100% - .7rem) 100%,0 100%)}
-#chain div.on{background:var(--bone);color:var(--ink)}#chain div.on:nth-child(3){background:var(--crimson);color:var(--bone)}
-#chain hr{position:absolute;left:0;right:0;bottom:-.32rem;height:.16rem;background:var(--brass);transform-origin:0 0;transform:scaleX(0)}
 #boss{position:absolute;left:50%;top:1.5rem;width:min(33rem,38vw);transform:translateX(-50%)}
 #boss .nm{display:flex;justify-content:space-between;align-items:baseline;font-size:1.55rem;line-height:1;font-weight:900;letter-spacing:-.02em;text-shadow:.12rem .12rem 0 var(--ink)}#boss .nm small{font-size:.92rem;font-weight:700;letter-spacing:0}
 #boss .bar{height:1.15rem;clip-path:polygon(.8rem 0,100% 0,calc(100% - .8rem) 100%,0 100%);background:var(--ink)}
@@ -240,9 +249,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}#hud.off{opacity:0}#hud.off button{pointer-events:none}
 #obj{--face:var(--bone);--back:var(--ink);color:var(--ink)}#boss .nm h3{font-size:inherit}
 #modes{display:grid;gap:.35rem;margin:0 0 0 .2rem;width:15rem}#modes div{position:relative;padding:.2rem .8rem .34rem;font-weight:900;background:var(--ink);clip-path:var(--slant);font-size:1.02rem}#modes div i{position:absolute;left:0;bottom:0;height:.2rem;width:100%;transform-origin:0 0;background:var(--flare)}
-#wep svg{width:7rem;height:2.1rem}#lv div{position:relative}#lv span{display:block}
+#lv div{position:relative}#lv span{display:block}
 .slot.ready .im{animation:rdy .3s cubic-bezier(.16,1,.3,1)}@keyframes rdy{from{transform:translateY(-.7rem)}}
-#bpoise i{transform-origin:0 0}#chain hr{position:absolute;border:0}
+#bpoise i{transform-origin:0 0}
 #way,#lock{position:absolute;left:0;top:0;will-change:transform}#way{width:0;text-align:center}#way i{display:block;width:1.05rem;height:1.05rem;margin-left:-.52rem;background:var(--crimson);transform:rotate(45deg);border:.16rem solid var(--bone);outline:.12rem solid var(--ink)}#way span{display:block;width:max-content;margin:.4rem 0 0;transform:translateX(-50%);padding:0 .45rem .06rem;background:var(--ink);font-weight:900;font-size:.92rem;line-height:1.25}
 #lock{width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem}#lock svg{width:100%;height:100%;animation:turn 6s linear infinite;transform-origin:50% 50%}
 #labels div{position:absolute;left:0;top:0;max-width:19rem;width:max-content;text-align:center;font-weight:700;font-size:.98rem;line-height:1.2}#labels div:not(.say) span:not(:empty){display:inline-block;background:var(--ink);padding:.02rem .5rem .1rem}#labels div.say span{display:inline-block;background:var(--bone);color:var(--ink);padding:.25rem .75rem .3rem .6rem;clip-path:var(--slant);text-shadow:none}
@@ -268,7 +277,27 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #choice h2+p{font-size:1.25rem;margin-top:.7rem;color:var(--bone2)}.chslab .wa{margin:0 0 auto;display:block}.chslab .wa svg{width:100%;height:auto;display:block}.three .chslab{padding-left:3rem;--cut:polygon(1.6rem 0,100% 0,calc(100% - 1.6rem) 100%,0 100%)}.three .chslab b{font-size:2rem}
 .chslab .kj{font:900 7rem/1 "Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--crimson);margin-bottom:auto}.chslab b{font-size:2.3rem;letter-spacing:-.04em;line-height:1}.chslab p{font-size:1.15rem;margin-top:.6rem;max-width:26rem}.chslab:hover,.chslab:focus-visible{transform:translateY(-.5rem);--face:var(--crimson);color:var(--bone)}.chslab:hover .kj,.chslab:focus-visible .kj{color:var(--ink)}
 .credits{width:min(54rem,88vw);margin:0 auto}.credits>div{display:grid;grid-template-columns:1fr 1.4fr;gap:1.6rem;padding:.75rem 0;border-top:.13rem solid var(--ash)}.credits>div:first-child{border:0;font-size:2.2rem;letter-spacing:-.035em;line-height:1;padding-bottom:1.6rem}.credits b{text-align:right}.credits span{color:var(--bone2)}.credits .btn{margin:1.8rem 0 0 auto;display:block}
-.worn button.sel{border-color:var(--crimson)}.stats p{color:var(--bone2);margin-top:.5rem}.br{grid-template-rows:auto auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);max-height:none;gap:.55rem 1.5rem}.br .nd{padding:.7rem 1.6rem .7rem 1.1rem}.br .nd b{font-size:1.3rem}.br .nd span{font-size:.96rem;margin-top:.2rem;max-width:15rem}.br .nd em{padding-top:.3rem}.br .drule{margin:.75rem 0 .3rem}.br .nd .pic{max-width:none;margin:0}.br .nd .pic svg{width:4.6rem;height:4.6rem;right:.5rem;bottom:.3rem}html.locked #menus button{pointer-events:none}
+.worn button.sel{border-color:var(--crimson)}.stats p{color:var(--bone2);margin-top:.5rem}.br{grid-template-rows:auto auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);max-height:none;gap:.55rem 1.5rem}.br .nd{padding:.7rem 1.6rem .7rem 1.1rem}.br .nd b{font-size:1.3rem}.br .nd span{font-size:.96rem;margin-top:.2rem;max-width:15rem}.br .nd em{padding-top:.3rem}.br .drule{margin:.75rem 0 .3rem}.br .nd .pic{max-width:none;margin:0}.br .nd .pic svg{width:4.6rem;height:4.6rem;right:.5rem;bottom:.3rem}html.locked #menus button,html.locked #minimap{pointer-events:none}
+.mapview{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 21.5rem;gap:1.5rem;min-height:0}
+.mapstage{padding:.85rem 1rem 1rem;--face:#141117;--back:var(--crimson);--cut:polygon(0 0,100% 0,calc(100% - 1.2rem) 100%,0 100%);display:grid;grid-template-rows:auto minmax(0,1fr);gap:.65rem;min-height:0}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.maphead h3{font-size:1.75rem;letter-spacing:-.035em;line-height:1}.maphead h3 small{margin-left:.6rem;font-size:.92rem;font-weight:700;color:var(--bone2);letter-spacing:0}
+.maphead .btn{padding:.42rem 1.4rem .46rem .95rem;font-size:.95rem}
+#mapFull{width:100%;height:100%;display:block;background:#0f0d12;border:1px solid var(--ash)}
+.mapside{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:.95rem;min-height:0}
+.mapdists{display:grid;gap:.35rem}
+.mapdists button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.52rem 1.05rem .56rem .85rem;--face:var(--soot);--back:transparent;line-height:1.15}
+.mapdists button b{display:block;font-size:1.05rem;letter-spacing:-.015em}.mapdists button small{display:block;font-size:.82rem;color:var(--bone2)}
+.mapdists button em{font-style:normal;font-size:.78rem;font-weight:900;text-transform:uppercase;color:var(--brass)}
+.mapdists button[aria-pressed=true]{--face:var(--bone);--back:var(--crimson);color:var(--ink)}
+.mapdists button[aria-pressed=true] small,.mapdists button[aria-pressed=true] em{color:var(--crimson)}
+.mapdists button.shut{opacity:.48}
+.mapleg{display:grid;grid-template-columns:1fr 1fr;gap:.32rem .8rem;padding:.65rem .8rem;background:var(--soot);border-left:.22rem solid var(--brass);font-size:.85rem;font-weight:700;color:var(--bone2)}
+.mapleg span{display:flex;align-items:center;gap:.45rem}.mapleg i{width:.68rem;height:.68rem;display:inline-block;flex:none}
+.maplocs{padding-right:.35rem;display:grid;align-content:start;gap:.4rem}
+.maplocs h4{font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;color:var(--bone2);margin-bottom:.1rem}
+.maploc{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.38rem .55rem;background:rgba(27,24,28,.8);border-left:.2rem solid var(--c,var(--bone3));font-size:.9rem}
+.maploc b{display:block;line-height:1.15}.maploc small{display:block;font-size:.8rem;color:var(--bone2)}.maploc em{font-style:normal;font-weight:700;font-size:.82rem;color:var(--bone2);white-space:nowrap}
 .nt{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:1.2rem}.arcs .nb{margin-top:.8rem}.rm{display:flex;gap:1.2rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem;padding-right:.6rem;font-weight:700}.keys+.sv{color:var(--bone2);margin-top:1.6rem}.tix .pot{grid-column:1/-1}.altar .pot+h3{margin-top:.8rem}
 #title .go button:disabled{opacity:.7;--back:transparent}
 #debug{position:fixed;right:1.2rem;top:6rem;width:19rem;background:var(--ink);border-left:.3rem solid var(--crimson);padding:1rem;z-index:20;display:grid;gap:.4rem;max-height:calc(100vh - 7rem);overflow:auto;scrollbar-width:thin}#debug h4{font-weight:900;font-size:1.05rem;margin:.5rem 0 .1rem}#debug .btn{padding:.35rem .9rem .38rem .7rem;font-size:.92rem;--face:var(--ash);--back:transparent}#debug .btn:hover:not(:disabled),#debug .btn.on{--face:var(--crimson)}
@@ -276,7 +305,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #err{position:fixed;inset:auto 0 0 0;background:var(--crimson);color:var(--bone);padding:.9rem 1.4rem;font-weight:700;z-index:99}
 
 @media (max-width:980px),(max-aspect-ratio:1/1){
-  .gear,.jr,.shop,.shr,.pause,.tree{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;gap:1.6rem}
+  .gear,.jr,.shop,.shr,.pause,.tree,.mapview{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;gap:1.6rem}
+  .mapstage{min-height:22rem}
   .in{overflow:auto;margin:0 -1.1rem;padding:0 1.1rem}.sheet{padding:1.1rem 1.1rem 0}.sheet>header{flex-wrap:wrap;gap:.7rem 1rem}.sheet h2{font-size:2.3rem}.sheet>header .x{order:1}.tabs{order:2;width:100%}
   .rack{grid-template-rows:none}.bench{margin-left:-1.1rem;padding:1rem 1.1rem}.sk{gap:.7rem}.so{width:auto;flex:1;min-width:0}.so .hole{height:5.4rem}
   .worn{grid-template-columns:1fr 1fr}.binder{margin:0 -1.1rem;padding:1.2rem 1.1rem 2rem 1.5rem;grid-template-rows:none}.scroll{overflow:visible}
@@ -289,12 +319,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 }
 @media (max-width:980px){
   .chrow,.chrow.three{grid-template-columns:1fr}.chslab{min-height:11rem}
-  #boss{width:min(27rem,34vw)}#topleft{left:1.2rem;top:1.2rem;width:min(19.5rem,30.5vw);gap:.55rem}#obj{width:100%}
+  #boss{width:min(27rem,34vw)}#topleft{left:1.2rem;top:1.2rem;width:min(19.5rem,30.5vw);gap:.55rem}#obj{width:100%}#minimap{left:1.2rem;bottom:1.2rem;width:9.6rem}
 }
 @media (max-width:760px){
   #hud{padding:0}#topleft{left:.8rem;top:.8rem;width:min(18rem,62vw);gap:.5rem}#obj{width:100%}#obj p{font-size:1.05rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
-  #life{padding:.48rem 1.2rem .58rem 4.3rem}#lv{width:4rem;height:4rem;margin-top:-2rem;font-size:1.45rem}#life .n b{font-size:1.45rem}#life .n span,#life .n em{font-size:.8rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
-  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}#reveal{top:38%}
+  #life{padding:.48rem 1.2rem .58rem 4.3rem}#lv{width:4rem;height:4rem;margin-top:-2rem;font-size:1.45rem}#life .n b{font-size:1.45rem}#life .n span,#life .n em{font-size:.8rem}#minimap{left:.8rem;bottom:8.8rem;width:7.6rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
+  #boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}#reveal{top:38%}
   #dlg .bu{left:1rem;bottom:11rem;height:15rem}#dlg.me .bu{right:1rem}#dlg .strip,#dlg.me .strip{left:0;right:0;min-height:10.4rem;padding:1.7rem 1.4rem 2.6rem;--cut:polygon(0 4%,100% 0,100% 97%,0 100%);bottom:1rem}#dlg .strip p{font-size:1.2rem}#dlg .who,#dlg.me .who{left:1rem}#dlg .nx{right:1.4rem;bottom:.8rem}
   #title h1{font-size:19vw}#title .go{flex-wrap:wrap}#title .ring{opacity:.22}
 }
@@ -333,11 +363,31 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
     <div id="pals"></div>
   </div>
   <div id="purse" class="slab"></div>
-  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button><button class="slab" data-open="pause">Menu<kbd>Esc</kbd></button></nav>
+  <div id="menus">
+    <button id="menuToggle" class="slab" type="button" aria-expanded="false" aria-controls="menuTray">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+      <span>Menu</span>
+      <i class="chev" aria-hidden="true"></i>
+    </button>
+    <nav id="menuTray" class="slab hide" aria-label="Game menus">
+      <button type="button" data-open="I" data-focus="bag"><span>Bag</span><kbd>I</kbd></button>
+      <button type="button" data-open="I" data-focus="skills"><span>Skills</span><kbd>I</kbd></button>
+      <button type="button" data-open="K"><span>Skill tree</span><kbd>K</kbd></button>
+      <button type="button" data-open="J"><span>Journal</span><kbd>J</kbd></button>
+      <button type="button" data-open="M"><span>Map</span><kbd>M</kbd></button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-action="debug"><span>Training / F9</span><kbd>F9</kbd></button>
+      <button type="button" data-open="pause"><span>Settings</span><kbd>Esc</kbd></button>
+    </nav>
+  </div>
   <div id="boss" class="hide"><div class="nm"><h3></h3><small></small></div><div class="bar"><b></b><i></i><u></u></div><div id="bpoise"><i></i></div></div>
   <div id="prompt" class="slab hide"><kbd>E</kbd><span></span></div>
-  <div id="dock"><div id="wepwrap" class="slab"><div id="wep"></div><div class="nm"></div></div><div id="slots"></div>
-    <div id="chain"><div>Opener</div><div>Breaker</div><div>Finisher</div><hr></div></div>
+  <button id="minimap" class="slab" type="button" aria-label="Open district map (M)">
+    <div class="mm-head"><span id="mmTitle">Kurosawa Ward</span><b>N</b></div>
+    <canvas id="mmCv" width="220" height="220"></canvas>
+    <div class="mm-foot"><span id="mmNote"></span><span>Map <kbd>M</kbd></span></div>
+  </button>
+  <div id="dock"><div id="slots"></div></div>
   <div id="chainpop" class="slab">Resonance chain</div><div id="skillname" class="slab"></div>
 </div>
 <div id="toast"></div>
@@ -3094,7 +3144,7 @@ function aim(p, range = 9, dir) { if (G.lock && !G.lock.dead && dist2D(p.pos, G.
 function castSkill(p, i, dir, id = slotsOf()[i]) {
   if (!id) { sfx('deny'); hudDeny(i); return true; } const s = SKILL_DATA[id]; if (p.cds[id] > 0) { hudDeny(i); return false; } if (!G.training && p.freeT <= 0 && p.sp < spCost(s)) { sfx('deny'); hudDeny(i); popText(p.head(), 'Not enough SP', 'txt'); return true; }
   if (!G.training && p.freeT <= 0) p.sp -= spCost(s); p.cds[id] = G.training?.instant ? 0 : s.cd * (PERK.cdMul || 1); if (PERK.cycle && RARITY[s.rarity].rank <= 1) for (const k in SKILL_DATA) if (SKILL_DATA[k].tag === 'Awakening' && p.cds[k] > 0) p.cds[k] = Math.max(0, p.cds[k] - PERK.cycle);
-  const t = aim(p, 14, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, s, { skill: id, target: t, speed: modeMul(p, 'speed') }); p.combo = 0; const e = $('#skillname'); e.replaceChildren(Object.assign(document.createElement('small'), { textContent: s.tag }), s.name); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); return true;
+  const t = aim(p, 14, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, s, { skill: id, target: t, speed: modeMul(p, 'speed') }); p.combo = 0; const e = $('#skillname'); e.textContent = s.name; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); return true;
 }
 function doDash(p, dir) {
   if (p.sta < 1) { sfx('deny'); return; } p.sta -= 1; endAct(p, true); p.ch.stop(); const y = dir ?? p.yaw, f = fwd(y), k = COMBAT.dashDist * modeMul(p, 'dash') / COMBAT.dashTime; p.yaw = y; p.lunge = { x: f.x * k, z: f.z * k, t: COMBAT.dashTime }; p.inv = COMBAT.dashTime + .06; p.dashAge = 0; p.perfected = false; p.dashing = COMBAT.dashTime; p.ghostT = 0; p.ch.play('dash'); sfx('dash'); burst(v3(p.pos.x, .15, p.pos.z), { n: 8, c: ['#aeb8d8'], speed: 3, size: .4, life: .4, up: .5, grav: 0, kind: 'smoke' });
@@ -3666,14 +3716,14 @@ const CardInk = (() => {
    ===================================================================================== */
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 const setTxt = (e, t) => { if (e._t !== t) { e._t = t; e.textContent = t; } }, setX = (e, k) => { k = Math.round(clamp(k) * 1000) / 1000; if (e._x !== k) { e._x = k; e.style.transform = `scaleX(${k})`; } }, show = (e, on) => e.classList.toggle('hide', !on);
-const H = Object.fromEntries(['hud', 'hurt', 'labels', 'dmgs', 'way', 'lock', 'obj', 'modes', 'boss', 'purse', 'prompt', 'wep', 'slots', 'chain', 'toast', 'reveal', 'dlg', 'flash', 'panels', 'debug', 'title', 'titlecard', 'cut', 'skip', 'choice', 'pals', 'life'].map(k => [k, $('#' + k)]));
+const H = Object.fromEntries(['hud', 'hurt', 'labels', 'dmgs', 'way', 'lock', 'obj', 'modes', 'boss', 'purse', 'prompt', 'slots', 'toast', 'reveal', 'dlg', 'flash', 'panels', 'debug', 'title', 'titlecard', 'cut', 'skip', 'choice', 'pals', 'life', 'minimap', 'menuToggle', 'menuTray'].map(k => [k, $('#' + k)]));
 const _sp = v3();
 function project(p, out = {}) { _sp.copy(p).applyMatrix4(camera.matrixWorldInverse); out.front = _sp.z < 0; _sp.applyMatrix4(camera.projectionMatrix); out.x = (_sp.x * .5 + .5) * innerWidth; out.y = (-_sp.y * .5 + .5) * innerHeight; return out; }
 /* `kind` replaces the previous message of the same kind; repeats replace themselves */
 function toast(t, kind = t) { for (const c of [...H.toast.children]) if (c._k === kind) c.remove(); const d = el('div', 'slab', t); d._k = kind; while (H.toast.children.length > 2) H.toast.firstChild.remove(); H.toast.append(d); setTimeout(() => d.remove(), 2800); }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, listOf = a => a.length < 2 ? a[0] || '' : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
-const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
+const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm'], ['M', 'Open district map']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
 
 let REM = 16; const setRem = () => { REM = parseFloat(getComputedStyle(document.documentElement).fontSize); }, rem = n => n * REM; setRem(); addEventListener('resize', setRem);
 
@@ -3684,8 +3734,8 @@ function updatePops(dt) { for (let i = POPS.length - 1; i >= 0; i--) { const q =
 
 let slotUI = [], hudStale = true; const hudDirty = () => { hudStale = true; }, hudDeny = i => slotUI[i]?.e.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 130);
 function buildDock() {
-  hudStale = false; const w = curWeapon(); H.wep.innerHTML = PAPER.weapon(w); $('#wepwrap .nm').textContent = WEAPON_DATA[w].name;
-  slotUI = slotsOf().map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>${s.tag}</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) e.style.cssText = PAPER.cutOf('s:' + id); return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
+  hudStale = false;
+  slotUI = slotsOf().map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>SP</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) { e.style.cssText = PAPER.cutOf('s:' + id); e.title = `${s.name} — ${spCost(s)} SP`; } return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
 }
 const LABELS = new Map();
 function label(key, pos, name, hp, say) {
@@ -3694,22 +3744,22 @@ function label(key, pos, name, hp, say) {
 }
 const bark = (a, t) => { a.say = t; a.sayT = 2.8; };
 function updateHUD(dt) {
-  const p = G.player; if (!p) return; const on = G.mode === 'play'; H.hud.classList.toggle('off', !on); updatePops(dt); if (!on) return; if (hudStale) buildDock();
+  const p = G.player; if (!p) return; const on = G.mode === 'play'; H.hud.classList.toggle('off', !on); if (!on) setMenuOpen(false); updatePops(dt); if (!on) return; if (hudStale) buildDock();
   setTxt($('#lv span'), S.lvl); setX($('#hp i'), p.hp / p.max); setX($('#hp b'), p.hp / p.max); setTxt($('#life .n b'), Math.ceil(p.hp)); setTxt($('#life .n span'), `of ${p.max} HP${p.shield > 0 ? `, ${Math.ceil(p.shield)} shield` : ''}`); setTxt($('#life .n em'), `${Math.floor(p.sp)} SP`); H.life.classList.toggle('low', p.hp < p.max * .25); setX($('#sp i'), p.sp / maxSP()); setX($('#xp i'), S.lvl >= COMBAT.maxLevel ? 1 : S.xp / COMBAT.xpNext(S.lvl));
   document.querySelectorAll('#sta u i').forEach((e, i) => setX(e, p.sta - i)); G.hurtT = Math.max(0, (G.hurtT || 0) - dt * 2.2); H.hurt.style.opacity = Math.max(G.hurtT * .8, p.hp < p.max * .25 ? .35 + Math.sin(G.t * 5) * .12 : 0);
   const o = objective(); setTxt($('#obj em'), o.head); setTxt($('#obj p'), o.text); setTxt($('#obj small'), o.note || ''); const A = !G.training && step() ? arc() : null, tk = A ? `${S.arc}.${S.step}` : ''; if (H.obj._k !== tk) { H.obj._k = tk; H.obj.lastElementChild.innerHTML = A ? A.steps.map((_, i) => `<i class="${i < S.step ? 'd' : i === S.step ? 'n' : ''}"></i>`).join('') : ''; }
   // the keys, for as long as they are new
   const fk = G.allies.map(a => a.id).join(); if (H.pals._k !== fk) { H.pals._k = fk; H.pals.innerHTML = G.allies.map(a => `<div class="pal"><div class="face">${PAPER.bust(a.id)}</div><div><b>${a.name || a.def.name}</b>${ALLY_HELP[a.id] || ''}</div></div>`).join(''); } const pk = `${S.yen}|${S.ink}|${S.charms}`; if (H.purse._k !== pk) { H.purse._k = pk; H.purse.innerHTML = `<b>¥${S.yen.toLocaleString('en')}</b><span>${S.ink} Spirit Ink</span><span>${plural(S.charms, 'charm')} <kbd>H</kbd></span>`; }
   const mk = Object.keys(p.modes).join(); if (H.modes._k !== mk) { H.modes._k = mk; H.modes.replaceChildren(...Object.keys(p.modes).map(id => { const d = el('div', '', MODE_DATA[id].name); d.append(el('i')); d.dataset.id = id; return d; })); } for (const d of H.modes.children) setX(d.lastChild, p.modes[d.dataset.id] / MODE_DATA[d.dataset.id].dur);
-  const need = [null, 'Breaker', 'Finisher'][G.chain.stage]; for (const u of slotUI) { if (!u.s) continue; const c = p.cds[u.id] || 0; const pr = Math.ceil(c / u.s.cd * 100) / 100; if (u._p !== pr) { u._p = pr; u.cv.style.transform = `scaleY(${Math.min(1, pr)})`; } setTxt(u.n, c > 0 ? (c < 1 ? c.toFixed(1) : String(Math.ceil(c))) : ''); if (u.was > 0 && c <= 0) { u.e.classList.remove('ready'); void u.e.offsetWidth; u.e.classList.add('ready'); } u.was = c; u.e.classList.toggle('poor', p.sp < spCost(u.s) && p.freeT <= 0); u.e.classList.toggle('next', !!need && u.s.tag === need && c <= 0); }
-  [...H.chain.children].forEach((e, i) => { if (i < 3) e.classList.toggle('on', G.chain.stage > i); else setX(e, G.chain.stage ? G.chain.t / chainTime() : 0); });
+  for (const u of slotUI) { if (!u.s) continue; const c = p.cds[u.id] || 0; const pr = Math.ceil(c / u.s.cd * 100) / 100; if (u._p !== pr) { u._p = pr; u.cv.style.transform = `scaleY(${Math.min(1, pr)})`; } setTxt(u.n, c > 0 ? (c < 1 ? c.toFixed(1) : String(Math.ceil(c))) : ''); if (u.was > 0 && c <= 0) { u.e.classList.remove('ready'); void u.e.offsetWidth; u.e.classList.add('ready'); } u.was = c; u.e.classList.toggle('poor', p.sp < spCost(u.s) && p.freeT <= 0); }
   const b = G.boss; show(H.boss, !!b); if (b) { setTxt($('#boss h3'), b.def.name); setTxt($('#boss small'), b.def.epithet); setX($('#boss .bar i'), b.hp / b.max); setX($('#boss .bar b'), b.hp / b.max); setX($('#bpoise i'), b.st > 0 ? 0 : b.poise / b.poiseMax); }
   G.frame = (G.frame || 0) + 1; for (const e of G.enemies) if (!e.dead && !e.boss && dist2D(e.pos, p.pos) < 18) label(e, e.head(_sp).add({ x: 0, y: .42, z: 0 }), e === G.lock || dist2D(e.pos, p.pos) < 6 ? `${e.def.name}, Lv ${e.lvl}` : '', e.hp / e.max); for (const a of [...G.allies, ...G.npcs]) { if (a.sayT > 0) a.sayT -= dt; if (a.ch.root.visible && dist2D(a.pos, p.pos) < 13) label(a, v3(a.pos.x, 1.95 * a.ch.h, a.pos.z), a.name || a.def.name, null, a.sayT > 0 ? `“${a.say}”` : ''); } for (const [k, L] of LABELS) if (L.seen !== G.frame) { L.e.remove(); LABELS.delete(k); }
   show(H.lock, !!G.lock); if (G.lock) { project(G.lock.chest(_sp), _pp); show(H.lock, _pp.front); H.lock.style.transform = `translate(${_pp.x}px,${_pp.y}px)`; }
-  const w = !G.fight && o.at; show(H.way, !!w); if (w) { const q = project(v3(w[0], 2.85, w[1]), _pp), m = 60; let { x, y } = q; if (!q.front) { x = innerWidth - x; y = innerHeight - m; } H.way.style.transform = `translate(${clamp(x, m, innerWidth - m)}px,${clamp(y, q.x < rem(25) ? rem(16) : 90, innerHeight - rem(q.x > innerWidth - rem(36) || !q.front ? 14 : 5))}px)`; setTxt(H.way.children[1], Math.round(Math.hypot(w[0] - p.pos.x, w[1] - p.pos.z)) + ' m'); }
+  const w = !G.fight && o.at; show(H.way, !!w); if (w) { const q = project(v3(w[0], 2.85, w[1]), _pp), m = 60; let { x, y } = q; if (!q.front) { x = innerWidth - x; y = innerHeight - m; } H.way.style.transform = `translate(${clamp(x, m, innerWidth - m)}px,${clamp(y, q.x < rem(25) ? rem(16) : 90, innerHeight - rem(q.x < rem(16) || q.x > innerWidth - rem(28) || !q.front ? 14 : 5))}px)`; setTxt(H.way.children[1], Math.round(Math.hypot(w[0] - p.pos.x, w[1] - p.pos.z)) + ' m'); }
   let it = G.training || G.fight ? null : nearestUse();
   // a stray Hollowed down the street never hides the person the quest needs; one in your face does
   if (it && G.combatT > 0 && !(it.quest && !G.enemies.some(e => e.awake && !e.dead && dist2D(e.pos, G.player.pos) < 7))) it = null; G.near = it; show(H.prompt, !!it); if (it) setTxt(H.prompt.children[1], it.label);
+  MapUI.tick(dt);
 }
 /* card-flip reveal; queued so several rewards never overlap */
 const revealQ = []; let revealing = false;
@@ -3722,18 +3772,31 @@ function nextReveal() {
 /* =====================================================================================
    16. PANELS: gear, skill tree, journal, shrine, shop, pause
    ===================================================================================== */
-const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null };
+const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null, mapDist: null };
 const btn = (t, fn, off) => { const b = el('button', 'btn slab', t); b.disabled = !!off; b.onclick = () => { sfx('ui'); fn(); }; return b; };
-function openPanel(id) { if (G.training) show(H.debug, false); if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
+const menuOpen = () => !H.menuTray.classList.contains('hide');
+function setMenuOpen(on) { show(H.menuTray, on); H.menuToggle.setAttribute('aria-expanded', String(!!on)); }
+function openPanel(id, opt) {
+  setMenuOpen(false);
+  if (G.training) show(H.debug, false);
+  if (UI.open === null && G.mode !== 'play') return;
+  G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id;
+  Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false, mapDist: id === 'M' ? G.district : null });
+  if (id === 'I' && opt?.focus === 'bag') {
+    const slot = ACC_SLOTS.find(s => S.eq.acc[s] || S.accs.some(a => ACCESSORY_DATA[a].slot === s)) || ACC_SLOTS[0];
+    UI.sock = slot; UI.card = S.eq.acc[slot] || S.accs.find(a => ACCESSORY_DATA[a].slot === slot) || null;
+  }
+  G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel();
+}
 function closePanel() { UI.open = null; H.panels.replaceChildren(); G.mode = 'play'; refreshPerks(); refreshStats(); hudDirty(); save(); grabMouse(); }
 /* every panel is a sheet: a function that returns its HTML. data-a names the action in ACT, data-v its value,
    data-k keeps the keyboard focus and data-scroll the scroll position when the sheet is drawn again */
-const TABS = { I: 'Gear', K: 'Skill tree', J: 'Journal' };
+const TABS = { I: 'Gear', K: 'Skill tree', J: 'Journal', M: 'Map' };
 const sheet = (title, body) => `<div class="sheet" role="dialog" aria-label="${title}"><header><h2>${title}</h2>${TABS[UI.open] ? `<nav class="tabs">${Object.entries(TABS).map(([k, n]) => `<button class="slab" data-a="tab" data-v="${k}" data-k="tab-${k}" ${k === UI.open ? 'aria-current="true"' : ''}>${n}<kbd>${k}</kbd></button>`).join('')}</nav>` : ''}<button class="x slab" data-a="close" data-k="x">${UI.open === 'pause' ? 'Resume' : 'Close'}<kbd>Esc</kbd></button></header><div class="in">${body}</div></div>`;
-const PANELS = { I: gearPanel, K: treePanel, J: journalPanel, shrine: shrinePanel, shop: shopPanel, pause: pausePanel };
+const PANELS = { I: gearPanel, K: treePanel, J: journalPanel, M: () => MapUI.panel(), shrine: shrinePanel, shop: shopPanel, pause: pausePanel };
 function drawPanel() {
   const P = H.panels, at = {}, key = P.contains(document.activeElement) && document.activeElement.dataset.k; for (const e of P.querySelectorAll('[data-scroll]')) at[e.dataset.scroll] = e.scrollTop; const all = P.querySelector('.in')?.scrollTop || 0;
-  P.innerHTML = PANELS[UI.open](); for (const e of P.querySelectorAll('[data-scroll]')) e.scrollTop = at[e.dataset.scroll] || 0; P.querySelector('.in').scrollTop = all; if (!('route' in at)) P.querySelector('.route [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); if (key) P.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true }); drawThread();
+  P.innerHTML = PANELS[UI.open](); for (const e of P.querySelectorAll('[data-scroll]')) e.scrollTop = at[e.dataset.scroll] || 0; P.querySelector('.in').scrollTop = all; if (!('route' in at)) P.querySelector('.route [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); if (key) P.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true }); drawThread(); if (UI.open === 'M') MapUI.drawFull();
 }
 /* the red thread through the faces on the quest slip */
 function drawThread() { const s = $('.thread'); if (!s) return; const R = s.parentElement, o = R.getBoundingClientRect(), p = [...R.querySelectorAll('.fa')].map(f => { const r = f.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + R.scrollTop + r.height / 2]; }); s.style.height = R.scrollHeight + 'px'; s.innerHTML = `<polyline points="${p.map(q => q.map(v => v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#b5152b" stroke-width="3"/>`; }
@@ -3750,7 +3813,7 @@ function gearPanel() {
   return sheet('Gear', `<div class="gear"><div class="rack"><div class="bench slab"><h3>${W.name}</h3><p>${W.desc}</p><div class="wp">${PAPER.weapon(w)}</div><div class="sk">${sl.map((id, n) => `<button class="so ${k === n ? 'sel' : ''}" data-k="so-${n}" data-a="sock" data-v="${n}" aria-label="Socket ${n + 1}: ${id ? SKILL_DATA[id].name : 'empty'}"><span class="hole ${id ? 'f' : ''}" style="${id ? PAPER.cutOf('s:' + id) : ''}">${id ? PAPER.pic('s:' + id) : n + 1}</span><span>${id ? SKILL_DATA[id].name : 'Empty socket'}</span></button>`).join('')}</div></div>
     <div class="worn">${ACC_SLOTS.map((s, n) => { const id = S.eq.acc[s], some = S.accs.some(a => ACCESSORY_DATA[a].slot === s); return `<button class="${k === s ? 'sel' : ''}" data-k="ac-${n}" data-a="aslot" data-v="${s}" ${some ? '' : 'disabled'}>${PAPER.acc(id)}<span><b>${id ? ACCESSORY_DATA[id].name : s}</b>${id ? s : some ? 'Nothing worn' : 'Nothing yet'}</span></button>`; }).join('')}</div></div>
     <div class="binder slab">${acc ? `<h3>${k} <small>one at a time</small></h3><div class="cards scroll" data-scroll="binder">${mine.map(id => PAPER.card('a:' + id, `${UI.card === id ? 'sel' : ''} ${S.eq.acc[k] === id ? 'eq' : ''}`, `data-k="a-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
-    <div class="note">${pickAcc ? `<div><h4>${pickAcc.name}</h4><p>${pickAcc.desc}</p></div><button class="btn slab" data-k="wear" data-a="wear">${S.eq.acc[k] === UI.card ? 'Take it off' : 'Wear it'}</button>` : '<p>Pick something to wear here.</p>'}</div>`
+    <div class="note">${pickAcc ? `<div><h4>${pickAcc.name}</h4><p>${pickAcc.desc}</p></div><button class="btn slab" data-k="wear" data-a="wear">${S.eq.acc[k] === UI.card ? 'Take it off' : 'Wear it'}</button>` : `<p>${mine.length ? 'Pick something to wear here.' : 'No accessories in this slot yet. Earn them from quests, the Pawnbroker, or bosses.'}</p>`}</div>`
     : `<h3>${k === null ? plural(owned.length, 'skill card') : `Pick a card for socket ${k + 1}`} <small>${k === null ? `of ${all.length}` : `${plural(owned.length, 'card')} to choose from`}</small></h3><div class="cards scroll" data-scroll="binder">${owned.map(id => PAPER.card('s:' + id, `${UI.card === id ? 'sel' : ''} ${sl.includes(id) ? 'eq' : ''}`, `data-k="c-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
     <div class="note">${own ? `<div><h4>${c.name}</h4><p>${c.desc} Costs ${spCost(c)} SP, ready again in ${c.cd}s.</p><p>${notchText(c.rarity)}. Level ${own.lv}${own.n > 1 ? `, ${plural(own.n - 1, 'spare')}` : ''}. ${socketed(UI.card) ? 'In a socket.' : 'Not socketed.'}</p></div>${socketed(UI.card) ? '<button class="btn slab" data-k="out" data-a="out">Take it out</button>' : '<button class="btn slab" data-k="put" data-a="put">Socket it</button>'}` : '<p>Cards with a brass edge are in a socket. An Opener, a Breaker, then a Finisher in quick order rings a Resonance Chain.</p>'}</div>`}</div></div>`);
 }
@@ -3786,7 +3849,7 @@ function shrinePanel() {
 function pausePanel() {
   const row = (k, a, v, t, em) => `<button class="slab" data-k="${k}" data-a="${a}" data-v="${v}">${t}${em ? `<em>${em}</em>` : ''}</button>`;
   return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('d', 'opt', 'diff', 'Difficulty', hardness().name.toLowerCase())}${row('q', 'quit', '', G.training ? 'Exit training' : 'Save and return to title')}</div>
-    <div><div class="keys">${[...KEYS, ['M', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">${G.training ? 'Training leaves your story save unchanged.' : 'Progress saves by itself after every fight and reward.'}</p></div></div>`);
+    <div><div class="keys">${[...KEYS, ['N', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">${G.training ? 'Training leaves your story save unchanged.' : 'Progress saves by itself after every fight and reward.'}</p></div></div>`);
 }
 
 const ACT = {
@@ -3804,10 +3867,23 @@ const ACT = {
   buy(v) { if (v === 'charm') { S.yen -= CHARM.price; S.charms++; } else { S.yen -= ACCESSORY_DATA[v].price; gainItem('a:' + v); } return 'swap'; },
   pick(v) { UI.shrine = v; }, deepen() { const c = S.cards[UI.shrine]; S.ink -= lvCost(UI.shrine); c.lv++; return 'level'; }, grind() { S.cards[UI.shrine].n--; S.ink += RARITY[SKILL_DATA[UI.shrine].rarity].ink; return 'card'; }, draw() { S.ink -= RARITY[SKILL_DATA[UI.shrine].rarity].craft; gainItem('s:' + UI.shrine); },
   opt(v) { if (v === 'diff') { const L = Object.keys(DIFFICULTY_DATA); S.diff = L[(L.indexOf(S.diff) + 1) % L.length]; for (const e of G.enemies) if (!e.dead) toughen(e); save(); } else if (v === 'flash') { G.reduceFlash = !G.reduceFlash; localStorage.setItem('fractured-veil-flash', G.reduceFlash ? '1' : ''); } else if (v === 'sound') AudioSys.mute(); else GFX.pick({ auto: 'full', full: 'light', light: 'auto' }[GFX.mode]); },
+  mapDist(v) { UI.mapDist = v; },
+  mapTravel(v) {
+    if (G.training || G.fight || G.boss) { toast('Finish the current fight before travelling'); return 'deny'; }
+    if (!MapUI.unlocked(v)) { toast('District not unlocked yet'); return 'deny'; }
+    closePanel();
+    if (v !== G.district) travel(v);
+  },
   quit() { save(); location.reload(); },
 };
-H.panels.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !UI.open) return; const s = ACT[b.dataset.a](b.dataset.v); if (['tab', 'close', 'rematch', 'quit'].includes(b.dataset.a)) return; sfx(s || 'ui'); if (UI.open) drawPanel(); });
-$('#menus').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openPanel(b.dataset.open); });
+H.panels.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !UI.open) return; const s = ACT[b.dataset.a](b.dataset.v); if (['tab', 'close', 'rematch', 'quit', 'mapTravel'].includes(b.dataset.a)) return; sfx(s || 'ui'); if (UI.open) drawPanel(); });
+H.menuToggle.addEventListener('click', () => { sfx('ui'); setMenuOpen(!menuOpen()); });
+H.menuTray.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.action === 'debug') { setMenuOpen(false); sfx('ui'); toggleDebug(); return; }
+  if (b.dataset.open) openPanel(b.dataset.open, { focus: b.dataset.focus });
+});
+H.minimap.addEventListener('click', () => { if (G.mode === 'play') openPanel('M'); });
 
 // A temporary loadout. The story save is never written while this session exists.
 const Training = (() => {
@@ -3960,6 +4036,447 @@ const Training = (() => {
 })();
 
 /* =====================================================================================
+   16b. MINIMAP & FULL DISTRICT MAP.
+   Static district geometry (bounds, rotated walls, arena ring) is cached to an offscreen
+   canvas once per district. Dynamic markers update on a lightweight 18 Hz cadence.
+   ===================================================================================== */
+const MapUI = (() => {
+  const UNLOCK_FLAG = { shirono: 'tree2', ash: 'ashway', kurogane: 'spireway', dream: 'dreamway' };
+  const SPOT_STYLE = {
+    ramen: { color: '#f0b84c', kind: 'Rest' },
+    hunt: { color: '#d48238', kind: 'Bounty' },
+    gate: { color: '#9c78ff', kind: 'Gate' },
+  };
+  const baseCache = new Map();
+  let miniTimer = 0;
+
+  const unlocked = id => id === G.district || arcOf(id) <= S.arc || !!S.flags[UNLOCK_FLAG[id]];
+
+  function worldOf(id) {
+    if (id === G.district && G.world) return G.world;
+    return WORLDS[id] || null;
+  }
+
+  function spotAt(id, spot) {
+    const w = worldOf(id);
+    return w?.marks?.[spot.id] || spot.at;
+  }
+
+  function arenaOf(id) {
+    const D = DISTRICT_DATA[id], w = worldOf(id), m = w?.marks?.arena;
+    return { c: m ? [m[0], m[1]] : D.arena.c, r: D.arena.r };
+  }
+
+  function gateIsOpen(id, spot) {
+    if (id === G.district) return gateOpen(spot);
+    return arcOf(spot.to) < arcOf(id) || S.arc >= arcOf(spot.to) || !!S.flags[spot.needs];
+  }
+
+  // Draws rotated wall/building footprints and arena ring in world-coordinate space
+  function drawGeometry(ctx, id, toX, toY, scale) {
+    const D = DISTRICT_DATA[id], w = worldOf(id), B = w?.bounds || D.bounds;
+    const x0 = toX(B[0]), y0 = toY(B[2]), rw = (B[1] - B[0]) * scale, rh = (B[3] - B[2]) * scale;
+
+    // Walkable district footprint
+    ctx.fillStyle = '#19151d';
+    ctx.fillRect(x0, y0, rw, rh);
+
+    // Subtle 10 m drafting grid inside walkable bounds
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, y0, rw, rh);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(234,223,201,0.06)';
+    ctx.lineWidth = 1;
+    const step = 10;
+    for (let gx = Math.ceil(B[0] / step) * step; gx <= B[1]; gx += step) {
+      const sx = toX(gx);
+      ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx, y0 + rh); ctx.stroke();
+    }
+    for (let gz = Math.ceil(B[2] / step) * step; gz <= B[3]; gz += step) {
+      const sy = toY(gz);
+      ctx.beginPath(); ctx.moveTo(x0, sy); ctx.lineTo(x0 + rw, sy); ctx.stroke();
+    }
+
+    // Rotated building / wall footprints from collider boxes
+    if (w?.boxes?.length) {
+      ctx.fillStyle = '#312b35';
+      ctx.strokeStyle = 'rgba(214,200,171,0.22)';
+      ctx.lineWidth = 1;
+      for (const b of w.boxes) {
+        const ux = b.ux * b.hu, uz = b.uz * b.hu;
+        const vx = -b.uz * b.hv, vz = b.ux * b.hv;
+        ctx.beginPath();
+        ctx.moveTo(toX(b.x - ux - vx), toY(b.z - uz - vz));
+        ctx.lineTo(toX(b.x + ux - vx), toY(b.z + uz - vz));
+        ctx.lineTo(toX(b.x + ux + vx), toY(b.z + uz + vz));
+        ctx.lineTo(toX(b.x - ux + vx), toY(b.z - uz + vz));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    // Combat Plaza / Boss Arena circle
+    const ar = arenaOf(id);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(181,21,43,0.72)';
+    ctx.fillStyle = 'rgba(181,21,43,0.08)';
+    ctx.lineWidth = Math.max(1.2, scale * .32);
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.arc(toX(ar.c[0]), toY(ar.c[1]), ar.r * scale, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+
+    // District border
+    ctx.strokeStyle = 'rgba(214,200,171,0.34)';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(x0, y0, rw, rh);
+  }
+
+  function cachedBase(id) {
+    const w = worldOf(id), key = `${id}:${w?.boxes?.length || 0}`;
+    if (baseCache.has(key)) return baseCache.get(key);
+    const D = DISTRICT_DATA[id], B = w?.bounds || D.bounds;
+    const pad = 8, spanX = (B[1] - B[0]) + pad * 2, spanZ = (B[3] - B[2]) + pad * 2;
+    const pxPerM = 4, cw = Math.ceil(spanX * pxPerM), ch = Math.ceil(spanZ * pxPerM);
+    const cv = makeCanvas(cw, ch), ctx = cv.getContext('2d');
+    const ox = B[0] - pad, oz = B[2] - pad;
+    drawGeometry(ctx, id, x => (x - ox) * pxPerM, z => (z - oz) * pxPerM, pxPerM);
+    const entry = { cv, ox, oz, pxPerM };
+    baseCache.set(key, entry);
+    return entry;
+  }
+
+  function diamond(ctx, x, y, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
+  }
+
+  function dot(ctx, x, y, r, fill, stroke) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.3; ctx.stroke(); }
+  }
+
+  function drawPlayerArrow(ctx, x, y, yaw, camYaw, size, showCone) {
+    if (showCone) {
+      const look = camYaw + Math.PI;
+      const a = Math.atan2(Math.cos(look), Math.sin(look));
+      ctx.save();
+      ctx.fillStyle = 'rgba(234,223,201,0.13)';
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.arc(x, y, size * 4.4, a - .5, a + .5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    const dirA = Math.atan2(Math.cos(yaw), Math.sin(yaw));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(dirA);
+    ctx.beginPath();
+    ctx.moveTo(size * 1.35, 0);
+    ctx.lineTo(-size * .9, -size * .85);
+    ctx.lineTo(-size * .45, 0);
+    ctx.lineTo(-size * .9, size * .85);
+    ctx.closePath();
+    ctx.fillStyle = '#eadfc9';
+    ctx.fill();
+    ctx.strokeStyle = '#0e0c0f';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // ---- Compact Bottom-Left Minimap ----
+  function drawMinimap() {
+    const cv = $('#mmCv');
+    if (!cv || !G.D || !G.player) return;
+    const ctx = cv.getContext('2d'), W = cv.width, Hh = cv.height;
+    const cx = W / 2, cy = Hh / 2, p = G.player, viewR = 44, scale = (W / 2) / viewR;
+
+    setTxt($('#mmTitle'), G.training ? 'Training Arena' : G.D.name);
+    const o = objective();
+    setTxt($('#mmNote'), !G.fight && o.at ? `${Math.round(Math.hypot(o.at[0] - p.pos.x, o.at[1] - p.pos.z))} m` : G.boss ? G.boss.def.name : '');
+
+    ctx.fillStyle = '#0f0d12';
+    ctx.fillRect(0, 0, W, Hh);
+
+    // Blit cached static district layer centered on player (North-up)
+    const base = cachedBase(G.district);
+    const sx = (p.pos.x - base.ox - viewR) * base.pxPerM;
+    const sy = (p.pos.z - base.oz - viewR) * base.pxPerM;
+    const sw = viewR * 2 * base.pxPerM;
+    ctx.drawImage(base.cv, sx, sy, sw, sw, 0, 0, W, Hh);
+
+    const toX = x => cx + (x - p.pos.x) * scale;
+    const toY = z => cy + (z - p.pos.z) * scale;
+    const pad = 10;
+
+    // District spots (Rest, Bounty, Gates)
+    if (!G.training) {
+      for (const s of G.D.spots) {
+        const [x, z] = spotAt(G.district, s), mx = toX(x), my = toY(z);
+        if (mx < -8 || mx > W + 8 || my < -8 || my > Hh + 8) continue;
+        if (s.act === 'gate') {
+          const open = gateIsOpen(G.district, s);
+          diamond(ctx, mx, my, 5.2, open ? '#9c78ff' : '#57505e', '#0e0c0f');
+        } else if (s.act === 'ramen') {
+          dot(ctx, mx, my, 4.2, '#f0b84c', '#0e0c0f');
+        } else {
+          diamond(ctx, mx, my, 4.2, '#d48238', '#0e0c0f');
+        }
+      }
+      // Visible NPCs
+      for (const n of G.npcs) {
+        if (!n.ch.root.visible) continue;
+        const mx = toX(n.pos.x), my = toY(n.pos.z);
+        if (mx < -6 || mx > W + 6 || my < -6 || my > Hh + 6) continue;
+        dot(ctx, mx, my, 3.6, '#7ce9ff', '#0e0c0f');
+      }
+    }
+
+    // Loot drops
+    for (const d of G.drops) {
+      const mx = toX(d.g.position.x), my = toY(d.g.position.z);
+      if (mx < -6 || mx > W + 6 || my < -6 || my > Hh + 6) continue;
+      diamond(ctx, mx, my, 3.8, '#ffe07a', '#0e0c0f');
+    }
+
+    // Allies
+    for (const a of G.allies) {
+      dot(ctx, toX(a.pos.x), toY(a.pos.z), 4.2, '#6fd08a', '#0e0c0f');
+    }
+
+    // Live enemies & bosses
+    for (const e of G.enemies) {
+      if (e.dead) continue;
+      const mx = toX(e.pos.x), my = toY(e.pos.z);
+      if (e.boss) {
+        diamond(ctx, clamp(mx, pad, W - pad), clamp(my, pad, Hh - pad), 6.2, '#f0455a', '#eadfc9');
+      } else if (mx >= -6 && mx <= W + 6 && my >= -6 && my <= Hh + 6) {
+        dot(ctx, mx, my, 3.5, '#d8293a', '#0e0c0f');
+      }
+    }
+
+    // Quest objective marker (clamped to rim if off-radar)
+    if (!G.fight && o.at) {
+      const rx = toX(o.at[0]), ry = toY(o.at[1]);
+      const clamped = rx < pad || rx > W - pad || ry < pad || ry > Hh - pad;
+      const mx = clamp(rx, pad, W - pad), my = clamp(ry, pad, Hh - pad);
+      const pulse = 1 + Math.sin(G.t * 5.5) * .18;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(240,69,90,0.75)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(mx, my, 8 * pulse, 0, TAU); ctx.stroke();
+      ctx.restore();
+      diamond(ctx, mx, my, clamped ? 5.2 : 5.6, '#b5152b', '#eadfc9');
+    }
+
+    // Player view cone + facing arrow
+    drawPlayerArrow(ctx, cx, cy, p.yaw, CAM.yaw, 6.2, true);
+  }
+
+  function tick(dt) {
+    if (!G.D || !G.player) return;
+    if ((miniTimer -= dt) > 0) return;
+    miniTimer = .055; // ~18 Hz
+    drawMinimap();
+  }
+
+  // ---- Full Interactive Map Panel (`M`) ----
+  function locationsOf(id) {
+    const D = DISTRICT_DATA[id], list = [];
+    const ar = arenaOf(id);
+    list.push({ name: 'Combat Arena', sub: STORY_ARC_DATA[arcOf(id)]?.boss || 'Boss arena', at: ar.c, color: '#f0455a', kind: 'arena' });
+    for (const s of D.spots) {
+      const st = SPOT_STYLE[s.act] || { color: '#b08a45', kind: 'Spot' };
+      const open = s.act !== 'gate' || gateIsOpen(id, s);
+      list.push({
+        name: s.act === 'gate' ? `${DISTRICT_DATA[s.to]?.name || s.to} Gate` : s.label,
+        sub: s.act === 'gate' ? (open ? 'Open gate' : 'Locked gate') : st.kind,
+        at: spotAt(id, s),
+        color: open ? st.color : '#6f6775',
+        kind: s.act,
+        open,
+      });
+    }
+    if (id === G.district) {
+      for (const n of G.npcs) {
+        if (!n.ch.root.visible) continue;
+        list.push({ name: n.name || n.who, sub: 'NPC', at: [n.pos.x, n.pos.z], color: '#7ce9ff', kind: 'npc' });
+      }
+    } else {
+      for (const n of D.npcs || []) {
+        if (n.needs && !S.flags[n.needs]) continue;
+        if (n.until && S.flags[n.until]) continue;
+        const label = SPEAKERS[n.who || n.id]?.[0] || n.who || n.id;
+        list.push({ name: label, sub: 'NPC', at: spotAt(id, n), color: '#7ce9ff', kind: 'npc' });
+      }
+    }
+    return list;
+  }
+
+  function panel() {
+    const id = UI.mapDist && DISTRICT_DATA[UI.mapDist] ? UI.mapDist : G.district;
+    UI.mapDist = id;
+    const D = DISTRICT_DATA[id], isHere = id === G.district, open = unlocked(id);
+    const canTravel = !isHere && open && !G.training && !G.fight && !G.boss;
+    const travelLabel = isHere ? 'Current district' : !open ? 'Locked' : G.training ? 'Disabled in training' : (G.fight || G.boss) ? 'Unavailable in combat' : 'Fast travel here';
+    const p = G.player, locs = locationsOf(id);
+
+    return sheet('Map', `<div class="mapview">
+      <div class="mapstage slab">
+        <div class="maphead">
+          <h3>${D.name} <small>${D.kanji} · Lv ${D.band[0]}–${D.band[1]}</small></h3>
+          <button class="btn slab ${canTravel ? 'lt' : ''}" data-k="m-go" data-a="mapTravel" data-v="${id}" ${canTravel ? '' : 'disabled'}>${travelLabel}</button>
+        </div>
+        <canvas id="mapFull"></canvas>
+      </div>
+      <div class="mapside">
+        <div class="mapdists">${ORDER.map(did => {
+          const dd = DISTRICT_DATA[did], ok = unlocked(did), here = did === G.district;
+          return `<button class="slab ${ok ? '' : 'shut'}" data-k="md-${did}" data-a="mapDist" data-v="${did}" aria-pressed="${did === id}">
+            <div><b>${dd.name}</b><small>Lv ${dd.band[0]}–${dd.band[1]}</small></div>
+            <em>${here ? 'Here' : ok ? 'Open' : 'Locked'}</em>
+          </button>`;
+        }).join('')}</div>
+        <div class="mapleg">
+          <span><i style="background:#eadfc9;clip-path:polygon(0 0,100% 50%,0 100%,28% 50%)"></i>You</span>
+          <span><i style="background:#b5152b;transform:rotate(45deg);border:1px solid #eadfc9"></i>Objective</span>
+          <span><i style="background:#f0455a;border-radius:50%"></i>Boss / Foe</span>
+          <span><i style="background:#7ce9ff;border-radius:50%"></i>NPC</span>
+          <span><i style="background:#f0b84c;border-radius:50%"></i>Rest / Bounty</span>
+          <span><i style="background:#9c78ff;transform:rotate(45deg)"></i>District Gate</span>
+        </div>
+        <div class="maplocs scroll" data-scroll="maplocs">
+          <h4>Landmarks</h4>
+          ${locs.map(l => {
+            const d = isHere && p ? `${Math.round(Math.hypot(l.at[0] - p.pos.x, l.at[1] - p.pos.z))} m` : '';
+            return `<div class="maploc" style="--c:${l.color}"><div><b>${l.name}</b><small>${l.sub}</small></div><em>${d}</em></div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`);
+  }
+
+  function drawFull() {
+    const cv = $('#mapFull');
+    if (!cv) return;
+    const rect = cv.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const W = Math.max(320, Math.round(rect.width * dpr));
+    const Hh = Math.max(240, Math.round(rect.height * dpr));
+    if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
+    const ctx = cv.getContext('2d');
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const vw = W / dpr, vh = Hh / dpr;
+
+    const id = UI.mapDist || G.district, D = DISTRICT_DATA[id], w = worldOf(id), B = w?.bounds || D.bounds;
+    const isHere = id === G.district;
+
+    ctx.fillStyle = '#0f0d12';
+    ctx.fillRect(0, 0, vw, vh);
+
+    // Watermark kanji in corner
+    ctx.save();
+    ctx.font = '900 110px "Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif';
+    ctx.fillStyle = 'rgba(234,223,201,0.035)';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText(D.kanji, vw - 16, vh - 8);
+    ctx.restore();
+
+    const pad = 34;
+    const spanX = Math.max(10, B[1] - B[0]), spanZ = Math.max(10, B[3] - B[2]);
+    const scale = Math.min((vw - pad * 2) / spanX, (vh - pad * 2) / spanZ);
+    const ox = (vw - spanX * scale) / 2 - B[0] * scale;
+    const oz = (vh - spanZ * scale) / 2 - B[2] * scale;
+    const toX = x => ox + x * scale, toY = z => oz + z * scale;
+
+    drawGeometry(ctx, id, toX, toY, scale);
+
+    // North compass indicator
+    ctx.save();
+    ctx.fillStyle = '#b08a45';
+    ctx.font = '900 12px Satoshi,"Segoe UI",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('N', vw - 22, 22);
+    ctx.beginPath();
+    ctx.moveTo(vw - 22, 26); ctx.lineTo(vw - 17, 36); ctx.lineTo(vw - 22, 33); ctx.lineTo(vw - 27, 36);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    // Landmarks & labels (with simple vertical anti-overlap nudging)
+    const locs = locationsOf(id), placed = [];
+    ctx.font = '700 11px Satoshi,"Segoe UI",sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    for (const l of locs) {
+      const mx = toX(l.at[0]), my = toY(l.at[1]);
+      if (l.kind === 'arena') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(240,69,90,0.85)';
+        ctx.textAlign = 'center';
+        ctx.fillText('ARENA', mx, my);
+        ctx.restore();
+        continue;
+      }
+      if (l.kind === 'gate' || l.kind === 'hunt') diamond(ctx, mx, my, 5.5, l.color, '#0e0c0f');
+      else dot(ctx, mx, my, 4.6, l.color, '#0e0c0f');
+      // Crisp text pill nudged away from nearby labels
+      const tw = ctx.measureText(l.name).width;
+      const px = mx + 8 + tw + 8 > vw - 8 ? mx - tw - 12 : mx + 8;
+      let ty = my;
+      for (let tries = 0; tries < 5; tries++) {
+        if (!placed.some(r => px < r.x1 && px + tw + 6 > r.x0 && Math.abs(ty - r.y) < 15)) break;
+        ty += (tries % 2 ? -1 : 1) * 15 * Math.ceil((tries + 1) / 2);
+      }
+      placed.push({ x0: px - 3, x1: px + tw + 3, y: ty });
+      if (Math.abs(ty - my) > 4) {
+        ctx.strokeStyle = 'rgba(234,223,201,0.35)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(px - 2, ty); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(14,12,15,0.84)';
+      ctx.fillRect(px - 3, ty - 7, tw + 6, 14);
+      ctx.fillStyle = '#eadfc9';
+      ctx.fillText(l.name, px, ty + .5);
+    }
+
+    // Live enemies, bosses, drops, objective & player when viewing current district
+    if (isHere && G.player) {
+      for (const d of G.drops) diamond(ctx, toX(d.g.position.x), toY(d.g.position.z), 4.5, '#ffe07a', '#0e0c0f');
+      for (const a of G.allies) dot(ctx, toX(a.pos.x), toY(a.pos.z), 5, '#6fd08a', '#0e0c0f');
+      for (const e of G.enemies) {
+        if (e.dead) continue;
+        if (e.boss) diamond(ctx, toX(e.pos.x), toY(e.pos.z), 7, '#f0455a', '#eadfc9');
+        else dot(ctx, toX(e.pos.x), toY(e.pos.z), 4, '#d8293a', '#0e0c0f');
+      }
+      const o = objective();
+      if (!G.fight && o.at) {
+        const oxp = toX(o.at[0]), oyp = toY(o.at[1]);
+        ctx.strokeStyle = 'rgba(240,69,90,0.85)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(oxp, oyp, 11, 0, TAU); ctx.stroke();
+        diamond(ctx, oxp, oyp, 6.2, '#b5152b', '#eadfc9');
+      }
+      drawPlayerArrow(ctx, toX(G.player.pos.x), toY(G.player.pos.z), G.player.yaw, CAM.yaw, 7.5, true);
+    }
+
+    ctx.restore();
+  }
+
+  addEventListener('resize', () => { if (UI.open === 'M') drawFull(); });
+  return { tick, drawMinimap, panel, drawFull, unlocked };
+})();
+
+/* =====================================================================================
    17. CAMERA + INPUT
    ===================================================================================== */
 const CAM = { yaw: 0, pitch: .26, dist: 4.9, pos: v3(), look: v3(), fov: 56, cur: 4.9, snap: true };
@@ -3981,7 +4498,7 @@ const _camT = v3(), _camV = v3(), setFov = f => { if (Math.abs(camera.fov - f) >
 G.input = {}; const cv0 = renderer.domElement; let dragging = false;
 function grabMouse() { if (G.mode !== 'play' || document.pointerLockElement) return; try { cv0.requestPointerLock?.()?.catch?.(() => {}); } catch { /* the browser refused; dragging still turns the camera */ } }
 const buffer = b => { if (G.mode === 'play' && !G.player.dead) G.player.buf = { t: .34, ...b }; };
-addEventListener('mousedown', e => { if (G.mode === 'cut' || G.mode === 'talk') { if (!e.target.closest('#skip')) DLG.next(); return; } if (G.mode !== 'play' || e.target.closest('#debug,#menus,#panels')) return; if (G.training) show(H.debug, false); dragging = true; if (e.button === 0) buffer({ k: 'atk' }); grabMouse(); });
+addEventListener('mousedown', e => { if (G.mode === 'cut' || G.mode === 'talk') { if (!e.target.closest('#skip')) DLG.next(); return; } if (G.mode !== 'play' || e.target.closest('#debug,#menus,#panels,#minimap')) return; setMenuOpen(false); if (G.training) show(H.debug, false); dragging = true; if (e.button === 0) buffer({ k: 'atk' }); grabMouse(); });
 addEventListener('mouseup', () => { dragging = false; }); addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (G.mode !== 'play' || !(document.pointerLockElement || dragging)) return; if (!G.lock) CAM.yaw -= clamp(e.movementX, -160, 160) * .0026; CAM.pitch = clamp(CAM.pitch + clamp(e.movementY, -160, 160) * .0021, -.18, 1.15); });
 addEventListener('wheel', e => { if (G.mode === 'play' && !H.debug.contains(e.target)) CAM.dist = clamp(CAM.dist + Math.sign(e.deltaY) * .4, 2.8, 8); }, { passive: true });
@@ -3997,10 +4514,10 @@ addEventListener('keydown', e => { if (G.mode !== 'play') return; if (isCtrl(e.c
 addEventListener('keyup', e => { if (!isCtrl(e.code)) return; ctrlDown = false; if (performance.now() - ctrlT > 350 && G.player) G.player.runOn = false; });
 addEventListener('beforeunload', e => { if (ctrlDown && G.mode === 'play') { save(); e.preventDefault(); } });
 addEventListener('keydown', e => {
-  const k = e.code; if (G.mode === 'choice' || (e.target.tagName === 'SELECT' && k !== 'F9')) return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyM' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
+  const k = e.code; if (G.mode === 'choice' || (e.target.tagName === 'SELECT' && k !== 'F9')) return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyN' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
   if (G.mode === 'cut' || G.mode === 'talk') { if (k === 'Escape' && G.mode === 'cut') CUT.skip(); else if (['Space', 'Enter', 'KeyE'].includes(k)) DLG.next(); return; }
-  if (UI.open) { if (k === 'Escape' || k === 'Key' + UI.open) closePanel(); else if (UI.open !== 'pause' && ['KeyI', 'KeyK', 'KeyJ'].includes(k)) openPanel(k.slice(3)); return; }
-  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
+  if (UI.open) { if (k === 'Escape' || k === 'Key' + UI.open) closePanel(); else if (UI.open !== 'pause' && ['KeyI', 'KeyK', 'KeyJ', 'KeyM'].includes(k)) openPanel(k.slice(3)); return; }
+  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ' || k === 'KeyM') openPanel(k.slice(3)); else if (k === 'F9') { setMenuOpen(false); toggleDebug(); } else if (k === 'Escape') { if (menuOpen()) setMenuOpen(false); else openPanel('pause'); }
 });
 addEventListener('keyup', e => { G.input[e.code] = false; });
 
@@ -4296,7 +4813,7 @@ async function boot() {
   if (old) { const b = $('#bCont'); show(b, true); b.onclick = () => start(async () => { upgradeSave(old); if (old.quest < 3) { const c = await chooseWeapon(old); keepOne(old, c.weapon); old.diff = c.diff; } S = Object.assign(freshSave(), old); save(); refreshStats(true); equipVisual(); if (S.flags.opened) enterDistrict(S.district); else CUT.play(); }); } window.READY = 1;
 }
 /* console handle for tuning and automated playtests */
-window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: drawFrame, composer, startAct, castSkill, setMode, hurt, gainItem, award, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
+window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, setMenuOpen, MapUI, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: drawFrame, composer, startAct, castSkill, setMode, hurt, gainItem, award, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
 boot().catch(fail);
 
 </script></body></html>

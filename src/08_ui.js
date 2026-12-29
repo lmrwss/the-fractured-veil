@@ -3,14 +3,14 @@
    ===================================================================================== */
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 const setTxt = (e, t) => { if (e._t !== t) { e._t = t; e.textContent = t; } }, setX = (e, k) => { k = Math.round(clamp(k) * 1000) / 1000; if (e._x !== k) { e._x = k; e.style.transform = `scaleX(${k})`; } }, show = (e, on) => e.classList.toggle('hide', !on);
-const H = Object.fromEntries(['hud', 'hurt', 'labels', 'dmgs', 'way', 'lock', 'obj', 'modes', 'boss', 'purse', 'prompt', 'wep', 'slots', 'chain', 'toast', 'reveal', 'dlg', 'flash', 'panels', 'debug', 'title', 'titlecard', 'cut', 'skip', 'choice', 'pals', 'life'].map(k => [k, $('#' + k)]));
+const H = Object.fromEntries(['hud', 'hurt', 'labels', 'dmgs', 'way', 'lock', 'obj', 'modes', 'boss', 'purse', 'prompt', 'slots', 'toast', 'reveal', 'dlg', 'flash', 'panels', 'debug', 'title', 'titlecard', 'cut', 'skip', 'choice', 'pals', 'life', 'minimap', 'menuToggle', 'menuTray'].map(k => [k, $('#' + k)]));
 const _sp = v3();
 function project(p, out = {}) { _sp.copy(p).applyMatrix4(camera.matrixWorldInverse); out.front = _sp.z < 0; _sp.applyMatrix4(camera.projectionMatrix); out.x = (_sp.x * .5 + .5) * innerWidth; out.y = (-_sp.y * .5 + .5) * innerHeight; return out; }
 /* `kind` replaces the previous message of the same kind; repeats replace themselves */
 function toast(t, kind = t) { for (const c of [...H.toast.children]) if (c._k === kind) c.remove(); const d = el('div', 'slab', t); d._k = kind; while (H.toast.children.length > 2) H.toast.firstChild.remove(); H.toast.append(d); setTimeout(() => d.remove(), 2800); }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, listOf = a => a.length < 2 ? a[0] || '' : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
-const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
+const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm'], ['M', 'Open district map']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
 
 let REM = 16; const setRem = () => { REM = parseFloat(getComputedStyle(document.documentElement).fontSize); }, rem = n => n * REM; setRem(); addEventListener('resize', setRem);
 
@@ -21,8 +21,8 @@ function updatePops(dt) { for (let i = POPS.length - 1; i >= 0; i--) { const q =
 
 let slotUI = [], hudStale = true; const hudDirty = () => { hudStale = true; }, hudDeny = i => slotUI[i]?.e.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 130);
 function buildDock() {
-  hudStale = false; const w = curWeapon(); H.wep.innerHTML = PAPER.weapon(w); $('#wepwrap .nm').textContent = WEAPON_DATA[w].name;
-  slotUI = slotsOf().map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>${s.tag}</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) e.style.cssText = PAPER.cutOf('s:' + id); return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
+  hudStale = false;
+  slotUI = slotsOf().map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>SP</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) { e.style.cssText = PAPER.cutOf('s:' + id); e.title = `${s.name} — ${spCost(s)} SP`; } return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
 }
 const LABELS = new Map();
 function label(key, pos, name, hp, say) {
@@ -31,22 +31,22 @@ function label(key, pos, name, hp, say) {
 }
 const bark = (a, t) => { a.say = t; a.sayT = 2.8; };
 function updateHUD(dt) {
-  const p = G.player; if (!p) return; const on = G.mode === 'play'; H.hud.classList.toggle('off', !on); updatePops(dt); if (!on) return; if (hudStale) buildDock();
+  const p = G.player; if (!p) return; const on = G.mode === 'play'; H.hud.classList.toggle('off', !on); if (!on) setMenuOpen(false); updatePops(dt); if (!on) return; if (hudStale) buildDock();
   setTxt($('#lv span'), S.lvl); setX($('#hp i'), p.hp / p.max); setX($('#hp b'), p.hp / p.max); setTxt($('#life .n b'), Math.ceil(p.hp)); setTxt($('#life .n span'), `of ${p.max} HP${p.shield > 0 ? `, ${Math.ceil(p.shield)} shield` : ''}`); setTxt($('#life .n em'), `${Math.floor(p.sp)} SP`); H.life.classList.toggle('low', p.hp < p.max * .25); setX($('#sp i'), p.sp / maxSP()); setX($('#xp i'), S.lvl >= COMBAT.maxLevel ? 1 : S.xp / COMBAT.xpNext(S.lvl));
   document.querySelectorAll('#sta u i').forEach((e, i) => setX(e, p.sta - i)); G.hurtT = Math.max(0, (G.hurtT || 0) - dt * 2.2); H.hurt.style.opacity = Math.max(G.hurtT * .8, p.hp < p.max * .25 ? .35 + Math.sin(G.t * 5) * .12 : 0);
   const o = objective(); setTxt($('#obj em'), o.head); setTxt($('#obj p'), o.text); setTxt($('#obj small'), o.note || ''); const A = !G.training && step() ? arc() : null, tk = A ? `${S.arc}.${S.step}` : ''; if (H.obj._k !== tk) { H.obj._k = tk; H.obj.lastElementChild.innerHTML = A ? A.steps.map((_, i) => `<i class="${i < S.step ? 'd' : i === S.step ? 'n' : ''}"></i>`).join('') : ''; }
   // the keys, for as long as they are new
   const fk = G.allies.map(a => a.id).join(); if (H.pals._k !== fk) { H.pals._k = fk; H.pals.innerHTML = G.allies.map(a => `<div class="pal"><div class="face">${PAPER.bust(a.id)}</div><div><b>${a.name || a.def.name}</b>${ALLY_HELP[a.id] || ''}</div></div>`).join(''); } const pk = `${S.yen}|${S.ink}|${S.charms}`; if (H.purse._k !== pk) { H.purse._k = pk; H.purse.innerHTML = `<b>¥${S.yen.toLocaleString('en')}</b><span>${S.ink} Spirit Ink</span><span>${plural(S.charms, 'charm')} <kbd>H</kbd></span>`; }
   const mk = Object.keys(p.modes).join(); if (H.modes._k !== mk) { H.modes._k = mk; H.modes.replaceChildren(...Object.keys(p.modes).map(id => { const d = el('div', '', MODE_DATA[id].name); d.append(el('i')); d.dataset.id = id; return d; })); } for (const d of H.modes.children) setX(d.lastChild, p.modes[d.dataset.id] / MODE_DATA[d.dataset.id].dur);
-  const need = [null, 'Breaker', 'Finisher'][G.chain.stage]; for (const u of slotUI) { if (!u.s) continue; const c = p.cds[u.id] || 0; const pr = Math.ceil(c / u.s.cd * 100) / 100; if (u._p !== pr) { u._p = pr; u.cv.style.transform = `scaleY(${Math.min(1, pr)})`; } setTxt(u.n, c > 0 ? (c < 1 ? c.toFixed(1) : String(Math.ceil(c))) : ''); if (u.was > 0 && c <= 0) { u.e.classList.remove('ready'); void u.e.offsetWidth; u.e.classList.add('ready'); } u.was = c; u.e.classList.toggle('poor', p.sp < spCost(u.s) && p.freeT <= 0); u.e.classList.toggle('next', !!need && u.s.tag === need && c <= 0); }
-  [...H.chain.children].forEach((e, i) => { if (i < 3) e.classList.toggle('on', G.chain.stage > i); else setX(e, G.chain.stage ? G.chain.t / chainTime() : 0); });
+  for (const u of slotUI) { if (!u.s) continue; const c = p.cds[u.id] || 0; const pr = Math.ceil(c / u.s.cd * 100) / 100; if (u._p !== pr) { u._p = pr; u.cv.style.transform = `scaleY(${Math.min(1, pr)})`; } setTxt(u.n, c > 0 ? (c < 1 ? c.toFixed(1) : String(Math.ceil(c))) : ''); if (u.was > 0 && c <= 0) { u.e.classList.remove('ready'); void u.e.offsetWidth; u.e.classList.add('ready'); } u.was = c; u.e.classList.toggle('poor', p.sp < spCost(u.s) && p.freeT <= 0); }
   const b = G.boss; show(H.boss, !!b); if (b) { setTxt($('#boss h3'), b.def.name); setTxt($('#boss small'), b.def.epithet); setX($('#boss .bar i'), b.hp / b.max); setX($('#boss .bar b'), b.hp / b.max); setX($('#bpoise i'), b.st > 0 ? 0 : b.poise / b.poiseMax); }
   G.frame = (G.frame || 0) + 1; for (const e of G.enemies) if (!e.dead && !e.boss && dist2D(e.pos, p.pos) < 18) label(e, e.head(_sp).add({ x: 0, y: .42, z: 0 }), e === G.lock || dist2D(e.pos, p.pos) < 6 ? `${e.def.name}, Lv ${e.lvl}` : '', e.hp / e.max); for (const a of [...G.allies, ...G.npcs]) { if (a.sayT > 0) a.sayT -= dt; if (a.ch.root.visible && dist2D(a.pos, p.pos) < 13) label(a, v3(a.pos.x, 1.95 * a.ch.h, a.pos.z), a.name || a.def.name, null, a.sayT > 0 ? `“${a.say}”` : ''); } for (const [k, L] of LABELS) if (L.seen !== G.frame) { L.e.remove(); LABELS.delete(k); }
   show(H.lock, !!G.lock); if (G.lock) { project(G.lock.chest(_sp), _pp); show(H.lock, _pp.front); H.lock.style.transform = `translate(${_pp.x}px,${_pp.y}px)`; }
-  const w = !G.fight && o.at; show(H.way, !!w); if (w) { const q = project(v3(w[0], 2.85, w[1]), _pp), m = 60; let { x, y } = q; if (!q.front) { x = innerWidth - x; y = innerHeight - m; } H.way.style.transform = `translate(${clamp(x, m, innerWidth - m)}px,${clamp(y, q.x < rem(25) ? rem(16) : 90, innerHeight - rem(q.x > innerWidth - rem(36) || !q.front ? 14 : 5))}px)`; setTxt(H.way.children[1], Math.round(Math.hypot(w[0] - p.pos.x, w[1] - p.pos.z)) + ' m'); }
+  const w = !G.fight && o.at; show(H.way, !!w); if (w) { const q = project(v3(w[0], 2.85, w[1]), _pp), m = 60; let { x, y } = q; if (!q.front) { x = innerWidth - x; y = innerHeight - m; } H.way.style.transform = `translate(${clamp(x, m, innerWidth - m)}px,${clamp(y, q.x < rem(25) ? rem(16) : 90, innerHeight - rem(q.x < rem(16) || q.x > innerWidth - rem(28) || !q.front ? 14 : 5))}px)`; setTxt(H.way.children[1], Math.round(Math.hypot(w[0] - p.pos.x, w[1] - p.pos.z)) + ' m'); }
   let it = G.training || G.fight ? null : nearestUse();
   // a stray Hollowed down the street never hides the person the quest needs; one in your face does
   if (it && G.combatT > 0 && !(it.quest && !G.enemies.some(e => e.awake && !e.dead && dist2D(e.pos, G.player.pos) < 7))) it = null; G.near = it; show(H.prompt, !!it); if (it) setTxt(H.prompt.children[1], it.label);
+  MapUI.tick(dt);
 }
 /* card-flip reveal; queued so several rewards never overlap */
 const revealQ = []; let revealing = false;
@@ -59,18 +59,31 @@ function nextReveal() {
 /* =====================================================================================
    16. PANELS: gear, skill tree, journal, shrine, shop, pause
    ===================================================================================== */
-const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null };
+const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null, mapDist: null };
 const btn = (t, fn, off) => { const b = el('button', 'btn slab', t); b.disabled = !!off; b.onclick = () => { sfx('ui'); fn(); }; return b; };
-function openPanel(id) { if (G.training) show(H.debug, false); if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
+const menuOpen = () => !H.menuTray.classList.contains('hide');
+function setMenuOpen(on) { show(H.menuTray, on); H.menuToggle.setAttribute('aria-expanded', String(!!on)); }
+function openPanel(id, opt) {
+  setMenuOpen(false);
+  if (G.training) show(H.debug, false);
+  if (UI.open === null && G.mode !== 'play') return;
+  G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id;
+  Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false, mapDist: id === 'M' ? G.district : null });
+  if (id === 'I' && opt?.focus === 'bag') {
+    const slot = ACC_SLOTS.find(s => S.eq.acc[s] || S.accs.some(a => ACCESSORY_DATA[a].slot === s)) || ACC_SLOTS[0];
+    UI.sock = slot; UI.card = S.eq.acc[slot] || S.accs.find(a => ACCESSORY_DATA[a].slot === slot) || null;
+  }
+  G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel();
+}
 function closePanel() { UI.open = null; H.panels.replaceChildren(); G.mode = 'play'; refreshPerks(); refreshStats(); hudDirty(); save(); grabMouse(); }
 /* every panel is a sheet: a function that returns its HTML. data-a names the action in ACT, data-v its value,
    data-k keeps the keyboard focus and data-scroll the scroll position when the sheet is drawn again */
-const TABS = { I: 'Gear', K: 'Skill tree', J: 'Journal' };
+const TABS = { I: 'Gear', K: 'Skill tree', J: 'Journal', M: 'Map' };
 const sheet = (title, body) => `<div class="sheet" role="dialog" aria-label="${title}"><header><h2>${title}</h2>${TABS[UI.open] ? `<nav class="tabs">${Object.entries(TABS).map(([k, n]) => `<button class="slab" data-a="tab" data-v="${k}" data-k="tab-${k}" ${k === UI.open ? 'aria-current="true"' : ''}>${n}<kbd>${k}</kbd></button>`).join('')}</nav>` : ''}<button class="x slab" data-a="close" data-k="x">${UI.open === 'pause' ? 'Resume' : 'Close'}<kbd>Esc</kbd></button></header><div class="in">${body}</div></div>`;
-const PANELS = { I: gearPanel, K: treePanel, J: journalPanel, shrine: shrinePanel, shop: shopPanel, pause: pausePanel };
+const PANELS = { I: gearPanel, K: treePanel, J: journalPanel, M: () => MapUI.panel(), shrine: shrinePanel, shop: shopPanel, pause: pausePanel };
 function drawPanel() {
   const P = H.panels, at = {}, key = P.contains(document.activeElement) && document.activeElement.dataset.k; for (const e of P.querySelectorAll('[data-scroll]')) at[e.dataset.scroll] = e.scrollTop; const all = P.querySelector('.in')?.scrollTop || 0;
-  P.innerHTML = PANELS[UI.open](); for (const e of P.querySelectorAll('[data-scroll]')) e.scrollTop = at[e.dataset.scroll] || 0; P.querySelector('.in').scrollTop = all; if (!('route' in at)) P.querySelector('.route [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); if (key) P.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true }); drawThread();
+  P.innerHTML = PANELS[UI.open](); for (const e of P.querySelectorAll('[data-scroll]')) e.scrollTop = at[e.dataset.scroll] || 0; P.querySelector('.in').scrollTop = all; if (!('route' in at)) P.querySelector('.route [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); if (key) P.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true }); drawThread(); if (UI.open === 'M') MapUI.drawFull();
 }
 /* the red thread through the faces on the quest slip */
 function drawThread() { const s = $('.thread'); if (!s) return; const R = s.parentElement, o = R.getBoundingClientRect(), p = [...R.querySelectorAll('.fa')].map(f => { const r = f.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + R.scrollTop + r.height / 2]; }); s.style.height = R.scrollHeight + 'px'; s.innerHTML = `<polyline points="${p.map(q => q.map(v => v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#b5152b" stroke-width="3"/>`; }
@@ -87,7 +100,7 @@ function gearPanel() {
   return sheet('Gear', `<div class="gear"><div class="rack"><div class="bench slab"><h3>${W.name}</h3><p>${W.desc}</p><div class="wp">${PAPER.weapon(w)}</div><div class="sk">${sl.map((id, n) => `<button class="so ${k === n ? 'sel' : ''}" data-k="so-${n}" data-a="sock" data-v="${n}" aria-label="Socket ${n + 1}: ${id ? SKILL_DATA[id].name : 'empty'}"><span class="hole ${id ? 'f' : ''}" style="${id ? PAPER.cutOf('s:' + id) : ''}">${id ? PAPER.pic('s:' + id) : n + 1}</span><span>${id ? SKILL_DATA[id].name : 'Empty socket'}</span></button>`).join('')}</div></div>
     <div class="worn">${ACC_SLOTS.map((s, n) => { const id = S.eq.acc[s], some = S.accs.some(a => ACCESSORY_DATA[a].slot === s); return `<button class="${k === s ? 'sel' : ''}" data-k="ac-${n}" data-a="aslot" data-v="${s}" ${some ? '' : 'disabled'}>${PAPER.acc(id)}<span><b>${id ? ACCESSORY_DATA[id].name : s}</b>${id ? s : some ? 'Nothing worn' : 'Nothing yet'}</span></button>`; }).join('')}</div></div>
     <div class="binder slab">${acc ? `<h3>${k} <small>one at a time</small></h3><div class="cards scroll" data-scroll="binder">${mine.map(id => PAPER.card('a:' + id, `${UI.card === id ? 'sel' : ''} ${S.eq.acc[k] === id ? 'eq' : ''}`, `data-k="a-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
-    <div class="note">${pickAcc ? `<div><h4>${pickAcc.name}</h4><p>${pickAcc.desc}</p></div><button class="btn slab" data-k="wear" data-a="wear">${S.eq.acc[k] === UI.card ? 'Take it off' : 'Wear it'}</button>` : '<p>Pick something to wear here.</p>'}</div>`
+    <div class="note">${pickAcc ? `<div><h4>${pickAcc.name}</h4><p>${pickAcc.desc}</p></div><button class="btn slab" data-k="wear" data-a="wear">${S.eq.acc[k] === UI.card ? 'Take it off' : 'Wear it'}</button>` : `<p>${mine.length ? 'Pick something to wear here.' : 'No accessories in this slot yet. Earn them from quests, the Pawnbroker, or bosses.'}</p>`}</div>`
     : `<h3>${k === null ? plural(owned.length, 'skill card') : `Pick a card for socket ${k + 1}`} <small>${k === null ? `of ${all.length}` : `${plural(owned.length, 'card')} to choose from`}</small></h3><div class="cards scroll" data-scroll="binder">${owned.map(id => PAPER.card('s:' + id, `${UI.card === id ? 'sel' : ''} ${sl.includes(id) ? 'eq' : ''}`, `data-k="c-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
     <div class="note">${own ? `<div><h4>${c.name}</h4><p>${c.desc} Costs ${spCost(c)} SP, ready again in ${c.cd}s.</p><p>${notchText(c.rarity)}. Level ${own.lv}${own.n > 1 ? `, ${plural(own.n - 1, 'spare')}` : ''}. ${socketed(UI.card) ? 'In a socket.' : 'Not socketed.'}</p></div>${socketed(UI.card) ? '<button class="btn slab" data-k="out" data-a="out">Take it out</button>' : '<button class="btn slab" data-k="put" data-a="put">Socket it</button>'}` : '<p>Cards with a brass edge are in a socket. An Opener, a Breaker, then a Finisher in quick order rings a Resonance Chain.</p>'}</div>`}</div></div>`);
 }
@@ -123,7 +136,7 @@ function shrinePanel() {
 function pausePanel() {
   const row = (k, a, v, t, em) => `<button class="slab" data-k="${k}" data-a="${a}" data-v="${v}">${t}${em ? `<em>${em}</em>` : ''}</button>`;
   return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('d', 'opt', 'diff', 'Difficulty', hardness().name.toLowerCase())}${row('q', 'quit', '', G.training ? 'Exit training' : 'Save and return to title')}</div>
-    <div><div class="keys">${[...KEYS, ['M', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">${G.training ? 'Training leaves your story save unchanged.' : 'Progress saves by itself after every fight and reward.'}</p></div></div>`);
+    <div><div class="keys">${[...KEYS, ['N', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">${G.training ? 'Training leaves your story save unchanged.' : 'Progress saves by itself after every fight and reward.'}</p></div></div>`);
 }
 
 const ACT = {
@@ -141,7 +154,20 @@ const ACT = {
   buy(v) { if (v === 'charm') { S.yen -= CHARM.price; S.charms++; } else { S.yen -= ACCESSORY_DATA[v].price; gainItem('a:' + v); } return 'swap'; },
   pick(v) { UI.shrine = v; }, deepen() { const c = S.cards[UI.shrine]; S.ink -= lvCost(UI.shrine); c.lv++; return 'level'; }, grind() { S.cards[UI.shrine].n--; S.ink += RARITY[SKILL_DATA[UI.shrine].rarity].ink; return 'card'; }, draw() { S.ink -= RARITY[SKILL_DATA[UI.shrine].rarity].craft; gainItem('s:' + UI.shrine); },
   opt(v) { if (v === 'diff') { const L = Object.keys(DIFFICULTY_DATA); S.diff = L[(L.indexOf(S.diff) + 1) % L.length]; for (const e of G.enemies) if (!e.dead) toughen(e); save(); } else if (v === 'flash') { G.reduceFlash = !G.reduceFlash; localStorage.setItem('fractured-veil-flash', G.reduceFlash ? '1' : ''); } else if (v === 'sound') AudioSys.mute(); else GFX.pick({ auto: 'full', full: 'light', light: 'auto' }[GFX.mode]); },
+  mapDist(v) { UI.mapDist = v; },
+  mapTravel(v) {
+    if (G.training || G.fight || G.boss) { toast('Finish the current fight before travelling'); return 'deny'; }
+    if (!MapUI.unlocked(v)) { toast('District not unlocked yet'); return 'deny'; }
+    closePanel();
+    if (v !== G.district) travel(v);
+  },
   quit() { save(); location.reload(); },
 };
-H.panels.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !UI.open) return; const s = ACT[b.dataset.a](b.dataset.v); if (['tab', 'close', 'rematch', 'quit'].includes(b.dataset.a)) return; sfx(s || 'ui'); if (UI.open) drawPanel(); });
-$('#menus').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openPanel(b.dataset.open); });
+H.panels.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !UI.open) return; const s = ACT[b.dataset.a](b.dataset.v); if (['tab', 'close', 'rematch', 'quit', 'mapTravel'].includes(b.dataset.a)) return; sfx(s || 'ui'); if (UI.open) drawPanel(); });
+H.menuToggle.addEventListener('click', () => { sfx('ui'); setMenuOpen(!menuOpen()); });
+H.menuTray.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.action === 'debug') { setMenuOpen(false); sfx('ui'); toggleDebug(); return; }
+  if (b.dataset.open) openPanel(b.dataset.open, { focus: b.dataset.focus });
+});
+H.minimap.addEventListener('click', () => { if (G.mode === 'play') openPanel('M'); });
