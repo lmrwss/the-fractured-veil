@@ -36,7 +36,7 @@ function keepOne(o, w) {
 }
 let S = freshSave();
 const SAVE_KEY = 'fractured-veil-save';
-const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* private mode */ } };
+const save = () => { if (G.training) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* private mode */ } };
 const after = (t, fn) => G.timers.push({ t, fn });
 
 /* ---- combined perks from tree + accessories: the only place effects are gathered ---- */

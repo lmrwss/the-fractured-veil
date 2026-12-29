@@ -299,6 +299,18 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 }
 @media (max-height:560px) and (min-width:761px){#prompt{bottom:10.5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#skillname.go,#chainpop.go{animation:hold 1.2s steps(1)!important}#reveal .pz{animation:hold 3s steps(1)!important}@keyframes hold{0%,99%{opacity:1}}}
+#debug.training{top:1rem;max-height:calc(100dvh - 2rem);width:min(24rem,94vw);gap:.55rem;border-left-color:var(--brass)}
+#debug.training .row{display:flex;gap:.35rem;align-items:center}
+#debug.training .row>*{flex:1;min-width:0}
+#debug.training h4{margin:0;color:var(--bone)}
+#debug.training .btn{font-size:.92rem;min-height:2.1rem}
+#debug.training .grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+#debug.training .grid .btn{text-align:left;line-height:1.1;padding:.48rem .72rem}
+#debug.training select{font:inherit;color:var(--bone);background:var(--ink);padding:.32rem;border:1px solid var(--ash)}
+#debug.training small{color:var(--bone2);font-weight:700}
+#debug.training .row select{flex:2}
+#debug.training .btn.on{--face:var(--crimson)}
+#debug.training .btn:disabled{opacity:.6}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.7.0/lib/three-vrm.module.min.js"}}</script>
 </head>
@@ -1023,7 +1035,7 @@ function keepOne(o, w) {
 }
 let S = freshSave();
 const SAVE_KEY = 'fractured-veil-save';
-const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* private mode */ } };
+const save = () => { if (G.training) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* private mode */ } };
 const after = (t, fn) => G.timers.push({ t, fn });
 
 /* ---- combined perks from tree + accessories: the only place effects are gathered ---- */

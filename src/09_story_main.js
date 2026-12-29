@@ -20,10 +20,10 @@ const _camT = v3(), _camV = v3(), setFov = f => { if (Math.abs(camera.fov - f) >
 G.input = {}; const cv0 = renderer.domElement; let dragging = false;
 function grabMouse() { if (G.mode !== 'play' || document.pointerLockElement) return; try { cv0.requestPointerLock?.()?.catch?.(() => {}); } catch { /* the browser refused; dragging still turns the camera */ } }
 const buffer = b => { if (G.mode === 'play' && !G.player.dead) G.player.buf = { t: .34, ...b }; };
-addEventListener('mousedown', e => { if (G.mode === 'cut' || G.mode === 'talk') { if (!e.target.closest('#skip')) DLG.next(); return; } if (G.mode !== 'play' || e.target.closest('#debug,#menus,#panels')) return; dragging = true; if (e.button === 0) buffer({ k: 'atk' }); grabMouse(); });
+addEventListener('mousedown', e => { if (G.mode === 'cut' || G.mode === 'talk') { if (!e.target.closest('#skip')) DLG.next(); return; } if (G.mode !== 'play' || e.target.closest('#debug,#menus,#panels')) return; if (G.training) show(H.debug, false); dragging = true; if (e.button === 0) buffer({ k: 'atk' }); grabMouse(); });
 addEventListener('mouseup', () => { dragging = false; }); addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (G.mode !== 'play' || !(document.pointerLockElement || dragging)) return; if (!G.lock) CAM.yaw -= clamp(e.movementX, -160, 160) * .0026; CAM.pitch = clamp(CAM.pitch + clamp(e.movementY, -160, 160) * .0021, -.18, 1.15); });
-addEventListener('wheel', e => { if (G.mode === 'play') CAM.dist = clamp(CAM.dist + Math.sign(e.deltaY) * .4, 2.8, 8); }, { passive: true });
+addEventListener('wheel', e => { if (G.mode === 'play' && !H.debug.contains(e.target)) CAM.dist = clamp(CAM.dist + Math.sign(e.deltaY) * .4, 2.8, 8); }, { passive: true });
 document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement && ['choice', 'panel', 'pause', 'talk'].includes(G.mode)) { G.noPause = true; document.exitPointerLock(); return; } // a capture asked for just before a screen opened
   document.documentElement.classList.toggle('locked', !!document.pointerLockElement); if (!document.pointerLockElement && G.mode === 'play' && document.hasFocus() && !G.noPause) openPanel('pause'); G.noPause = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play' && G.player && !G.player.dead) save(); });
@@ -36,7 +36,7 @@ addEventListener('keydown', e => { if (G.mode !== 'play') return; if (isCtrl(e.c
 addEventListener('keyup', e => { if (!isCtrl(e.code)) return; ctrlDown = false; if (performance.now() - ctrlT > 350 && G.player) G.player.runOn = false; });
 addEventListener('beforeunload', e => { if (ctrlDown && G.mode === 'play') { save(); e.preventDefault(); } });
 addEventListener('keydown', e => {
-  const k = e.code; if (G.mode === 'choice') return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyM' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
+  const k = e.code; if (G.mode === 'choice' || (e.target.tagName === 'SELECT' && k !== 'F9')) return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyM' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
   if (G.mode === 'cut' || G.mode === 'talk') { if (k === 'Escape' && G.mode === 'cut') CUT.skip(); else if (['Space', 'Enter', 'KeyE'].includes(k)) DLG.next(); return; }
   if (UI.open) { if (k === 'Escape' || k === 'Key' + UI.open) closePanel(); else if (UI.open !== 'pause' && ['KeyI', 'KeyK', 'KeyJ'].includes(k)) openPanel(k.slice(3)); return; }
   if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
@@ -151,6 +151,7 @@ let preN = 0; async function preload(list) { const n = ++preN, need = {}; for (c
 const arc = () => STORY_ARC_DATA[S.arc], step = () => arc()?.playable ? arc().steps[S.step] : null;
 const stepHome = st => { const has = d => DISTRICT_DATA[d].npcs?.some(n => (n.who || n.id) === st.npc), home = arc().district; return st.in || (st.type !== 'talk' || has(home) ? home : ORDER.find(has)); };
 function objective() {
+  if (G.training) return { head: 'Training Mode', text: 'F9 opens the skill panel', note: 'Unlimited HP and SP' };
   const F = G.fight, st = step(); if (F) { const left = F.list.filter(e => !e.dead).length + F.pending; return { head: F.title, text: F.kind === 'boss' ? `Defeat ${F.name}` : F.wait > 0 || !left ? 'It is over' : `${F.goal}, ${left} left`, note: 'Solo' }; }
   if (!st) return { head: ENDING_DATA[S.flags.ending]?.title || 'The story is over', text: 'Take bounties, call back old bosses from the journal, or finish your deck', note: 'Every district is open' }; const home = stepHome(st), A = arc(), part = `Part ${S.step + 1} of ${A.steps.length}`;
   if (G.district === home) { const n = st.type === 'talk' && G.npcs.find(n => n.who === st.npc); return { head: A.quest, text: st.text, note: part, at: n ? [n.pos.x, n.pos.z] : st.type === 'warp' ? placeOf(gateToward(st.to)?.id, st.at) : st.type === 'slay' ? st.at : arenaC() }; }
@@ -238,6 +239,7 @@ async function getUp() { const p = G.player, line = pick(['Akane drags you out b
    ===================================================================================== */
 function toggleDebug() { const on = H.debug.classList.contains('hide'); show(H.debug, on); if (on) { drawDebug(); G.noPause = true; document.exitPointerLock?.(); } }
 function drawDebug() {
+  if (G.training) return Training.draw();
   const h = t => el('h4', '', t), ally = id => { const b = btn(`${ALLY_DATA[id].name} as ally: ${G.allies.some(a => a.id === id) ? 'on' : 'off'}`, async () => { if (G.allies.some(a => a.id === id)) { if (G.debugAlly) delete G.debugAlly[id]; dropAlly(id); } else { (G.debugAlly ||= {})[id] = 1; await toArena(); await addAlly(id); if (!G.fight && !G.enemies.some(e => e.awake)) { const st = step(); if (st?.type !== 'boss') startHunt(); } } drawDebug(); }); b.classList.toggle('on', G.allies.some(a => a.id === id)); return b; };
   const previewStrike = sword => {
     const p = G.player;
@@ -272,15 +274,29 @@ function drawDebug() {
     };
     play(0);
   };
-  const previewCards = ['ink_blossom', 'rift_draw', 'absolute_repulse', 'pyre_of_ash', 'parting_blow', 'spiral_drive'];
-  H.debug.replaceChildren(h('Combat tests'),
+  const picker = el('select');
+  picker.setAttribute('aria-label', 'Preview a skill');
+  for (const type of ['Sword', 'Staff', 'Gauntlets', 'Any']) {
+    const group = document.createElement('optgroup');
+    group.label = type === 'Any' ? 'Universal' : type;
+    for (const [id, card] of Object.entries(SKILL_DATA))
+      if (card.type === type) group.append(new Option(card.name, id));
+    picker.append(group);
+  }
+  const castPreview = () => {
+    const type = SKILL_DATA[picker.value].type;
+    const w = type === 'Any' ? curWeapon() : Object.keys(WEAPON_DATA).find(w => WEAPON_DATA[w].type === type);
+    preview(w, null, picker.value);
+  };
+  H.debug.replaceChildren(btn('Enter Training Mode', Training.enter), h('Combat tests'),
     btn('Sword combo hit 3', () => previewStrike(true)),
     btn('Blackened Oath', () => previewStrike(false)),
     btn('Repulse duck overlap', checkDuck),
+    picker, btn('Cast selected skill', castPreview),
     btn('Sword hits 1-2', () => preview('katana', [0, 1])),
     btn('Staff combo', () => preview('staff', [0, 1, 2])),
     btn('Gauntlets combo', () => preview('wraps', [0, 1, 2])),
-    ...previewCards.map(id => btn('Test ' + SKILL_DATA[id].name, () =>
+    ...['ink_blossom', 'rift_draw', 'absolute_repulse', 'pyre_of_ash', 'parting_blow', 'spiral_drive'].map(id => btn('Test ' + SKILL_DATA[id].name, () =>
       preview(Object.keys(WEAPON_DATA).find(w => WEAPON_DATA[w].type === SKILL_DATA[id].type), null, id))),
     h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(usable()))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), ...Object.keys(NEW_CARDS).map(id => btn('Drop ' + SKILL_DATA[id].name, () => near('s:' + id))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card', () => { for (const k of usable()) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
 }
@@ -298,7 +314,7 @@ function tick(dt) {
   G.t += dt; if (tick.m !== G.mode) { tick.m = G.mode; document.body.classList.toggle('scene', G.mode !== 'play'); } const M = G.mode, focus = M === 'cut' ? CUT.look : M === 'intro' && G.introE ? G.introE.pos : G.player.pos; let sim = dt;
   if (M === 'play') {
     if (G.tsT > 0 && (G.tsT -= dt) <= 0) G.timeScale = 1; if (G.slowT > 0) G.slowT -= dt; let et = G.slowT > 0 ? .25 : 1; for (const m in G.player.modes) et = Math.min(et, MODE_DATA[m].enemyTime || 1); G.enemyTime = et;
-    if (G.hitstop > 0) { G.hitstop -= dt; sim *= .05; } sim *= G.timeScale; stepCombat(sim); if (G.mode === 'play') stepFight(sim); stepLife(sim); if (G.player.dead && (G.downT -= dt) <= 0 && G.mode === 'play') getUp(); if (G.mode === 'play') playCamera(dt);
+    if (G.hitstop > 0) { G.hitstop -= dt; sim *= .05; } sim *= G.timeScale; stepCombat(sim); if (G.training) Training.update(); else { if (G.mode === 'play') stepFight(sim); stepLife(sim); } if (G.player.dead && (G.downT -= dt) <= 0 && G.mode === 'play') getUp(); if (G.mode === 'play') playCamera(dt);
   } else if (M === 'cut') CUT.update(dt); else if (M === 'talk') { stepLife(dt); for (const a of [G.player, ...G.allies, ...G.enemies]) if (!a.dead) a.anim(dt); talkCamera(dt); } else if (M === 'intro') stepIntro(dt); else if (M === 'title') titleView(dt); else sim = 0;
   if (M === 'cut' || M === 'talk') DLG.update(dt); G.dimT = Math.max(0, G.dimT - sim); G.shake = Math.max(0, G.shake - dt * 2.6); FX.update(sim); PARTS.update(sim); updateWorld(dt, focus); updateHUD(dt); AudioSys.music();
   G.impactT = Math.max(0, G.impactT - dt); G.linesT = Math.max(0, (G.linesT || 0) - dt); const ec = skyW.ink * (M === 'cut' ? 0 : 1); GU.uImpact.value = G.impactT > 0 ? 1 : 0; GU.uInv.value = G.impactInv || 0; GU.uBW.value = Math.max(G.bw, ec * .92); GU.uKeep.value = ec; GU.uAb.value = damp(GU.uAb.value, .12 + G.shake * .9 + (G.player.dashing > 0 ? .5 : 0), 14, dt); GU.uLines.value = clamp(G.linesT * 3) * .7; GU.uSlow.value = damp(GU.uSlow.value, G.slowT > 0 && M === 'play' ? 1 : 0, 10, dt);
@@ -315,6 +331,7 @@ async function boot() {
   say('Loading district…'); await showDistrict('kurosawa'); say('Loading characters…'); await loadProps(); const p = await makePlayer(), [x, z, yaw] = placeOf('spawn', G.D.spawn); p.place(x, z, yaw || 0); await fillNpcs(); syncGate(); say('Drawing cards…'); await PAPER.load(); $('#title').prepend(...el2(PAPER.ring())); prewarm();
   const timer = new THREE.Timer(); timer.connect(document); renderer.setAnimationLoop(() => { timer.update(); if (window.VEIL.hold) return; if (G.mode === 'play') GFX.frame(timer.getDelta()); try { tick(clamp(timer.getDelta(), 0, .05)); drawFrame(); } catch (e) { fail(e); } });
   const start = fn => { AudioSys.start(); show(H.title, false); fn(); }; say('New game'); go.disabled = false; go.classList.toggle('lt', !old); go.onclick = () => start(async () => { const c = await chooseWeapon(); S = freshSave(c.weapon); S.diff = c.diff; refreshStats(true); equipVisual(); save(); CUT.play(); }); H.skip.onclick = () => CUT.skip();
+  go.after(btn('Training Mode', () => start(Training.enter)));
   if (old) { const b = $('#bCont'); show(b, true); b.onclick = () => start(async () => { upgradeSave(old); if (old.quest < 3) { const c = await chooseWeapon(old); keepOne(old, c.weapon); old.diff = c.diff; } S = Object.assign(freshSave(), old); save(); refreshStats(true); equipVisual(); if (S.flags.opened) enterDistrict(S.district); else CUT.play(); }); } window.READY = 1;
 }
 /* console handle for tuning and automated playtests */

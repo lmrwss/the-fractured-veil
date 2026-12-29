@@ -50,8 +50,8 @@ const FX = {
   add(obj, life, upd, opt = {}) { scene.add(obj); const e = { obj, t: 0, life, upd, foe: opt.foe, end: opt.end, dead: false }; this.live.push(e); upd?.(0, e, 0); return e; },
   mesh(geo, kind, u, order = 5) { const m = new THREE.Mesh(geo, fxMat(kind, u)); m.frustumCulled = false; m.renderOrder = order; return m; },
   drop(e) { e.obj.removeFromParent(); e.obj.traverse(o => { if (o.userData.own) o.geometry.dispose(); if (o.userData.skel) o.userData.skel.dispose(); if (o.material && !o.userData.keep) o.material.dispose(); }); e.end?.(); },
-  update(dt) { for (let i = this.live.length - 1; i >= 0; i--) { const e = this.live[i], d = dt * (e.foe ? G.enemyTime : 1); e.t += d; if (e.dead || e.t >= e.life) { this.live.splice(i, 1); this.drop(e); } else e.upd?.(e.t / e.life, e, d); } },
-  clear() { for (const e of this.live) this.drop(e); this.live.length = 0; },
+  update(dt) { for (let i = this.live.length - 1; i >= 0; i--) { const e = this.live[i], d = dt * (e.foe ? G.enemyTime : 1); e.t += d; if (e.dead || e.t >= e.life) { this.live.splice(i, 1); this.drop(e); } else e.upd?.(e.t / e.life, e, d); } SkillInk.update(dt); },
+  clear() { for (const e of this.live) this.drop(e); this.live.length = 0; SkillInk.clear(); },
 };
 const setT = (m, k) => { m.material.uniforms.uT.value = k; };
 
@@ -63,6 +63,7 @@ const PARTS = (() => {
     fragmentShader: `varying vec4 vC;varying float vK,vS;uniform float uTime;${NOISE}void main(){vec2 q=gl_PointCoord-.5;float r=length(q)*2.;if(r>1.)discard;float a;float ink=0.;vec3 c=vC.rgb;if(vK<.5){a=smoothstep(1.,.25,r);c*=2.2;}else if(vK<1.5){a=smoothstep(1.,.1,r+fbm(q*4.+vS*9.)*.7-.2)*.42;ink=.7;}else{a=smoothstep(.95,.82,r+vn(q*7.+vS*20.)*.45);ink=1.;}a*=vC.a;gl_FragColor=vec4(c*a,a*ink);}` });
   const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 6; scene.add(pts);
   return {
+    clear() { L.fill(0); C.fill(0); Z.fill(0); dirty = true; },
     emit(x, y, z, vx, vy, vz, c, size, life, grav, kind) { const i = head = (head + 1) % N, q = i * 3; P[q] = x; P[q + 1] = y; P[q + 2] = z; V[q] = vx; V[q + 1] = vy; V[q + 2] = vz; const k = col(c); C[i * 4] = k.r; C[i * 4 + 1] = k.g; C[i * 4 + 2] = k.b; C[i * 4 + 3] = 1; Z[i * 2] = size; Z[i * 2 + 1] = kind; L[i * 5] = life; L[i * 5 + 1] = life; L[i * 5 + 2] = grav; L[i * 5 + 3] = size; L[i * 5 + 4] = kind; },
     update(dt) {
       uH.value = renderer.domElement.height * .5; let any = false; for (let i = 0; i < N; i++) { const l = i * 5; if (L[l] <= 0) continue; any = true; L[l] -= dt; const q = i * 3, k = Math.max(0, L[l] / L[l + 1]), sm = L[l + 4] === 1, dr = Math.exp(-dt * (sm ? 2.2 : 1.6)); V[q] *= dr; V[q + 2] *= dr; V[q + 1] = V[q + 1] * dr + L[l + 2] * dt; P[q] += V[q] * dt; P[q + 1] += V[q + 1] * dt; P[q + 2] += V[q + 2] * dt; if (P[q + 1] < .03 && V[q + 1] < 0) { P[q + 1] = .03; V[q + 1] *= -.3; } C[i * 4 + 3] = sm ? Math.sin(Math.min(1, (1 - k) * 4) * 1.57) * k : Math.min(1, k * 2); Z[i * 2] = sm ? L[l + 3] * (1.5 - k * .8) : L[l + 3] * (.35 + .65 * k); }
@@ -132,8 +133,8 @@ const HIT_FX = {
   cut: { c: ['#ffffff', '#9fd0ff'], star: '#ffffff', sfx: 'cut' }, fire: { c: ['#ffcf6a', '#ff5a1f'], star: '#ffb46a', sfx: 'hit' }, ice: { c: ['#ffffff', '#8fdcff'], star: '#bfeaff', sfx: 'cut' }, volt: { c: ['#ffffff', '#38d8ff'], star: '#9af0ff', sfx: 'hit' },
   null: { c: ['#c9a6ff', '#5a1cff'], star: '#b98cff', sfx: 'hit' }, blunt: { c: ['#ffffff', '#8ff0ff'], star: '#d6fdff', sfx: 'hit' }, black: { c: ['#ff1230', '#ff7a86'], star: '#ff3048', sfx: 'crit' }, claw: { c: ['#ff8a9a', '#d8203a'], star: '#ff9aa6', sfx: 'hit' },
 };
-function hitFx(pos, kind, dir, crit, blood) {
-  const h = HIT_FX[kind] || HIT_FX.cut; starFx(pos, crit ? 2.6 : 1.5, crit ? '#ffd75e' : h.star, crit ? .2 : .13);
+function hitFx(pos, kind, dir, crit, blood, skill) {
+  const h = HIT_FX[kind] || HIT_FX.cut; if (CardInk.styles[skill]) CardInk.cross(skill,pos,crit ? .91 : .58,.15,3); else starFx(pos, crit ? 2.6 : 1.5, crit ? '#ffd75e' : h.star, crit ? .2 : .13);
   burst(pos, { n: crit ? 18 : 9, c: h.c, speed: crit ? 11 : 8, size: .075, life: .4, dir, spread: .7, up: 2, grav: -9 }); if (blood) burst(pos, { n: 5, c: blood, speed: 5, size: .15, life: .55, dir, spread: .8, up: 2, grav: -12, kind: 'ink' });
 }
 
@@ -205,3 +206,122 @@ function inkWave(style, origin, yaw, radius, life, core, rim, tilt=0) {
     s.alpha.value*=.82;
   },false,style);
 }
+
+// One fixed instance batch per silhouette. A slot owns its world transform,
+// velocity and shader parameters for its full lifetime, including delayed starts.
+const SkillInk = (() => {
+  function strip(fn, n=48) {
+    const xyz=[], uv=[], indices=[];
+    for(let i=0;i<=n;i++) {
+      for(let j=0;j<2;j++) { xyz.push(...fn(i/n,j,i)); uv.push(i/n,j); }
+      const k=i*2;
+      if(i<n) indices.push(k,k+1,k+2,k+2,k+1,k+3);
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    g.setIndex(indices);
+    return g;
+  }
+  const material=new THREE.ShaderMaterial({
+    side:THREE.DoubleSide,transparent:true,depthWrite:false,
+    uniforms:{grain:{value:inkErosion}},
+    vertexShader:`attribute vec3 hot, rim; attribute vec2 phase;
+      varying vec3 a,b; varying vec2 st,life;
+      void main(){
+        a=hot;b=rim;st=uv;life=phase;
+        gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`uniform sampler2D grain;
+      varying vec3 a,b; varying vec2 st,life;
+      void main(){
+        vec2 q=st*vec2(.83,.13)-vec2(life.x*.22,0.);
+        float n=.68*texture2D(grain,q).r+.32*texture2D(grain,q*3.7).r;
+        float d=abs(st.y*2.-1.)+(n-.5)*.29;
+        float erode=smoothstep(.46,1.,life.x)*1.38+.27*d;
+        float alpha=smoothstep(erode,erode+.085,n+.29)*life.y;
+        if(alpha<.025 || d>1.) discard;
+        vec3 band=mix(a,b,step(.36,d));
+        band=mix(band,vec3(.007,.004,.012),step(.83,d));
+        gl_FragColor=vec4(band,alpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  material.forceSinglePass=true;
+  const batches=[], colors=new Map();
+  function batch(key,geo,capacity) {
+    const mesh=new THREE.InstancedMesh(geo,material,capacity);
+    mesh.count=0;mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=7;
+    mesh.name='SkillInk/'+key;
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    const attr=(name,n)=>{
+      const data=new THREE.InstancedBufferAttribute(new Float32Array(capacity*n),n);
+      data.setUsage(THREE.DynamicDrawUsage); geo.setAttribute(name,data);return data;
+    };
+    const slots=Array.from({length:capacity},()=>({
+      node:new THREE.Object3D(),velocity:v3(),size:v3(),active:false
+    }));
+    batches.push({key,mesh,slots,hot:attr('hot',3),rim:attr('rim',3),phase:attr('phase',2)});
+    scene.add(mesh);
+  }
+  batch('ring',strip((t,j)=>[Math.cos(TAU*t)*(1-.12*j),0,Math.sin(TAU*t)*(1-.12*j)]),96);
+  batch('arc',strip((t,j)=>{
+    const a=(t-.5)*3.6,r=1-.23*j*Math.sin(Math.PI*t);
+    return [Math.sin(a)*r,0,Math.cos(a)*r];
+  }),96);
+  batch('shard',new THREE.OctahedronGeometry(1),192);
+  batch('ray',strip((t,j)=>[(j-.5)*(.04+.96*Math.sin(Math.PI*t)),0,t],20),160);
+  batch('bolt',strip((t,j,i)=>[(j-.5)*(1-.7*t)+Math.sin(i*47)*1.6*Math.sin(t*Math.PI),.3*Math.sin(i*13),t],16),128);
+  batch('orb',new THREE.SphereGeometry(1,24,14),16);
+  const byName=Object.fromEntries(batches.map(b=>[b.key,b]));
+  function color(hex) {
+    if(!colors.has(hex)) colors.set(hex,new THREE.Color(hex));
+    return colors.get(hex);
+  }
+  function emit(shape,key,p,yaw,life,x,y,z,hot,rim,delay=0) {
+    const slots=byName[shape].slots;
+    let s=slots[0];
+    for(let i=0;i<slots.length;i++){
+      if(!slots[i].active){s=slots[i];break;}
+      if(slots[i].life!==Infinity && (s.life===Infinity || slots[i].t>s.t))s=slots[i];
+    }
+    s.active=true;s.key=key;s.life=life;s.t=-delay;s.alpha=1;
+    s.hot=color(hot);s.rim=color(rim);s.grow=0;s.spin=0;s.track=null;
+    s.velocity.set(0,0,0);s.size.set(x,y,z);
+    s.node.position.copy(p);s.node.rotation.set(0,yaw,0,'YXZ');
+    return s;
+  }
+  function update(dt) {
+    for(const b of batches){
+      let n=0;
+      for(let i=0;i<b.slots.length;i++){
+        const s=b.slots[i];if(!s.active)continue;
+        s.t+=dt;
+        if(s.t>=s.life || s.track?.ended || (s.track && s.serial!==s.track.serial)){s.active=false;s.track=null;continue;}
+        if(s.t<0)continue;
+        const u=s.t/s.life, m=s.node;
+        if(s.track){
+          m.position.copy(s.track.position);
+          m.quaternion.copy(s.track.quaternion);
+        } else {
+          m.position.addScaledVector(s.velocity,Math.min(s.t,dt));
+          if(s.spin)m.rotateY(s.spin*dt);
+        }
+        m.scale.copy(s.size).multiplyScalar(1+s.grow*(smooth(0,.67,u)-1));
+        m.updateMatrix();b.mesh.setMatrixAt(n,m.matrix);
+        b.hot.setXYZ(n,s.hot.r,s.hot.g,s.hot.b); b.rim.setXYZ(n,s.rim.r,s.rim.g,s.rim.b);
+        b.phase.setXY(n++,u,s.alpha);
+      }
+      b.mesh.count=n;b.mesh.visible=n>0;
+      if(n) b.mesh.instanceMatrix.needsUpdate=b.hot.needsUpdate=b.rim.needsUpdate=b.phase.needsUpdate=true;
+    }
+  }
+  function clear(){
+    for(const b of batches){
+      for(const s of b.slots){s.active=false;s.track=null;}
+      b.mesh.visible=false;b.mesh.count=0;
+    }
+  }
+  return {emit,update,clear};
+})();

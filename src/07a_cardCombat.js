@@ -256,3 +256,198 @@
     absolute_repulse:repulse,pyre_of_ash:pyre,parting_blow:part,spiral_drive:drive};
   ACTION_OPS.releaseCard=(a,o,c)=>{sfx(c.skill,a.pos);handlers[c.skill](a,c);};
 }
+
+// Only the original sixteen cards use this dispatch. Gameplay events still
+// run on the original timeline, including projectile collision and delayed hits.
+const CardInk = (() => {
+  const {emit}=SkillInk;
+  const styles={
+    crescent:['cres','#f5fcff','#478eff'], solar:['sun','#fff2a1','#ff5416'],
+    severing:['galeCut','#e5ffff','#72cfed'], ninefold:['nine','#fff3a1','#14cf90'],
+    snap:['snap','#fffce4','#ffc934'], frost:['ice','#eaffff','#54b7ff'],
+    starfall:['star','#fff7b6','#ff8d21'], singularity:['void','#100915','#994aff'],
+    piston:['piston','#eaffff','#1db8ea'], volt:['volt','#eaffff','#21dfff'],
+    blackflash:['flash','#100710','#ff192e'], overclock:['clock','#ffd3ab','#ff3542'],
+    eclipse:['eclipse','#111017','#efdfbb'], requiem:['requiem','#eee4ff','#934fff'],
+    kingbolt:['king','#ffe888','#238bff'], lastpage:['page','#f2eade','#bd132d']
+  };
+  const center=v3(), pos=v3(), dir=v3();
+  const markers=Array.from({length:64},()=>new THREE.Object3D());
+  function marker() {
+    const m=markers.pop();
+    if(!m) return null;
+    m.serial=(m.serial||0)+1;
+    m.ended=false;
+    return m;
+  }
+  function release(m) {
+    m.removeFromParent();
+    if(m.material) m.material.dispose();
+    else if(!m.ended) {m.ended=true;markers.push(m);}
+  }
+  function ring(id,p,r,life,tilt=0,yaw=0,delay=0) {
+    const [key,h,b]=styles[id];
+    const s=emit('ring',key,p,yaw,life,r,1,r,h,b,delay);
+    s.node.rotateX(tilt);s.grow=.87;
+    return s;
+  }
+  function fan(id,p,n,r,life,shape='bolt',yaw=0) {
+    const [key,h,b]=styles[id];
+    for(let j=0;j<n;j++){
+      const angle=yaw+j*TAU/n, w=shape==='bolt'?.095:.2;
+      const s=emit(shape,key,p,angle,life,w,w,r*(.72+.28*Math.cos(j*3.7)),h,b);
+      s.node.rotateX(-.18+.48*Math.sin(j*7));s.node.rotateZ(j*2.4);s.grow=.67;
+    }
+  }
+  function cross(id,p,r,life,n=8) {
+    const [key,h,b]=styles[id];
+    for(let j=0;j<n;j++){
+      const s=emit('ray',key,p,j*Math.PI/n,life,.12,1,r*2,h,b);
+      s.node.rotateX(Math.sin(j*3.7)*.65);s.node.translateZ(-r);s.node.rotateZ(.48+j*.9);
+    }
+  }
+  function tracked(id,m,life,r) {
+    const [key,h,b]=styles[id], cres=id==='crescent', needle=id==='snap';
+    const s=emit(cres?'arc':'shard',key,m.position,0,life,r,r,cres?r:needle?.57:1.46,h,b);
+    s.track=m;s.serial=m.serial;
+    if(!cres) {
+      const trail=emit('ray',key,m.position,0,life,needle?.15:.34,1,needle?-1.4:-2.3,h,b);
+      trail.track=m;trail.serial=m.serial;
+    }
+  }
+  function heavy(a,id) {
+    CombatFX.kick(a.yaw,.09);
+    if(!['singularity','lastpage','eclipse','blackflash'].includes(id))
+      impactFrame(.05/COMBAT.impactFrame);
+  }
+  function event(a,o,c,i) {
+    const id=c.skill, [key,h,b]=styles[id], y=a.yaw;
+    const p=a.chest(center), f=fwd(y,dir);
+    if(!c.inkSound) {
+      c.inkSound=true;
+      impactSamples.play(AudioSys,id,1,c.speed);
+      if (id==='singularity' || id==='eclipse' || id==='lastpage' || id==='ninefold' || id==='blackflash') {
+        const lead={singularity:.92,eclipse:.4,lastpage:.62,ninefold:.2,blackflash:.19}[id];
+        const duck=()=>{ if(a.act===c) vacuumDuck(.34*c.speed/Math.min(.3,lead)); };
+        if(lead>.3) later((lead-.3)/c.speed,duck); else duck();
+      }
+    }
+    switch(o.op){
+      case 'slash': {
+        const solar=id==='solar';
+        for(let j=0;j<(solar?3:2);j++){
+          const r=o.r-j*.23, s=emit(solar?'ring':'arc',key,p,y,o.life,r,1,r,j?b:h,b,.027*j);
+          s.node.rotateZ((o.roll+j*6)*DEG);s.grow=.28;s.alpha=j?.67:1;
+        }
+        flashLight(a.pos,b,solar?14:5,.26,5);
+        return true;
+      }
+      case 'ring':
+        pos.copy(a.pos).addScaledVector(f,o.off||0).setY(.035);
+        ring(id,pos,o.r,o.life);
+        if(id==='requiem'){heavy(a,id);fan(id,pos,16,o.r,.42,'ray');}
+        return true;
+      case 'spikes':
+        for(let j=0;j<o.n;j++){
+          const d=1.2+Math.sqrt(j/o.n)*(o.len-1.2), angle=y+Math.sin(j*2.4)*o.a*DEG*.5;
+          const height=o.h*(.34+.66*d/o.len)*(.76+.24*Math.sin(j*5.1));
+          pos.set(a.pos.x+Math.sin(angle)*d,height*.36,a.pos.z+Math.cos(angle)*d);
+          const spike=emit('shard',key,pos,angle,o.life,.24+j%4*.08,height*.73,.37,h,b,d*.02);
+          spike.node.rotateX(.26);spike.grow=.86;
+          const chip=emit('shard',key,pos,angle,.66,.085,.29,.08,h,b,d*.02+.11);
+          chip.velocity.set(Math.sin(angle)*1.2,1.4+Math.sin(j),Math.cos(angle)*1.2);
+          chip.node.rotateZ(j);chip.spin=7;
+        }
+        flashLight(a.pos,b,12,.36,8);return true;
+      case 'portals':
+        c.ports=[];
+        for(let j=0;j<o.n;j++){
+          const k=j/(o.n-1)-.5;
+          const origin=v3(a.pos.x+f.x*.6+f.z*k*8,4.1+Math.cos(k*3)*1.1,a.pos.z+f.z*.6-f.x*k*8);
+          c.ports.push(origin);
+          ring(id,origin,.84,o.life,1.22,y).grow=.35;
+          if(id==='requiem') cross(id,origin,.74,.52,4);
+          else emit('orb',key,origin,y,o.life,.32,.32,.32,h,b).alpha=.72;
+        }
+        return true;
+      case 'orbs':
+        pos.copy(p).addScaledVector(f,1.5);
+        for(let j=0;j<12;j++){
+          const angle=TAU*j/12;
+          const s=emit('shard',key,pos,y,o.dur,.15,.29,.16,h,b);
+          s.node.rotateZ(angle);s.node.translateY(2);
+          s.velocity.subVectors(pos,s.node.position).multiplyScalar(1/o.dur);
+        }
+        emit('orb',key,pos,y,o.dur,1,1,1,h,b).grow=.9;
+        ring(id,pos,1.38,o.dur,1.4,y);return true;
+      case 'nullBeam': {
+        pos.copy(p).addScaledVector(f,.9);
+        for(let j=0;j<4;j++){
+          const s=emit('ray',key,pos,y,o.life,o.r*1.8,1,o.len,h,b);
+          s.node.rotateZ(j*Math.PI/4);s.alpha=.9;
+        }
+        for(let j=0;j<7;j++){
+          pos.addScaledVector(f,2.45);
+          if(id==='lastpage') cross(id,pos,2.1,.44,3);
+          else ring(id,pos,2.35,.58,Math.PI/2,y,j*.043);
+        }
+        heavy(a,id);flashLight(a.pos,b,24,.38,9);return true;
+      }
+      case 'fists': {
+        const side=(i%2?1:-1)*(.21+.14*Math.sin(i));
+        pos.copy(p).addScaledVector(f,.5);pos.x+=side*f.z;pos.z-=side*f.x;pos.y+=.23*Math.sin(i*2);
+        const fist=emit('shard',key,pos,y,.16,.19,.19,.62,h,b);
+        fist.velocity.copy(f).multiplyScalar(14);
+        ring(id,pos,.43,.18,Math.PI/2,y).velocity.copy(f).multiplyScalar(9);
+        return true;
+      }
+      case 'groundVolt':
+      case 'ghost': {
+        const trail=o.op==='ghost';
+        pos.copy(a.pos).addScaledVector(f,-.35);pos.y=trail?1:.13;
+        const s=emit(trail?'arc':'bolt',key,pos,y+Math.PI,.28,trail?.58:.08,.1,1.75,h,b);
+        s.node.rotateZ(i%2?.65:-.65);s.alpha=trail?.45:.95;return true;
+      }
+      case 'boltStar':
+        pos.copy(p).addScaledVector(f,1.3);
+        fan(id,pos,o.n,o.r,o.life);
+        ring(id,pos,o.r*.74,o.life,Math.PI/2,y);
+        if(id==='blackflash'||id==='kingbolt'){
+          cross(id,pos,o.r*.85,o.life,6);heavy(a,id);
+        }
+        flashLight(pos,b,17,.24,6);return true;
+      case 'awakenBurst': {
+        const domain=id==='eclipse', blades=id==='ninefold';
+        const r=domain?G.D.arena.r:blades?5:4;
+        pos.copy(a.pos).setY(.035);
+        for(let j=0;j<3;j++)ring(id,pos,r*(1-j*.15),domain?1.8:.72,0,y,j*.08);
+        if(domain) {
+          heavy(a,id);
+          pos.copy(p).addScaledVector(f,6);pos.y=6;
+          emit('orb',key,pos,y,2.2,3,3,3,h,b);
+          ring(id,pos,3.66,2.2,Math.PI/2,y).grow=.24;
+          for(let j=0;j<32;j++){
+            const angle=j*TAU/32;
+            pos.set(a.pos.x+r*Math.sin(angle),1.4,a.pos.z+r*Math.cos(angle));
+            emit('shard',key,pos,angle,1.45,.18,2.8,.12,h,b,j*.013).grow=.9;
+          }
+        } else if(blades) {
+          heavy(a,id);
+          for(let j=0;j<9;j++){
+            const s=emit('arc',key,p,y+TAU*j/9,.64,1.7,1,3.1,h,b,j*.018);
+            s.node.rotateZ((j-4)*.26);s.grow=.76;
+          }
+        } else {
+          fan(id,p,14,4,.47);
+          for(let j=0;j<6;j++){
+            pos.copy(p).setY(.24+j*.33);
+            ring(id,pos,1.08,.62,.12*j,y,j*.03).spin=6;
+          }
+        }
+        flashLight(a.pos,domain?h:b,18,.38,8);return true;
+      }
+      default:return false;
+    }
+  }
+  return {styles,event,marker,release,cross,ring,tracked};
+})();

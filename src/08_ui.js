@@ -34,7 +34,7 @@ function updateHUD(dt) {
   const p = G.player; if (!p) return; const on = G.mode === 'play'; H.hud.classList.toggle('off', !on); updatePops(dt); if (!on) return; if (hudStale) buildDock();
   setTxt($('#lv span'), S.lvl); setX($('#hp i'), p.hp / p.max); setX($('#hp b'), p.hp / p.max); setTxt($('#life .n b'), Math.ceil(p.hp)); setTxt($('#life .n span'), `of ${p.max} HP${p.shield > 0 ? `, ${Math.ceil(p.shield)} shield` : ''}`); setTxt($('#life .n em'), `${Math.floor(p.sp)} SP`); H.life.classList.toggle('low', p.hp < p.max * .25); setX($('#sp i'), p.sp / maxSP()); setX($('#xp i'), S.lvl >= COMBAT.maxLevel ? 1 : S.xp / COMBAT.xpNext(S.lvl));
   document.querySelectorAll('#sta u i').forEach((e, i) => setX(e, p.sta - i)); G.hurtT = Math.max(0, (G.hurtT || 0) - dt * 2.2); H.hurt.style.opacity = Math.max(G.hurtT * .8, p.hp < p.max * .25 ? .35 + Math.sin(G.t * 5) * .12 : 0);
-  const o = objective(); setTxt($('#obj em'), o.head); setTxt($('#obj p'), o.text); setTxt($('#obj small'), o.note || ''); const A = step() ? arc() : null, tk = A ? `${S.arc}.${S.step}` : ''; if (H.obj._k !== tk) { H.obj._k = tk; H.obj.lastElementChild.innerHTML = A ? A.steps.map((_, i) => `<i class="${i < S.step ? 'd' : i === S.step ? 'n' : ''}"></i>`).join('') : ''; }
+  const o = objective(); setTxt($('#obj em'), o.head); setTxt($('#obj p'), o.text); setTxt($('#obj small'), o.note || ''); const A = !G.training && step() ? arc() : null, tk = A ? `${S.arc}.${S.step}` : ''; if (H.obj._k !== tk) { H.obj._k = tk; H.obj.lastElementChild.innerHTML = A ? A.steps.map((_, i) => `<i class="${i < S.step ? 'd' : i === S.step ? 'n' : ''}"></i>`).join('') : ''; }
   // the keys, for as long as they are new
   const fk = G.allies.map(a => a.id).join(); if (H.pals._k !== fk) { H.pals._k = fk; H.pals.innerHTML = G.allies.map(a => `<div class="pal"><div class="face">${PAPER.bust(a.id)}</div><div><b>${a.name || a.def.name}</b>${ALLY_HELP[a.id] || ''}</div></div>`).join(''); } const pk = `${S.yen}|${S.ink}|${S.charms}`; if (H.purse._k !== pk) { H.purse._k = pk; H.purse.innerHTML = `<b>¥${S.yen.toLocaleString('en')}</b><span>${S.ink} Spirit Ink</span><span>${plural(S.charms, 'charm')} <kbd>H</kbd></span>`; }
   const mk = Object.keys(p.modes).join(); if (H.modes._k !== mk) { H.modes._k = mk; H.modes.replaceChildren(...Object.keys(p.modes).map(id => { const d = el('div', '', MODE_DATA[id].name); d.append(el('i')); d.dataset.id = id; return d; })); } for (const d of H.modes.children) setX(d.lastChild, p.modes[d.dataset.id] / MODE_DATA[d.dataset.id].dur);
@@ -44,7 +44,7 @@ function updateHUD(dt) {
   G.frame = (G.frame || 0) + 1; for (const e of G.enemies) if (!e.dead && !e.boss && dist2D(e.pos, p.pos) < 18) label(e, e.head(_sp).add({ x: 0, y: .42, z: 0 }), e === G.lock || dist2D(e.pos, p.pos) < 6 ? `${e.def.name}, Lv ${e.lvl}` : '', e.hp / e.max); for (const a of [...G.allies, ...G.npcs]) { if (a.sayT > 0) a.sayT -= dt; if (a.ch.root.visible && dist2D(a.pos, p.pos) < 13) label(a, v3(a.pos.x, 1.95 * a.ch.h, a.pos.z), a.name || a.def.name, null, a.sayT > 0 ? `“${a.say}”` : ''); } for (const [k, L] of LABELS) if (L.seen !== G.frame) { L.e.remove(); LABELS.delete(k); }
   show(H.lock, !!G.lock); if (G.lock) { project(G.lock.chest(_sp), _pp); show(H.lock, _pp.front); H.lock.style.transform = `translate(${_pp.x}px,${_pp.y}px)`; }
   const w = !G.fight && o.at; show(H.way, !!w); if (w) { const q = project(v3(w[0], 2.85, w[1]), _pp), m = 60; let { x, y } = q; if (!q.front) { x = innerWidth - x; y = innerHeight - m; } H.way.style.transform = `translate(${clamp(x, m, innerWidth - m)}px,${clamp(y, 90, innerHeight - rem(q.x < rem(28) || q.x > innerWidth - rem(36) || !q.front ? 14 : 5))}px)`; setTxt(H.way.children[1], Math.round(Math.hypot(w[0] - p.pos.x, w[1] - p.pos.z)) + ' m'); }
-  let it = G.fight ? null : nearestUse();
+  let it = G.training || G.fight ? null : nearestUse();
   // a stray Hollowed down the street never hides the person the quest needs; one in your face does
   if (it && G.combatT > 0 && !(it.quest && !G.enemies.some(e => e.awake && !e.dead && dist2D(e.pos, G.player.pos) < 7))) it = null; G.near = it; show(H.prompt, !!it); if (it) setTxt(H.prompt.children[1], it.label);
 }
@@ -61,7 +61,7 @@ function nextReveal() {
    ===================================================================================== */
 const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null };
 const btn = (t, fn, off) => { const b = el('button', 'btn slab', t); b.disabled = !!off; b.onclick = () => { sfx('ui'); fn(); }; return b; };
-function openPanel(id) { if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
+function openPanel(id) { if (G.training) show(H.debug, false); if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
 function closePanel() { UI.open = null; H.panels.replaceChildren(); G.mode = 'play'; refreshPerks(); refreshStats(); hudDirty(); save(); grabMouse(); }
 /* every panel is a sheet: a function that returns its HTML. data-a names the action in ACT, data-v its value,
    data-k keeps the keyboard focus and data-scroll the scroll position when the sheet is drawn again */
@@ -122,8 +122,8 @@ function shrinePanel() {
 
 function pausePanel() {
   const row = (k, a, v, t, em) => `<button class="slab" data-k="${k}" data-a="${a}" data-v="${v}">${t}${em ? `<em>${em}</em>` : ''}</button>`;
-  return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('d', 'opt', 'diff', 'Difficulty', hardness().name.toLowerCase())}${row('q', 'quit', '', 'Save and return to title')}</div>
-    <div><div class="keys">${[...KEYS, ['M', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">Progress saves by itself after every fight and reward.</p></div></div>`);
+  return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('d', 'opt', 'diff', 'Difficulty', hardness().name.toLowerCase())}${row('q', 'quit', '', G.training ? 'Exit training' : 'Save and return to title')}</div>
+    <div><div class="keys">${[...KEYS, ['M', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">${G.training ? 'Training leaves your story save unchanged.' : 'Progress saves by itself after every fight and reward.'}</p></div></div>`);
 }
 
 const ACT = {

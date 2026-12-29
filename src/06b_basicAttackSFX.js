@@ -62,6 +62,26 @@ const impactSamples = (() => {
     parting_blow: [[edge,.56,0,1.83],[impact,.93,.018,.72],[beam,.45,.04,.82,630]],
     spiral_drive: [[draw,.54,0,1.1,-570],[beam,.37,0,1.85,-900]]
   };
+  // Release accents. The normal timeline supplies tails and remains audible
+  // on its own until both samples decode. The last field is the fade duration.
+  const cards = {
+    crescent: [[edge,.36,0,1.29,-930,.25],[draw,.22,.07,1.47,5200,.23]],
+    solar: [[beam,.41,.13,1.42,2800,.64],[weight,.52,.65,.84,390,.43]],
+    severing: [[draw,.27,.04,1.72,-1200,.19],[edge,.51,.28,1.55,-1600,.26]],
+    ninefold: [[tension,.4,0,1.14,900,.34],[impact,.56,.2,1.11,1700,.55],[edge,.31,.22,.86,-1400,.45]],
+    snap: [[edge,.24,0,1.83,-2400,.12],[draw,.23,.07,1.51,-1300,.21]],
+    frost: [[draw,.38,0,1.64,-2100,.22],[impact,.43,.1,1.42,2100,.48]],
+    starfall: [[tension,.34,.01,.86,1300,.38],[edge,.32,.34,1.65,-1250,.23]],
+    singularity: [[tension,.43,0,.42,470,.82],[beam,.53,.92,.76,1150,1.14],[impact,.61,.93,.72,500,.83]],
+    piston: [[weight,.38,.06,1.92,730,.19],[edge,.16,.1,1.87,-2400,.18]],
+    volt: [[draw,.35,0,.89,-1150,.39],[edge,.41,.43,1.74,-2200,.22]],
+    blackflash: [[tension,.29,0,1.49,590,.19],[impact,.76,.19,1.1,2100,.56],[edge,.37,.2,1.63,-1900,.23]],
+    overclock: [[draw,.35,0,1.14,-680,.3],[beam,.4,.32,1.54,-560,.66]],
+    eclipse: [[tension,.45,0,.79,440,.4],[beam,.58,.4,.55,740,1.65],[impact,.49,.41,.7,450,.73]],
+    requiem: [[draw,.3,.01,.77,-1180,.43],[beam,.36,.29,1.13,-820,.91],[weight,.62,1.31,.73,430,.64]],
+    kingbolt: [[edge,.26,.04,1.74,-1950,.19],[impact,.62,.41,1.31,2600,.59]],
+    lastpage: [[draw,.38,.05,1.02,-1050,.34],[beam,.46,.61,.92,1560,.86],[impact,.52,1.24,.81,590,.72]]
+  };
   const buffers = new Map();
   return {
     load(audio) {
@@ -75,17 +95,19 @@ const impactSamples = (() => {
           .catch(err => console.warn('Using synthesized fallback for ' + path, err));
       }
     },
-    play(audio, id, vol) {
-      const layers = cues[id] || variants[id];
+    play(audio, id, vol, speed = 0) {
+      const layers = speed ? cards[id] : cues[id] || variants[id];
       if (!layers) return false;
       const rise = id === 'oathRise', heavy = id === 'blackened_oath';
-      if (variants[id]) {
+      if (speed) {
+        if (!audio.ctx || audio.ctx.state !== 'running') return false;
+      } else if (variants[id]) {
         if (id === 'parting_blow' || id === 'absolute_repulse' || id === 'surge3' || id === 'gale3')
           duckStage(audio.bed, .48, .015, .08, .3);
       } else duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
       if (!layers.every(([name]) => buffers.has(name))) return false;
       const t = audio.ctx.currentTime + .002;
-      for (const [name, level, delay, rate = 1, cutoff] of layers) {
+      for (const [name, level, delay, rate = 1, cutoff, fade] of layers) {
         const src = audio.ctx.createBufferSource(), gain = audio.ctx.createGain();
         src.buffer = buffers.get(name);
         gain.gain.value = level * vol;
@@ -97,7 +119,13 @@ const impactSamples = (() => {
           src.connect(filter).connect(gain);
         } else src.connect(gain);
         gain.connect(audio.fx);
-        src.start(t + delay);
+        const start = t + delay / (speed || 1);
+        if (fade) {
+          gain.gain.setValueAtTime(level * vol, start + fade * .32);
+          gain.gain.exponentialRampToValueAtTime(.0001, start + fade);
+        }
+        src.start(start);
+        if (fade) src.stop(start + fade + .01);
       }
       return true;
     }
