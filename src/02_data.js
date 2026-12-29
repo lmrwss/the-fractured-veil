@@ -51,12 +51,12 @@ const WEAPON_DATA = {
       { clip: 's1', dur: .46, hit: .15, r: 2.9, a: 150, m: .85, lunge: 1.1, slash: { roll: 14, dir: 1 }, sfx: 'swing' },
       { clip: 's2', dur: .46, hit: .14, r: 2.9, a: 150, m: .95, lunge: 1.1, slash: { roll: -18, dir: -1 }, sfx: 'swing' },
       { clip: 's3', dur: .64, hit: .22, r: 3.3, a: 110, m: 1.55, lunge: 1.9, kb: 7, slash: { roll: 82, dir: -1, r: 3 }, sfx: 'swingHeavy', stop: .07 } ] },
-  staff: { name: 'Ashen Spirit Staff', type: 'Staff', rarity: 'Uncommon', kanji: '杖', mesh: 'staff', atk: 1.25, idle: 'idleStaff', run: 'trail',
-    desc: 'Burnt shrine cedar. The rings still chime when something is listening.', play: 'The longest reach, and a slam that hits all around you. Its cards strike from far away.', trail: ['#fff4c9', '#e8a83c'],
+  staff: { name: 'Ashen Spirit Staff', type: 'Staff', rarity: 'Uncommon', kanji: '杖', mesh: 'staff', atk: 1.25, ranged: true, idle: 'idleStaff', run: 'trail',
+    desc: 'Burnt shrine cedar. The rings still chime when something is listening.', play: 'Ranged spirit bolts and a piercing wave that keep enemies at distance. Its cards control the whole arena.', trail: ['#fff4c9', '#e8a83c'],
     combo: [
-      { clip: 's1', dur: .5, hit: .17, r: 3.3, a: 170, m: .8, lunge: .8, slash: { roll: 8, dir: 1, r: 3.2 }, sfx: 'swing' },
-      { clip: 's2', dur: .5, hit: .16, r: 3.3, a: 170, m: .85, lunge: .8, slash: { roll: -8, dir: -1, r: 3.2 }, sfx: 'swing' },
-      { clip: 'slam', dur: .72, hit: .28, r: 3.4, a: 360, m: 1.45, lunge: 1, kb: 6, ring: 1, sfx: 'thud', stop: .06 } ] },
+      { clip: 's1', dur: .44, hit: .14, m: .8, mobile: .35, proj: { kind: 'bolt', inkPool: 'staff', speed: 30, life: .65, r: .62, homing: 6, c1: '#ecfff9', c2: '#24e09f', kb: 1.4, stop: .02, y: 1.25 }, sfx: 'swing' },
+      { clip: 's2', dur: .44, hit: .14, m: .45, mobile: .35, proj: { kind: 'bolt', inkPool: 'staff', reps: 2, every: .05, alt: .34, speed: 32, life: .65, r: .56, homing: 7, c1: '#ecfff9', c2: '#24e09f', kb: 1.2, stop: .018, y: 1.25 }, sfx: 'swing' },
+      { clip: 'slam', dur: .66, hit: .24, m: 1.45, kb: 6, proj: { kind: 'crescent', inkPool: 'staff', speed: 26, life: .72, r: 1.55, pierce: true, c1: '#ecfff9', c2: '#24e09f', roll: 10, dust: true, kb: 6, poise: 26, stop: .05, shake: .28, y: 1.15 }, sfx: 'thud', stop: .05 } ] },
   wraps: { name: 'Iron Wraps', type: 'Gauntlets', rarity: 'Uncommon', kanji: '拳', mesh: 'gauntlets', atk: 1.3, idle: 'idleFist', run: 'pump',
     desc: 'Cloth, iron plate and somebody else’s broken knuckles.', play: 'The fastest hands and the shortest reach. Its cards close the gap and hit hard.', trail: ['#c9fbff', '#2fd6ff'],
     combo: [

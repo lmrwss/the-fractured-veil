@@ -220,18 +220,22 @@ function tickModes(a, dt) {
 
 /* ---- projectiles ---- */
 function fireProj(a, o, c, p, yaw) {
-  const foe = a.side === 'e', cres = o.kind === 'crescent', t = aimOf(a, c); if (o.sfx) sfx(o.sfx, p); const marker = CardInk.styles[c.skill] && CardInk.marker();
+  const foe = a.side === 'e', cres = o.kind === 'crescent', t = aimOf(a, c); if (o.sfx) sfx(o.sfx, p);
+  const tracked = !!(CardInk.styles[c.skill] || o.inkPool);
+  const marker = tracked && CardInk.marker();
   const m = marker || (cres ? FX.mesh(FXG.strip, 'slash', { uR: o.r, uW: .95, uArc: 2.7, uHold: 1, uC1: o.c1, uC2: o.c2, uInk: foe ? .7 : .1 }) : FX.mesh(FXG.dart, 'orb', { uC1: o.c1, uC2: o.c2 })); if (cres) m.rotation.set(0, yaw, (o.roll || 0) * DEG, 'YXZ'); else { m.scale.set(.09, .09, o.kind === 'needle' ? .8 : .62); m.rotation.y = yaw; } m.position.copy(p);
-  if (marker) CardInk.tracked(c.skill,m,o.life,cres ? o.r : .115);
-  else scene.add(m);
+  if (marker) {
+    if (CardInk.styles[c.skill]) CardInk.tracked(c.skill, m, o.life, cres ? o.r : .115);
+    else CardInk.trackCustom(o.inkPool, m, o.life, cres ? o.r : .13, cres, o.c1, o.c2);
+  } else scene.add(m);
   const v = fwd(yaw); if (t && !cres) v.subVectors(t.chest(), p).normalize(); v.multiplyScalar(o.speed); G.proj.push({ a, o, c, m, v, t: o.life, hit: new Set(), foe, aim: t }); if (o.smoke) burst(p, { n: 2, c: ['#fff2c0'], speed: 1, size: .35, life: .35, up: .4, grav: 0, kind: 'smoke' }); if (!cres && !marker) starFx(p, .8, o.c2, .09);
 }
 const _pv = v3();
 function updateProj(dt0) {
   for (let i = G.proj.length - 1; i >= 0; i--) {
     const q = G.proj[i], dt = dt0 * (q.foe ? G.enemyTime : 1), { o, m } = q; q.t -= dt; let end = q.t <= 0;
-    if (o.homing) { const t = q.aim && !q.aim.dead ? q.aim : (q.aim = nearest({ pos: m.position }, foesOf(q.a), 12)); if (t) { t.chest(_pv).sub(m.position).normalize().multiplyScalar(o.speed); q.v.lerp(_pv, 1 - Math.exp(-o.homing * dt)).setLength(o.speed); } m.lookAt(_pv.addVectors(m.position, q.v)); }
-    const steps = Math.max(1, Math.ceil(o.speed * dt / .6)); for (let s = 0; s < steps && !end; s++) { m.position.addScaledVector(q.v, dt / steps); if (G.world.boxes.some(b => m.position.y < b.y1 && pushOut(b, { x: m.position.x, z: m.position.z }, .08))) end = true; for (const x of foesOf(q.a)) { if (q.hit.has(x) || dist2D(x.pos, m.position) > o.r + .4 || Math.abs(x.pos.y + 1 - m.position.y) > 1.7) continue; q.hit.add(x); const ok = hurt(x, q.a, { m: o.m, kb: o.pierce ? 3 : .8, poise: o.poise, stop: o.pierce ? .035 : .01, fx: o.kind === 'needle' ? 'black' : 'cut', act: q.c, from: _pv.copy(m.position).addScaledVector(q.v, -.1).clone() }); if (!o.pierce && ok) { end = true; break; } } }
+    if (o.homing) { const t = q.aim && !q.aim.dead ? q.aim : (q.aim = nearest({ pos: m.position }, foesOf(q.a), 18)); if (t) { t.chest(_pv).sub(m.position).normalize().multiplyScalar(o.speed); q.v.lerp(_pv, 1 - Math.exp(-o.homing * dt)).setLength(o.speed); } m.lookAt(_pv.addVectors(m.position, q.v)); }
+    const steps = Math.max(1, Math.ceil(o.speed * dt / .6)); for (let s = 0; s < steps && !end; s++) { m.position.addScaledVector(q.v, dt / steps); if (G.world.boxes.some(b => m.position.y < b.y1 && pushOut(b, { x: m.position.x, z: m.position.z }, .08))) end = true; for (const x of foesOf(q.a)) { if (q.hit.has(x) || dist2D(x.pos, m.position) > o.r + .4 || Math.abs(x.pos.y + 1 - m.position.y) > 1.7) continue; q.hit.add(x); const ok = hurt(x, q.a, { m: o.m, kb: o.kb ?? (o.pierce ? 3 : .8), poise: o.poise, stop: o.stop ?? (o.pierce ? .035 : .01), fx: o.kind === 'needle' ? 'black' : 'cut', act: q.c, from: _pv.copy(m.position).addScaledVector(q.v, -.1).clone() }); if (ok && o.shake) G.shake = Math.max(G.shake, o.shake * clamp(1.3 - dist2D(m.position, G.player.pos) / 22)); if (!o.pierce && ok) { end = true; break; } } }
     if (o.kind === 'crescent') { if (m.material) m.material.uniforms.uC1.value.copy(col(o.c1)).multiplyScalar(clamp(q.t / .15)); if (o.dust !== undefined || q.foe) burst(v3(m.position.x, .15, m.position.z), { n: 1, c: [o.c2, '#ffffff'], speed: 3, up: 2, size: .1, life: .5 }); } else burst(m.position, { n: 1, c: [o.c2], speed: .5, size: .13, life: .22, up: 0, grav: 0, r: .02 });
     if (end) { burst(m.position, { n: 7, c: [o.c1, o.c2], speed: 5, size: .08, life: .35 }); CardInk.release(m); G.proj.splice(i, 1); }
   }
@@ -260,19 +264,23 @@ function meleeAct(wid, i, arcs) {
   return cached(meleeCache, wid + i + arcs, () => {
     const s = WEAPON_DATA[wid].combo[i], fist = wid === 'wraps', staff = wid === 'staff';
     const T = [{ t: 0, op: 'comboStart', w: wid, i },
-      { t: Math.max(0, s.hit - .1), op: 'lunge', d: s.lunge, dur: .1 },
       { t: s.hit - .05, op: 'sfx', id: (fist ? 'surge' : staff ? 'gale' : 'coil') + (i + 1) },
       { t: s.hit - .02, op: 'comboSwing', w: wid, i }];
+    if (s.lunge) T.push({ t: Math.max(0, s.hit - .1), op: 'lunge', d: s.lunge, dur: .1 });
     if (fist && i === 2) T.push({ t: s.hit - .1, op: 'coilPunch' });
     for (let k = 0; k < arcs; k++) {
       const t = s.hit + k * .07;
+      if (s.proj) {
+        T.push({ t, op: 'proj', ...s.proj, m: k ? s.m * .6 : s.m, ...(k ? { reps: 1, alt: (s.proj.alt || .45) * (k % 2 ? 1 : -1) } : {}) });
+        continue;
+      }
       if (k && s.slash) T.push({ t: t - .02, op: 'slash', r: s.slash.r || s.r * .95, w: .4, arc: Math.min(s.a + 40, 220), roll: s.slash.roll + (k % 2 ? 38 : -44), dir: s.slash.dir * (k % 2 ? -1 : 1), c1: '#fff3b0', c2: '#1fe39b', life: .24 });
       if (k && s.punch) T.push({ t, op: 'fists', c: WEAPON_DATA[wid].trail[1] });
       if (k && s.ring) T.push({ t, op: 'ring', r: s.r, c: WEAPON_DATA[wid].trail[1], life: .35 });
       const stop = fist ? (i === 2 ? .07 : .03) : i === 2 ? (staff ? .05 : .06) : .035;
       T.push({ t, op: 'strike', shape: s.a === 360 ? 'circle' : 'cone', r: s.r, a: s.a, m: k ? s.m * .6 : s.m, kb: s.kb || 1.2, stop, shake: s.kb ? (wid === 'katana' ? .18 : .3) : .1, fx: fist ? 'blunt' : 'cut', punchStep: fist && !k ? i : undefined });
     }
-    return { clip: s.clip, dur: s.dur, free: s.dur * .8, next: Math.min(s.hit + .12, s.dur * .72), hit: s.hit, timeline: T, noTrail: true };
+    return { clip: s.clip, dur: s.dur, free: s.dur * .8, next: Math.min(s.hit + .12, s.dur * .72), hit: s.hit, mobile: s.mobile || 0, timeline: T, noTrail: true };
   });
 }
 function aim(p, range = 9, dir) { if (G.lock && !G.lock.dead && dist2D(p.pos, G.lock.pos) < range + 6) return G.lock; let b = null, bs = 1e9; const yaw = dir ?? p.yaw; for (const e of foesOf(p)) { const d = dist2D(p.pos, e.pos); if (d > range) continue; const s = d + Math.abs(angDiff(yaw, faceTo(p, e.pos))) * 2.2; if (s < bs) { bs = s; b = e; } } return b; }
@@ -295,7 +303,7 @@ function stepPlayer(dt) {
     let used = false; if (b.k === 'dash') { if (!c || c.melee || c.t >= c.def.free || c.t < .08) { doDash(p, dir); used = true; } }
     else if (b.k === 'jump') { if (p.pos.y <= .01 && !p.float && !(p.dashing > .06) && (!c || c.t >= c.def.free)) { doJump(p); used = true; } }
     else if (b.k === 'skill') { if (!(p.dashing > .1) && (!c || (c.melee ? c.t >= (PERK.cancelMelee ? c.def.hit + .02 : c.def.free) : c.t >= c.def.free))) used = castSkill(p, b.i, dir); }
-    else if (b.k === 'atk') { if (!(p.dashing > .08) && (!c || (c.melee ? c.t >= c.def.next : c.t >= c.def.free))) { const w = curWeapon(), n = WEAPON_DATA[w].combo.length, i = p.combo % n; const t = aim(p, 5.5, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, meleeAct(w, i, modeHas(p, 'meleeArcs')?.meleeArcs || 1), { melee: true, target: t, speed: modeMul(p, 'speed') }); p.combo = i + 1; p.comboT = .9; used = true; } }
+    else if (b.k === 'atk') { if (!(p.dashing > .08) && (!c || (c.melee ? c.t >= c.def.next : c.t >= c.def.free))) { const w = curWeapon(), n = WEAPON_DATA[w].combo.length, i = p.combo % n; const t = aim(p, WEAPON_DATA[w].ranged ? 16 : 5.5, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, meleeAct(w, i, modeHas(p, 'meleeArcs')?.meleeArcs || 1), { melee: true, target: t, speed: modeMul(p, 'speed') }); p.combo = i + 1; p.comboT = .9; used = true; } }
     if (used) p.buf = null;
   }
   if (p.dashing > 0) { p.dashing -= dt; if ((p.ghostT -= dt) <= 0) { p.ghostT = .055; ghostFx(p.ch, modeHas(p, 'trail')?.trail[1] || '#7fb4ff', .3); } if (p.dashing <= 0 && !p.act) p.ch.stop(); }

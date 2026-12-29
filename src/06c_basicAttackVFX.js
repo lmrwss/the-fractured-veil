@@ -165,32 +165,38 @@ const CombatFX = (() => {
       return;
     }
     const c=staff?mint:'#8f2eff', b=staff?white:heavy?'#ffffff':'#f7f3ff';
-    const life=staff?(heavy?.32:.24):(heavy?.34:.22), roll=(staff?[3,-46,85]:[32,-43,16])[i];
-    const style=staff ? 'gale' : heavy ? 'coil' : 'cut';
-    if(staff) flashLight(a.pos,mint,heavy ? 6 : 3,.2,4);
+    if(staff) {
+      const d=fwd(yaw), muzzle=p.clone().addScaledVector(d,.85);
+      flashLight(muzzle,mint,heavy ? 6 : 3,.2,4);
+      ring(muzzle,heavy ? 1.9 : i===1 ? 1.15 : 1.05,b,c,heavy ? .32 : .22,true,yaw,'gale');
+      burst(muzzle,{n:heavy?22:12,c:[c,b],speed:5,size:.075,life:.38,up:1.6,grav:-2});
+      if(i===1) {
+        const start=a.ch.tip(false,v3()), finish=a.ch.tip(true,v3());
+        const along=finish.sub(start), len=along.length();
+        const rotation=new THREE.Quaternion().setFromUnitVectors(axis,along.normalize());
+        for(let j=0;j<2;j++) ribbon('helix',.28,b,c,(m,u)=>{
+          m.position.copy(start);m.quaternion.copy(rotation);m.rotateZ(j*Math.PI+u*13);m.scale.set(1.5,1.5,len);
+        },false,'gale');
+      } else {
+        ribbon('wave',heavy?.28:.2,b,c,(m,u,s)=>{
+          m.position.copy(muzzle).addScaledVector(d,u*(heavy?4.5:2.8)); m.rotation.set(0,yaw,heavy?.18:0,'YXZ');
+          m.scale.setScalar(heavy?1.45:1.05); s.alpha.value*=.72;
+        },false,'gale');
+        if(heavy) {
+          dust(a.pos,1.8);
+          ring(a.pos,2.5,mint,white,.3,false,yaw,'gale');
+        }
+      }
+      return;
+    }
+    const life=heavy?.34:.22, roll=[32,-43,16][i];
+    const style=heavy ? 'coil' : 'cut';
     ribbon('slash',life,b,c,(m,u,s)=>{
       m.position.copy(p); m.rotation.set(0,yaw,roll*DEG,'YXZ');
-      m.scale.setScalar((staff?3.15:heavy?3:2.65)*(.8+.2*smooth(0,.42,u))); s.alpha.value*=.78;
-    },!staff,style);
+      m.scale.setScalar((heavy?3:2.65)*(.8+.2*smooth(0,.42,u))); s.alpha.value*=.78;
+    },true,style);
     burst(p,{n:heavy?22:12,c:[c,b],speed:4,size:.075,life:.42,up:2,grav:-3});
-    if(staff && i!==1) {
-      const d=fwd(yaw);
-      ribbon('wave',heavy?.34:.24,b,c,(m,u,s)=>{
-        m.position.copy(p).addScaledVector(d,u*(heavy?7:4.5)); m.rotation.set(0,yaw,heavy?.85:0,'YXZ');
-        m.scale.setScalar(1.65); s.alpha.value*=.71;
-      },false,'gale');
-      if(heavy) {
-        dust(a.pos,2);
-        ring(a.pos,3,mint,white,.32,false,yaw,'gale');
-      }
-    } else if(staff) {
-      const start=a.ch.tip(false,v3()), finish=a.ch.tip(true,v3());
-      const along=finish.sub(start), len=along.length();
-      const rotation=new THREE.Quaternion().setFromUnitVectors(axis,along.normalize());
-      for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{
-        m.position.copy(start);m.quaternion.copy(rotation);m.rotateZ(j*Math.PI+u*13);m.scale.set(1.7,1.7,len);
-      },false,'gale');
-    } else if(heavy) {
+    if(heavy) {
       for(let j=0;j<2;j++) ribbon('coil',.45,j?b:violet,violet,(m,u,s)=>{
         m.position.copy(p); m.rotation.set(0,yaw,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
       },true,'coil');

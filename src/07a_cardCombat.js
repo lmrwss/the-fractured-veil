@@ -315,6 +315,14 @@ const CardInk = (() => {
       trail.track=m;trail.serial=m.serial;
     }
   }
+  function trackCustom(key,m,life,r,cres,h,b) {
+    const s=emit(cres?'arc':'shard',key,m.position,0,life,r,r,cres?r:.9,h,b);
+    s.track=m;s.serial=m.serial;
+    if(!cres) {
+      const trail=emit('ray',key,m.position,0,life,.2,1,-1.8,h,b);
+      trail.track=m;trail.serial=m.serial;
+    }
+  }
   function heavy(a,id) {
     CombatFX.kick(a.yaw,.09);
     if(!['singularity','lastpage','eclipse','blackflash'].includes(id))
@@ -449,5 +457,5 @@ const CardInk = (() => {
       default:return false;
     }
   }
-  return {styles,event,marker,release,cross,ring,tracked};
+  return {styles,event,marker,release,cross,ring,tracked,trackCustom};
 })();

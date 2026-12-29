@@ -38,7 +38,8 @@ kbd{font:900 max(11px,.78rem)/1 Satoshi,"Segoe UI",sans-serif;background:var(--b
 
 /* ---------- combat HUD ---------- */
 #hud button{pointer-events:auto}
-#obj{position:absolute;left:1.9rem;top:1.6rem;width:21rem;padding:.8rem 1.6rem .8rem 1.5rem;--cut:polygon(0 0,100% 0,calc(100% - .9rem) 100%,0 100%,0 88%,.45rem 82%,0 76%,0 64%,.45rem 58%,0 52%,0 40%,.45rem 34%,0 28%)}
+#topleft{position:absolute;left:1.9rem;top:1.6rem;width:min(22.2rem,27.5vw);display:grid;gap:.68rem;justify-items:start}
+#obj{width:20.5rem;max-width:100%;padding:.72rem 1.5rem .72rem 1.4rem;--cut:polygon(0 0,100% 0,calc(100% - .9rem) 100%,0 100%,0 88%,.45rem 82%,0 76%,0 64%,.45rem 58%,0 52%,0 40%,.45rem 34%,0 28%)}
 #obj em{display:block;font-style:normal;font-weight:700;font-size:.92rem;color:#5d5243}
 #obj p{font-weight:900;font-size:1.3rem;line-height:1.12;letter-spacing:-.012em;margin:.12rem 0 .3rem}
 #obj small{display:block;font-size:.95rem;color:#453b30}
@@ -50,17 +51,17 @@ kbd{font:900 max(11px,.78rem)/1 Satoshi,"Segoe UI",sans-serif;background:var(--b
 #menus{position:absolute;right:1.9rem;top:5.2rem;display:grid;gap:.42rem;justify-items:end}
 #menus button{--back:transparent;--face:rgba(14,12,15,.84);--cut:polygon(.45rem 0,100% 0,100% 100%,0 100%);padding:.24rem .35rem .24rem 1rem;font-weight:700;font-size:.95rem;display:flex;gap:.6rem;align-items:center}
 #menus button:hover{--face:var(--bone);--back:var(--crimson);color:var(--ink)}#menus button:hover kbd{background:var(--ink);color:var(--bone)}
-#vit{position:absolute;left:1.9rem;bottom:1.7rem;width:25rem}
-#pals{display:flex;gap:.9rem;margin:0 0 .75rem .2rem}
+#vit{width:100%}
+#pals{display:flex;gap:.9rem;margin:0 0 0 .2rem}
 .pal{display:flex;align-items:flex-end;gap:.5rem;font-size:.9rem;line-height:1.15;font-weight:500;color:var(--bone2);text-shadow:.06rem .06rem 0 var(--ink)}
 .pal b{display:block;color:var(--bone);font-size:1rem}
 .pal .face{width:2.9rem;height:2.9rem;overflow:hidden;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);background:var(--steel)}
 .pal .face svg{width:128%;margin:-.12rem 0 0 -14%}
-#life{padding:.65rem 2rem .8rem 5.7rem;--cut:polygon(0 0,100% 0,calc(100% - 1.6rem) 100%,0 100%)}
-#lv{position:absolute;left:-.25rem;top:50%;width:5.4rem;height:5.4rem;margin-top:-2.7rem;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.95rem;line-height:.86;color:var(--ink)}
-#lv svg{position:absolute;inset:0;width:100%;height:100%}#lv span{position:relative}#lv small{display:block;font-size:max(11px,.72rem);font-weight:700;line-height:1;margin-bottom:.14rem}
-#life .n{display:flex;align-items:baseline;gap:.4rem;font-variant-numeric:tabular-nums}
-#life .n b{font-size:2.15rem;line-height:.95;letter-spacing:-.035em}#life .n span{font-size:.95rem;color:var(--bone2)}#life .n em{margin-left:auto;font-style:normal;font-weight:700;font-size:.95rem;color:#a8cbd8}
+#life{padding:.55rem 1.7rem .7rem 5.1rem;--cut:polygon(0 0,100% 0,calc(100% - 1.4rem) 100%,0 100%)}
+#lv{position:absolute;left:-.2rem;top:50%;width:4.8rem;height:4.8rem;margin-top:-2.4rem;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.75rem;line-height:.86;color:var(--ink)}
+#lv svg{position:absolute;inset:0;width:100%;height:100%}#lv span{position:relative}#lv small{display:block;font-size:max(11px,.68rem);font-weight:700;line-height:1;margin-bottom:.12rem}
+#life .n{display:flex;align-items:baseline;gap:.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#life .n b{font-size:1.85rem;line-height:.95;letter-spacing:-.035em}#life .n span{font-size:.88rem;color:var(--bone2)}#life .n em{margin-left:auto;font-style:normal;font-weight:700;font-size:.88rem;color:#a8cbd8}
 .bar{position:relative;height:.86rem;background:var(--ash);clip-path:polygon(0 0,100% 0,calc(100% - .5rem) 100%,0 100%);margin-top:.3rem;overflow:hidden}
 .bar b,.bar i{position:absolute;inset:0;transform-origin:0 50%;background:var(--crimson)}
 .bar b{background:var(--bone);transition:transform .5s .2s cubic-bezier(.2,.8,.2,1)}
@@ -238,7 +239,7 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);fo
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}#hud.off{opacity:0}#hud.off button{pointer-events:none}
 #obj{--face:var(--bone);--back:var(--ink);color:var(--ink)}#boss .nm h3{font-size:inherit}
-#modes{display:grid;gap:.35rem;margin:0 0 .7rem .2rem;width:15rem}#modes div{position:relative;padding:.2rem .8rem .34rem;font-weight:900;background:var(--ink);clip-path:var(--slant);font-size:1.02rem}#modes div i{position:absolute;left:0;bottom:0;height:.2rem;width:100%;transform-origin:0 0;background:var(--flare)}
+#modes{display:grid;gap:.35rem;margin:0 0 0 .2rem;width:15rem}#modes div{position:relative;padding:.2rem .8rem .34rem;font-weight:900;background:var(--ink);clip-path:var(--slant);font-size:1.02rem}#modes div i{position:absolute;left:0;bottom:0;height:.2rem;width:100%;transform-origin:0 0;background:var(--flare)}
 #wep svg{width:7rem;height:2.1rem}#lv div{position:relative}#lv span{display:block}
 .slot.ready .im{animation:rdy .3s cubic-bezier(.16,1,.3,1)}@keyframes rdy{from{transform:translateY(-.7rem)}}
 #bpoise i{transform-origin:0 0}#chain hr{position:absolute;border:0}
@@ -288,11 +289,11 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 }
 @media (max-width:980px){
   .chrow,.chrow.three{grid-template-columns:1fr}.chslab{min-height:11rem}
-  #boss{width:min(27rem,34vw)}#obj{width:17rem}#vit{width:20rem}
+  #boss{width:min(27rem,34vw)}#topleft{left:1.2rem;top:1.2rem;width:min(19.5rem,30.5vw);gap:.55rem}#obj{width:100%}
 }
 @media (max-width:760px){
-  #hud{padding:0}#obj{left:.8rem;top:.8rem;width:min(16rem,60vw)}#obj p{font-size:1.1rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
-  #vit{left:.8rem;right:.8rem;bottom:10.6rem;width:auto}#pals{margin-bottom:.5rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
+  #hud{padding:0}#topleft{left:.8rem;top:.8rem;width:min(18rem,62vw);gap:.5rem}#obj{width:100%}#obj p{font-size:1.05rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
+  #life{padding:.48rem 1.2rem .58rem 4.3rem}#lv{width:4rem;height:4rem;margin-top:-2rem;font-size:1.45rem}#life .n b{font-size:1.45rem}#life .n span,#life .n em{font-size:.8rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
   #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}#reveal{top:38%}
   #dlg .bu{left:1rem;bottom:11rem;height:15rem}#dlg.me .bu{right:1rem}#dlg .strip,#dlg.me .strip{left:0;right:0;min-height:10.4rem;padding:1.7rem 1.4rem 2.6rem;--cut:polygon(0 4%,100% 0,100% 97%,0 100%);bottom:1rem}#dlg .strip p{font-size:1.2rem}#dlg .who,#dlg.me .who{left:1rem}#dlg .nx{right:1.4rem;bottom:.8rem}
   #title h1{font-size:19vw}#title .go{flex-wrap:wrap}#title .ring{opacity:.22}
@@ -321,13 +322,18 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
   <div id="labels"></div><div id="dmgs"></div>
   <div id="way" class="hide"><i></i><span></span></div>
   <div id="lock" class="hide"><svg viewBox="0 0 48 48"><g fill="#eadfc9" stroke="#0e0c0f" stroke-width="1.5"><path d="M24 0l5 11h-10zM24 48l5-11h-10zM0 24l11-5v10zM48 24l-11-5v10z"/></g></svg></div>
-  <div id="obj" class="slab"><em></em><p></p><small></small><div class="ticks"></div></div>
+  <div id="topleft">
+    <div id="vit">
+      <div id="life" class="slab"><div id="lv"><svg viewBox="0 0 100 100"><path fill="#b08a45" d="M50 0L100 50 50 100 0 50Z"/><path fill="#eadfc9" d="M50 6L94 50 50 94 6 50Z"/><path fill="none" stroke="#0e0c0f" stroke-width="1.5" d="M50 12L88 50 50 88 12 50Z"/></svg><div><small>Level</small><span>1</span></div></div>
+        <div class="n"><b></b><span></span><em></em></div><div class="bar" id="hp"><b></b><i></i></div><div class="bar" id="sp"><i></i></div>
+        <div class="foot" id="sta"><u><i></i></u><u><i></i></u><u><i></i></u><s id="xp"><i></i></s></div></div>
+    </div>
+    <div id="obj" class="slab"><em></em><p></p><small></small><div class="ticks"></div></div>
+    <div id="modes"></div>
+    <div id="pals"></div>
+  </div>
   <div id="purse" class="slab"></div>
   <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button><button class="slab" data-open="pause">Menu<kbd>Esc</kbd></button></nav>
-  <div id="vit"><div id="modes"></div><div id="pals"></div>
-    <div id="life" class="slab"><div id="lv"><svg viewBox="0 0 100 100"><path fill="#b08a45" d="M50 0L100 50 50 100 0 50Z"/><path fill="#eadfc9" d="M50 6L94 50 50 94 6 50Z"/><path fill="none" stroke="#0e0c0f" stroke-width="1.5" d="M50 12L88 50 50 88 12 50Z"/></svg><div><small>Level</small><span>1</span></div></div>
-      <div class="n"><b></b><span></span><em></em></div><div class="bar" id="hp"><b></b><i></i></div><div class="bar" id="sp"><i></i></div>
-      <div class="foot" id="sta"><u><i></i></u><u><i></i></u><u><i></i></u><s id="xp"><i></i></s></div></div></div>
   <div id="boss" class="hide"><div class="nm"><h3></h3><small></small></div><div class="bar"><b></b><i></i><u></u></div><div id="bpoise"><i></i></div></div>
   <div id="prompt" class="slab hide"><kbd>E</kbd><span></span></div>
   <div id="dock"><div id="wepwrap" class="slab"><div id="wep"></div><div class="nm"></div></div><div id="slots"></div>
