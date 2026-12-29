@@ -1,0 +1,37 @@
+// Synth layers go through the game's normal spatial, mute and compressor path.
+{
+  const air = (a,b,d,v,delay=0,q=1.6) => ['n','bandpass',a,b,d,v,delay,q];
+  const hum = (a,b,d,v,delay=0) => ['o','sine',a,b,d,v,delay];
+  const metal = (f,d,v) => ['m',f,d,v,0];
+  const fizz = (n,gap) => ['r',air(7800,1900,.046,.21),n,gap];
+  const bass = hum(133,34,.58,.62);
+  const cut = [metal(1380,.21,.11),air(940,6100,.17,.45),hum(440,106,.26,.17)];
+  const jab = [hum(215,58,.18,.48),air(620,185,.12,.56),fizz(3,.026)];
+  const gale = [air(760,4200,.29,.39),metal(1230,.42,.08),hum(790,1410,.19,.07)];
+  Object.assign(SFX_DATA, {
+    coil1: cut, coil2: [...cut,hum(180,760,.16,.12)], coil3: [...cut,bass,air(1900,110,.5,.64),fizz(4,.03)],
+    surge1: jab, surge2: [...jab,air(2500,320,.15,.34)], surge3: [...jab,bass,fizz(9,.042)],
+    gale1: gale, gale2: [...gale,metal(1820,.36,.06)], gale3: [...gale,air(4700,250,.52,.61),bass],
+    oathRise: [['rn',90,540,.34,.35],hum(73,210,.4,.22)],
+    blackened_oath: [bass,air(2800,145,.94,.82),fizz(12,.061)],
+    inkRise: [metal(965,.58,.14),['rn',460,4300,.18,.28]],
+    ink_blossom: [air(2300,460,2.95,.38)], petalTick: [metal(2150,.09,.08),air(4800,1200,.1,.15)],
+    drawClick: [metal(720,.08,.085)], rift_draw: [metal(1980,.42,.18),hum(380,38,.32,.45),air(7900,740,.29,.46)],
+    absolute_repulse: [bass,hum(83,29,1,.46),['r',air(710,180,.16,.32),9,.047]],
+    ashPing: [metal(1570,.32,.14)], pyre_of_ash: [air(800,140,1.75,.62),fizz(20,.086)],
+    breathPull: [['rn',330,1100,.36,.095]], parting_blow: [air(8400,340,.13,.8),bass,hum(72,32,1.25,.48),air(420,90,1.2,.62)],
+    turbine: [['rn',280,2200,.22,.48],hum(310,1570,.26,.12)], spiral_drive: [air(3200,850,.55,.55),hum(640,200,.42,.18)],
+    spinPop: [hum(235,54,.24,.52),air(2400,160,.18,.45)]
+  });
+}
+function vacuumDuck(speed) {
+  const x = AudioSys.ctx;
+  if (!x) return;
+  for (const bus of [AudioSys.fx, AudioSys.mus, AudioSys.rain]) {
+    const g = bus.gain, t = x.currentTime, base = g.value;
+    g.setValueAtTime(base,t);
+    g.linearRampToValueAtTime(base * .05,t+.07/speed);
+    g.setValueAtTime(base * .05,t+.29/speed);
+    g.linearRampToValueAtTime(base,t+.34/speed);
+  }
+}

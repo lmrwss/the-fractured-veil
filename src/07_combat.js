@@ -144,7 +144,10 @@ function impactFlash(c, o) { if (G.reduceFlash) return; const f = $('#flash'); f
 function strike(a, o, c, p, yaw) {
   let n = 0; for (const x of foesOf(a)) {
     if (o.once && c.hits.has(x)) continue; if (x.pos.y > 2.6 && o.fx !== 'null' && a.side !== 'p') continue; if (!inShape(o, p, yaw, x, x.boss ? .7 : .4)) continue; c.hits.add(x);
-    if (hurt(x, a, { ...o, act: c, from: o.shape === 'circle' ? p : a.pos, close: dist2D(a.pos, x.pos) < 5 })) n++;
+    if (hurt(x, a, { ...o, act: c, from: o.shape === 'circle' ? p : a.pos, close: dist2D(a.pos, x.pos) < 5 })) {
+      if (!n && o.punchStep !== undefined) CombatFX.punch(x.chest(),yaw,o.punchStep);
+      n++;
+    }
   }
   if (o.sfx) sfx(o.sfx, p); if (o.shake && (n || o.shape !== 'cone')) G.shake = Math.max(G.shake, o.shake * clamp(1.3 - dist2D(p, G.player.pos) / 22)); return n;
 }
@@ -234,10 +237,30 @@ function equipVisual() { const p = G.player, d = WEAPON_DATA[curWeapon()]; p.ch.
 async function makePlayer() { const ch = await loadCharacter('renji', {}); scene.add(ch.root); const p = G.player = new Actor('p', 'renji', { name: 'Renji', look: 'renji', poise: 60 }, ch, S.lvl); Object.assign(p, { sta: COMBAT.dashCharges, combo: 0, comboT: 0, buf: null, freeT: 0, sp: 100, charmCd: 0 }); refreshStats(true); equipVisual(); return p; }
 /* a melee step becomes an ordinary timeline */
 const meleeCache = new Map();
+ACTION_OPS.comboStart = (a,o) => {
+  CombatFX.aura(a,o.w,o.i);
+  if (o.w === 'katana') flashLight(a.pos,'#9b3cff',1.8,.25,5);
+};
+ACTION_OPS.coilPunch = a => CombatFX.forks(a.ch.bones.hR.getWorldPosition(v3()),a.yaw,4,1,.1,false,true);
+ACTION_OPS.comboSwing = (a,o) => CombatFX.swing(a,o.w,o.i);
 function meleeAct(wid, i, arcs) {
-  return cached(meleeCache, wid + i + arcs, () => { const w = WEAPON_DATA[wid], s = w.combo[i], T = [{ t: Math.max(0, s.hit - .1), op: 'lunge', d: s.lunge, dur: .1 }, { t: Math.max(0, s.hit - .05), op: 'sfx', id: s.sfx }];
-    for (let k = 0; k < arcs; k++) { const t = s.hit + k * .07; if (s.slash) T.push({ t: t - .02, op: 'slash', r: s.slash.r || s.r * .95, w: .4, arc: Math.min(s.a + 40, 220), roll: s.slash.roll + (k ? (k % 2 ? 38 : -44) : 0), dir: s.slash.dir * (k % 2 ? -1 : 1), c1: k ? '#fff3b0' : w.trail[0], c2: k ? '#1fe39b' : w.trail[1], life: .24 }); if (s.punch) T.push({ t, op: 'fists', c: w.trail[1] }); if (s.ring) T.push({ t, op: 'ring', r: s.r, c: w.trail[1], life: .35 }); T.push({ t, op: 'strike', shape: s.a === 360 ? 'circle' : 'cone', r: s.r, a: s.a, m: k ? s.m * .6 : s.m, kb: s.kb || 1.2, stop: s.stop || .035, shake: s.kb ? .3 : .1, fx: s.punch ? 'blunt' : 'cut' }); }
-    return { clip: s.clip, dur: s.dur, free: s.dur * .8, next: Math.min(s.hit + .12, s.dur * .72), hit: s.hit, timeline: T }; });
+  return cached(meleeCache, wid + i + arcs, () => {
+    const s = WEAPON_DATA[wid].combo[i], fist = wid === 'wraps', staff = wid === 'staff';
+    const T = [{ t: 0, op: 'comboStart', w: wid, i },
+      { t: Math.max(0, s.hit - .1), op: 'lunge', d: s.lunge, dur: .1 },
+      { t: s.hit - .05, op: 'sfx', id: (fist ? 'surge' : staff ? 'gale' : 'coil') + (i + 1) },
+      { t: s.hit - .02, op: 'comboSwing', w: wid, i }];
+    if (fist && i === 2) T.push({ t: s.hit - .1, op: 'coilPunch' });
+    for (let k = 0; k < arcs; k++) {
+      const t = s.hit + k * .07;
+      if (k && s.slash) T.push({ t: t - .02, op: 'slash', r: s.slash.r || s.r * .95, w: .4, arc: Math.min(s.a + 40, 220), roll: s.slash.roll + (k % 2 ? 38 : -44), dir: s.slash.dir * (k % 2 ? -1 : 1), c1: '#fff3b0', c2: '#1fe39b', life: .24 });
+      if (k && s.punch) T.push({ t, op: 'fists', c: WEAPON_DATA[wid].trail[1] });
+      if (k && s.ring) T.push({ t, op: 'ring', r: s.r, c: WEAPON_DATA[wid].trail[1], life: .35 });
+      const stop = fist ? (i === 2 ? .07 : .03) : i === 2 ? (staff ? .05 : .06) : .035;
+      T.push({ t, op: 'strike', shape: s.a === 360 ? 'circle' : 'cone', r: s.r, a: s.a, m: k ? s.m * .6 : s.m, kb: s.kb || 1.2, stop, shake: s.kb ? (wid === 'katana' ? .18 : .3) : .1, fx: fist ? 'blunt' : 'cut', punchStep: fist && !k ? i : undefined });
+    }
+    return { clip: s.clip, dur: s.dur, free: s.dur * .8, next: Math.min(s.hit + .12, s.dur * .72), hit: s.hit, timeline: T, noTrail: true };
+  });
 }
 function aim(p, range = 9, dir) { if (G.lock && !G.lock.dead && dist2D(p.pos, G.lock.pos) < range + 6) return G.lock; let b = null, bs = 1e9; const yaw = dir ?? p.yaw; for (const e of foesOf(p)) { const d = dist2D(p.pos, e.pos); if (d > range) continue; const s = d + Math.abs(angDiff(yaw, faceTo(p, e.pos))) * 2.2; if (s < bs) { bs = s; b = e; } } return b; }
 function castSkill(p, i, dir) {
@@ -247,6 +270,7 @@ function castSkill(p, i, dir) {
 }
 function doDash(p, dir) {
   if (p.sta < 1) { sfx('deny'); return; } p.sta -= 1; endAct(p, true); p.ch.stop(); const y = dir ?? p.yaw, f = fwd(y), k = COMBAT.dashDist * modeMul(p, 'dash') / COMBAT.dashTime; p.yaw = y; p.lunge = { x: f.x * k, z: f.z * k, t: COMBAT.dashTime }; p.inv = COMBAT.dashTime + .06; p.dashAge = 0; p.perfected = false; p.dashing = COMBAT.dashTime; p.ghostT = 0; p.ch.play('dash'); sfx('dash'); burst(v3(p.pos.x, .15, p.pos.z), { n: 8, c: ['#aeb8d8'], speed: 3, size: .4, life: .4, up: .5, grav: 0, kind: 'smoke' });
+  if (curWeapon() === 'katana' && p.comboT > 0) flashLight(p.pos,'#9b3cff',1.8,.22,5);
   if (PERK.dashDecoy) { const d = PERK.dashDecoy, at0 = p.pos.clone(); ghostFx(p.ch, '#ff5a6c', d.delay + .1); later(d.delay, () => { sfx('boom', at0, .6); ringFx(at0, d.r, '#ff4b5c', .4); burst(v3(at0.x, 1, at0.z), { n: 30, c: ['#ff8a70', '#d8203a'], speed: 9, size: .13 }); strike(p, { shape: 'circle', r: d.r, m: d.m, kb: 6, fx: 'fire' }, { hits: new Set(), mul: 1 }, at0, 0); }); }
 }
 function doJump(p) { endAct(p, true); p.dashing = 0; p.lunge = null; p.vy = COMBAT.jumpSpeed; p.pos.y = .02; p.jumping = true; p.ch.play('jump'); sfx('jump'); burst(v3(p.pos.x, .12, p.pos.z), { n: 6, c: ['#aeb8d8'], speed: 2.4, size: .34, life: .35, up: .4, grav: 0, kind: 'smoke' }); }
@@ -298,13 +322,21 @@ async function spawnEnemy(id, x, z, o = {}) {
 }
 function kill(t, src) {
   t.dead = true; t.hp = 0; endAct(t, true); t.st = 0; t.stance = null; t.ch.play('dead'); sfx('die', t.pos); burst(t.chest(), { n: 34, c: t.def.blood, speed: 6, size: .2, life: 1, up: 3, grav: -6, kind: 'ink' }); if (G.lock === t) G.lock = nearest(G.player, G.enemies.filter(e => !e.dead), 14); if (G.player.bound?.by === t) G.player.bound = null; for (const a of G.allies) if (a.bound?.by === t) a.bound = null;
-  gainXP(Math.round(t.def.xp * (1 + (t.lvl - 1) * .12))); const y = Math.round(rand(...t.def.yen)); S.yen += y; G.stats.kills++; if (PERK.killHeal && !G.player.dead) heal(G.player, PERK.killHeal); const L = G.D.loot; if (!t.noDrop && Math.random() < (t.boss && !G.fight?.st ? t.def.redrop : t.def.drop)) dropLoot(t.pos, rollDrop(S.arc > arcOf(G.district) ? L.cleared : L.base, src)); if (t.def.relic && !S.accs.includes(t.def.relic)) dropLoot(t.pos, 'a:' + t.def.relic);
+  gainXP(Math.round(t.def.xp * (1 + (t.lvl - 1) * .12))); const y = Math.round(rand(...t.def.yen)); S.yen += y; G.stats.kills++; if (PERK.killHeal && !G.player.dead) heal(G.player, PERK.killHeal); const L = G.D.loot; if (!t.noDrop && Math.random() < (t.boss && !G.fight?.st ? t.def.redrop : t.def.drop)) dropLoot(t.pos, rollDrop(S.arc > arcOf(G.district) ? L.cleared : L.base, t)); if (t.def.relic && !S.accs.includes(t.def.relic)) dropLoot(t.pos, 'a:' + t.def.relic);
   if (t.boss) { G.timeScale = .22; G.tsT = 1.1; impactFrame(1); G.shake = 1.2; G.skyWant = null; sfx('boom'); G.proj.filter(q => q.foe).forEach(q => { q.t = 0; }); G.hazards.length = 0; }
 }
-function rollDrop(table) {
+function rollDrop(table, enemy) {
   if (Math.random() < .07) { const L = Object.keys(ACCESSORY_DATA).filter(k => ACCESSORY_DATA[k].price && !S.accs.includes(k)); if (L.length) return 'a:' + pick(L); }
   let r = rand(Object.values(table).reduce((a, b) => a + b, 0)), q = 'Common'; for (const k in table) if ((r -= table[k]) <= 0) { q = k; break; }
-  const rk = k => RARITY[SKILL_DATA[k].rarity].rank, U = usable().filter(k => rk(k) <= RARITY[q].rank), top = Math.max(...U.map(rk)); return 's:' + pick(U.filter(k => rk(k) === top)); // no such card for this weapon: the next rarity down
+  const late = arcOf(G.district) >= 1, boss = !!enemy?.boss;
+  // First-clear Sanctum has no high rarity rolls. Reserve a small subset of
+  // successful card drops there and on bosses, without changing drop frequency.
+  if ((late || boss) && Math.random() < (boss ? .28 : .08)) {
+    const high = Object.keys(NEW_CARDS).filter(k => fits(k) && k !== 'absolute_repulse');
+    if (high.length) return 's:' + pick(high);
+  }
+  const eligible = k => !NEW_CARDS[k] || late || (k === 'absolute_repulse' ? enemy?.def.tier === 3 : boss);
+  const rk = k => RARITY[SKILL_DATA[k].rarity].rank, U = usable().filter(k => eligible(k) && rk(k) <= RARITY[q].rank), top = Math.max(...U.map(rk)); return 's:' + pick(U.filter(k => rk(k) === top)); // no such card for this weapon: the next rarity down
 }
 G.drops = []; G.stats = { kills: 0, chains: 0 };
 function dropLoot(p, ref) { const it = itemOf(ref), c = RARITY[rarityOf(it)].color, g = new THREE.Group(), m = new THREE.Mesh(FXG.card, new THREE.MeshBasicMaterial({ map: cardTexture(ref), side: THREE.DoubleSide, transparent: true })), h = FX.mesh(FXG.quad, 'glow', { uC: c, uS: [2, 2.4] }), l = FX.mesh(FXG.quad, 'pillar', { uC: c }), a = rand(TAU), x = p.x + Math.cos(a) * 1.2, z = p.z + Math.sin(a) * 1.2; m.position.y = h.position.y = 1; h.material.uniforms.uA.value = .4; l.scale.set(.8, 6, 1); g.add(h, l, m); g.position.set(x, 0, z); if (!walkable(null, x, z)) g.position.set(p.x, 0, p.z); scene.add(g); G.drops.push({ g, m, ref, t: 0 }); sfx('swap', p); }
@@ -325,7 +357,7 @@ function award(ref, quiet) {
 }
 function autoSlot(card) { const s = slotsOf(), i = s.indexOf(null); if (!fits(card) || s.includes(card)) return false; if (i < 0) return false; s[i] = card; return true; }
 
-function clearCombat() { G.run = (G.run || 0) + 1; for (const e of G.enemies) { e.dead = true; e.remove(); release(e.look, e.ch); } for (const a of G.allies) { a.remove(); release(a.look, a.ch); } G.enemies = []; G.allies = []; for (const q of G.proj) { q.m.removeFromParent(); q.m.material.dispose(); } G.proj = []; G.hazards = []; G.timers = []; FX.clear(); G.boss = null; G.lock = null; G.skyWant = null; G.combatT = 0; G.slowT = 0; G.timeScale = 1; G.tsT = 0; G.hitstop = 0; G.dimT = 0; G.chain.stage = 0; if (G.player) { const p = G.player; p.bound = null; p.shield = 0; p.ward = null; p.st = 0; p.lunge = null; p.float = null; p.kb.set(0, 0, 0); p.pos.y = 0; p.vy = 0; p.jumping = p.sprint = false; p.buf = null; p.dashing = 0; endAct(p); p.ch.stop(); } }
+function clearCombat() { G.attackKick = null; G.run = (G.run || 0) + 1; for (const e of G.enemies) { e.dead = true; e.remove(); release(e.look, e.ch); } for (const a of G.allies) { a.remove(); release(a.look, a.ch); } G.enemies = []; G.allies = []; for (const q of G.proj) { q.m.removeFromParent(); q.m.material.dispose(); } G.proj = []; G.hazards = []; G.timers = []; FX.clear(); G.boss = null; G.lock = null; G.skyWant = null; G.combatT = 0; G.slowT = 0; G.timeScale = 1; G.tsT = 0; G.hitstop = 0; G.dimT = 0; G.chain.stage = 0; if (G.player) { const p = G.player; p.bound = null; p.shield = 0; p.ward = null; p.st = 0; p.lunge = null; p.float = null; p.kb.set(0, 0, 0); p.pos.y = 0; p.vy = 0; p.jumping = p.sprint = false; p.buf = null; p.dashing = 0; endAct(p); p.ch.stop(); } }
 async function addAlly(id) { if (G.allies.some(a => a.id === id)) return; const D = ALLY_DATA[id], run = G.run, p = G.player; G.allyWait ||= new Set(); if (G.allyWait.has(id)) return; G.allyWait.add(id); const ch = await acquire(D.look, { idle: id === 'riku' ? 'idleFist' : 'idleStand' }); G.allyWait.delete(id); if (run !== G.run) { release(D.look, ch); syncParty(); return; } const a = new Actor('a', id, D, ch, S.lvl), y = p.yaw + Math.PI + (id === 'riku' ? .8 : -.8); let x = p.pos.x + Math.sin(y) * 2.4, z = p.pos.z + Math.cos(y) * 2.4; if (!walkable(null, x, z)) { x = p.pos.x; z = p.pos.z; } const n = G.npcs.find(n => n.who === id && dist2D(n.pos, p.pos) < 7); if (n) { x = n.pos.x; z = n.pos.z; } a.place(x, z, p.yaw); G.allies.push(a); syncNpcs(); burst(a.chest(), { n: 24, c: [D.handGlow || '#ff3a55', '#ffffff'], speed: 6, size: .12 }); bark(a, pick(D.barks)); return a; }
 function dropAlly(id) { const i = G.allies.findIndex(a => a.id === id); if (i < 0) return; const a = G.allies[i]; G.allies.splice(i, 1); a.remove(); release(a.look, a.ch); syncNpcs(); }
 function stepCombat(dt) {

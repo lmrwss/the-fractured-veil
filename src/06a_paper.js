@@ -12,6 +12,13 @@ const TINT = { Sword: C.red, Staff: C.brass, Gauntlets: C.steel, Any: C.ink };
 const zig = 'M0 0L-7 22L3 19L-5 44L5 40L-1 66L15 34L6 37L15 15L6 18L11 0Z';
 
 const CARD_ART = {
+  blackened_oath: c => P('6,91 39,47 36,28 92,5 62,51 66,68',c) + P('5,98 46,47 88,13 52,56',C.bone),
+  ink_blossom: c => spin(12,()=>P('50,47 39,24 52,3 54,30',c)) + O(50,50,9,C.bone),
+  rift_draw: c => P('29,100 42,56 27,61 66,0 54,42 74,30',C.bone) + P('34,98 49,49 38,54 65,0 54,48 65,41',c),
+  absolute_repulse: c => spin(9,()=>P('50,1 43,22 50,18 57,22',c)) + O(50,50,25,C.bone) + O(50,50,19,C.ink),
+  pyre_of_ash: c => D('M50 95Q4 85 25 36Q32 56 41 58Q31 32 57 4Q55 31 76 45Q93 80 50 95',c) + D('M50 95Q25 80 55 46Q51 65 66 70Q69 85 50 95',C.red),
+  parting_blow: c => spin(2,()=>P('0,9 44,43 12,34 42,52 0,40',C.bone)) + P('32,69 51,22 67,43 44,82',c),
+  spiral_drive: c => spin(4,()=>D('M50 48Q92 55 87 19Q104 70 50 48',c)) + O(50,50,11,C.bone),
   crescent: c => D('M78 6A50 50 0 1 0 92 78A42 42 0 1 1 78 6Z', c, 'transform="translate(5 5)"') + D('M78 6A50 50 0 1 0 92 78A42 42 0 1 1 78 6Z', C.bone) + P('0,96 100,58 100,61 0,100', C.ink),
   solar: c => spin(12, i => P(i % 2 ? '50,2 57,24 45,24' : '50,-6 60,24 42,24', i % 2 ? C.bone : c)) + O(50, 50, 28, C.bone) + O(50, 50, 21, C.ink) + spin(3, () => P('50,50 58,32 50,28 42,33', c), 20),
   severing: c => P('22,10 78,10 78,46 22,62', c) + P('30,70 86,54 86,96 30,96', C.bone) + ['-4,30 104,2', '-4,58 104,30', '-4,86 104,58', '20,-4 48,104', '52,-4 80,104'].map(l => `<polyline points="${l}" fill="none" stroke="${C.ink}" stroke-width="5"/><polyline points="${l}" fill="none" stroke="${C.bone}" stroke-width="1.4"/>`).join(''),

@@ -149,7 +149,7 @@ const hemi = new THREE.HemisphereLight(0xffffff, 0x333344, 1), sun = new THREE.D
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
 scene.add(hemi, sun, sun.target);
 const fxLights = Array.from({ length: 2 }, () => { const l = new THREE.PointLight(0xffffff, 0, 15, 1.4); l.userData.life = 0; scene.add(l); return l; });
-let fxLightI = 0; function flashLight(pos, c, i = 30, life = .3) { const l = fxLights[fxLightI++ % 2]; l.position.copy(pos); l.position.y += .8; l.color.copy(col(c)); l.userData.i = i; l.userData.life = l.userData.max = life; }
+let fxLightI = 0; function flashLight(pos, c, i = 30, life = .3, distance = 15) { const l = fxLights[fxLightI++ % 2]; l.distance = distance; l.position.copy(pos); l.position.y += .8; l.color.copy(col(c)); l.userData.i = i; l.userData.life = l.userData.max = life; }
 
 const SH = { uTime: { value: 0 }, uDim: { value: 1 }, uSkyA: { value: 0 } };
 const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
