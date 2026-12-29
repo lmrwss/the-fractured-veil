@@ -25,9 +25,15 @@ const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.wid
 const G = { mode: 'title', t: 0, sim: 0, hitstop: 0, timeScale: 1, tsT: 0, enemyTime: 1, slowT: 0, shake: 0, district: null, D: null, actors: [], enemies: [], allies: [], npcs: [], civs: [], proj: [], hazards: [], timers: [],
   player: null, boss: null, lock: null, combatT: 0, openingCrit: false, chain: { stage: 0, t: 0 }, reduceFlash: false, bw: 0, impactT: 0, dimT: 0, dimV: 1, skyWant: null };
 /* persistent progress: plain JSON so it can be saved */
-const freshSave = () => ({ v: 1, quest: 2, lvl: 1, xp: 0, sp: 0, stat: { vit: 0, str: 0, spi: 0 }, statPts: 0, yen: 120, ink: 20, charms: 1, tree: {}, weapons: { katana: { slots: ['crescent', null, null, null] } }, cards: { crescent: { n: 1, lv: 1 } }, accs: [], eq: { w: ['katana', null], cur: 0, acc: {} }, arc: 0, step: 0, flags: {}, district: 'kurosawa', talk: {} });
+const freshSave = (w = 'katana') => ({ v: 1, quest: 3, diff: 'normal', weapon: w, slots: [CARD_SET[w][0], null, null, null], lvl: 1, xp: 0, sp: 0, stat: { vit: 0, str: 0, spi: 0 }, statPts: 0, yen: 120, ink: 20, charms: 1, tree: {}, cards: { [CARD_SET[w][0]]: { n: 1, lv: 1 } }, accs: [], eq: { acc: {} }, arc: 0, step: 0, flags: {}, district: 'kurosawa', talk: {} });
 /* saves from before the connected quest counted fewer steps: move them to the matching one */
-function upgradeSave(o) { if (o.quest === 2) return o; o.step = ([[0, 7, 8, 9], [0, 4, 5]][o.arc] || [])[o.step] || 0; if (o.arc > 0 || o.step >= 7) o.flags.rider = 1; if (o.arc > 1 || (o.arc === 1 && o.step >= 4)) o.flags.yield = 1; delete o.flags.wave; o.quest = 2; return o; }
+function upgradeSave(o) { if (o.quest >= 2) return o; o.step = ([[0, 7, 8, 9], [0, 4, 5]][o.arc] || [])[o.step] || 0; if (o.arc > 0 || o.step >= 7) o.flags.rider = 1; if (o.arc > 1 || (o.arc === 1 && o.step >= 4)) o.flags.yield = 1; delete o.flags.wave; o.quest = 2; return o; }
+/* saves from when several weapons could be carried: the cards of the others become the kept weapon's own */
+function keepOne(o, w) {
+  const had = o.weapons?.[w]?.slots || [], cards = {}; for (const id in o.cards) { const c = o.cards[id], set = Object.values(CARD_SET).find(s => s.includes(id)), to = set ? CARD_SET[w][set.indexOf(id)] : id, have = cards[to]; if (have) { have.lv = Math.max(have.lv, c.lv); have.n += c.n; } else cards[to] = { ...c }; }
+  const first = CARD_SET[w][0]; cards[first] ||= { n: 1, lv: 1 }; const slots = [0, 1, 2, 3].map(i => cards[had[i]] ? had[i] : null); for (const id of [...CARD_SET[w], ...Object.keys(cards)]) if (cards[id] && !slots.includes(id) && slots.includes(null)) slots[slots.indexOf(null)] = id;
+  Object.assign(o, { weapon: w, slots, cards, eq: { acc: o.eq.acc }, quest: 3 }); delete o.weapons; return o;
+}
 let S = freshSave();
 const SAVE_KEY = 'fractured-veil-save';
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* private mode */ } };

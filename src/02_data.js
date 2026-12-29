@@ -25,6 +25,13 @@ const COMBAT = {
   maxLevel: 60, xpNext: l => Math.round(70 + l * 46),
   playerHP: l => 240 + l * 26, playerATK: l => 18 + l * 3.6, enemyScale: l => 1 + (l - 1) * 0.17, enemyAtkScale: l => 1 + (l - 1) * 0.1,
 };
+/* multipliers on the enemy tables. `foe` is everyone but the bosses, who are hard enough to need less.
+   pace: time between attacks. crowd: how many may attack at once */
+const DIFFICULTY_DATA = {
+  easy:   { name: 'Easy', desc: 'Enemies hit softer and wait longer between attacks.', foe: { hp: 1.2, atk: .65, poise: 1, pace: 1.2 }, boss: { hp: .7, atk: .7, poise: 1, pace: 1.2 }, crowd: 2 },
+  normal: { name: 'Normal', desc: 'Enemies take real work. Dodging matters.', foe: { hp: 1.7, atk: .95, poise: 1.4, pace: .85 }, boss: { hp: .95, atk: .95, poise: 1, pace: 1 }, crowd: 2 },
+  hard:   { name: 'Hard', desc: 'Enemies last longer, hit harder and attack three at a time.', foe: { hp: 2.2, atk: 1.3, poise: 1.8, pace: .7 }, boss: { hp: 1.2, atk: 1.2, poise: 1.2, pace: .85 }, crowd: 3 },
+};
 const RARITY = {
   Common:    { rank: 0, color: '#c9c6bd', ink: 5,   craft: 20 },
   Uncommon:  { rank: 1, color: '#6fd08a', ink: 9,   craft: 35 },
@@ -39,24 +46,28 @@ const TRANSFORM_MIN_RANK = RARITY.Legendary.rank;   // only these rarities may c
 
 const WEAPON_DATA = {
   katana: { name: 'Kurosawa Katana', type: 'Sword', rarity: 'Common', kanji: '刀', mesh: 'katana', atk: 1, idle: 'idleSword', run: 'trail',
-    desc: 'Left on the pavement the night the veil snapped. It remembers how to cut.', trail: ['#dff2ff', '#5aa0ff'],
+    desc: 'Left on the pavement the night the veil snapped. It remembers how to cut.', play: 'Wide cuts and good reach. Its cards throw blades of light and fire.', trail: ['#dff2ff', '#5aa0ff'],
     combo: [
       { clip: 's1', dur: .46, hit: .15, r: 2.9, a: 150, m: .85, lunge: 1.1, slash: { roll: 14, dir: 1 }, sfx: 'swing' },
       { clip: 's2', dur: .46, hit: .14, r: 2.9, a: 150, m: .95, lunge: 1.1, slash: { roll: -18, dir: -1 }, sfx: 'swing' },
       { clip: 's3', dur: .64, hit: .22, r: 3.3, a: 110, m: 1.55, lunge: 1.9, kb: 7, slash: { roll: 82, dir: -1, r: 3 }, sfx: 'swingHeavy', stop: .07 } ] },
-  staff: { name: 'Ashen Spirit Staff', type: 'Staff', rarity: 'Uncommon', kanji: '杖', mesh: 'staff', atk: .95, idle: 'idleStaff', run: 'trail',
-    desc: 'Burnt shrine cedar. The rings still chime when something is listening.', trail: ['#fff4c9', '#e8a83c'],
+  staff: { name: 'Ashen Spirit Staff', type: 'Staff', rarity: 'Uncommon', kanji: '杖', mesh: 'staff', atk: 1.25, idle: 'idleStaff', run: 'trail',
+    desc: 'Burnt shrine cedar. The rings still chime when something is listening.', play: 'The longest reach, and a slam that hits all around you. Its cards strike from far away.', trail: ['#fff4c9', '#e8a83c'],
     combo: [
       { clip: 's1', dur: .5, hit: .17, r: 3.3, a: 170, m: .8, lunge: .8, slash: { roll: 8, dir: 1, r: 3.2 }, sfx: 'swing' },
       { clip: 's2', dur: .5, hit: .16, r: 3.3, a: 170, m: .85, lunge: .8, slash: { roll: -8, dir: -1, r: 3.2 }, sfx: 'swing' },
       { clip: 'slam', dur: .72, hit: .28, r: 3.4, a: 360, m: 1.45, lunge: 1, kb: 6, ring: 1, sfx: 'thud', stop: .06 } ] },
-  wraps: { name: 'Iron Wraps', type: 'Gauntlets', rarity: 'Uncommon', kanji: '拳', mesh: 'gauntlets', atk: 1.05, idle: 'idleFist', run: 'pump',
-    desc: 'Cloth, iron plate and somebody else’s broken knuckles.', trail: ['#c9fbff', '#2fd6ff'],
+  wraps: { name: 'Iron Wraps', type: 'Gauntlets', rarity: 'Uncommon', kanji: '拳', mesh: 'gauntlets', atk: 1.3, idle: 'idleFist', run: 'pump',
+    desc: 'Cloth, iron plate and somebody else’s broken knuckles.', play: 'The fastest hands and the shortest reach. Its cards close the gap and hit hard.', trail: ['#c9fbff', '#2fd6ff'],
     combo: [
       { clip: 'p1', dur: .32, hit: .1, r: 2.1, a: 100, m: .6, lunge: .9, punch: 1, sfx: 'punch' },
       { clip: 'p2', dur: .34, hit: .11, r: 2.1, a: 100, m: .7, lunge: .9, punch: 1, sfx: 'punch' },
       { clip: 'p3', dur: .56, hit: .19, r: 2.5, a: 120, m: 1.5, lunge: 1.5, kb: 8, punch: 1.7, sfx: 'punchHeavy', stop: .08 } ] },
 };
+
+/* Renji carries one weapon, chosen before the opening. Its four cards, in story order: opener, breaker,
+   finisher, then the strongest. Rewards name them 'c:0' to 'c:3', so every weapon gets a card it can use. */
+const CARD_SET = { katana: ['crescent', 'solar', 'severing', 'ninefold'], staff: ['snap', 'frost', 'starfall', 'singularity'], wraps: ['piston', 'volt', 'blackflash', 'overclock'] };
 
 /* Awakening / transformation modes, referenced by skills of Legendary rarity or higher. */
 const MODE_DATA = {
@@ -73,7 +84,7 @@ const SKILL_DATA = {
       { t: .15, op: 'slash', r: 3.1, w: .55, arc: 230, roll: 36, dir: 1, c1: '#ffffff', c2: '#4f9dff', life: .32 },
       { t: .16, op: 'strike', shape: 'cone', r: 3.2, a: 170, m: 1.0, kb: 3, stop: .05, shake: .25, fx: 'cut' },
       { t: .17, op: 'proj', kind: 'crescent', speed: 25, life: .62, r: 1.7, m: 1.4, pierce: true, c1: '#ffffff', c2: '#4f9dff', roll: 32, dust: true } ] },
-  solar: { name: 'Solar Wheel', type: 'Sword', rarity: 'Rare', tag: 'Finisher', cd: 8, sp: 26, kanji: '炎', icon: 'wheel', c: ['#ffd27a', '#ff4a1c'], clip: 'wheel', dur: .95, free: .8,
+  solar: { name: 'Solar Wheel', type: 'Sword', rarity: 'Rare', tag: 'Breaker', cd: 8, sp: 26, kanji: '炎', icon: 'wheel', c: ['#ffd27a', '#ff4a1c'], clip: 'wheel', dur: .95, free: .8,
     desc: 'Leap and turn a full circle of fire. Embers keep falling after you land.',
     timeline: [ { t: 0, op: 'sfx', id: 'solar' }, { t: .06, op: 'leap', v: 6.4 }, { t: .06, op: 'lunge', d: 3, dur: .5 },
       { t: .16, op: 'slash', r: 2.7, w: .85, arc: 350, roll: 90, dir: -1, c1: '#fff0b8', c2: '#ff4a1c', life: .55, flame: 1, ink: 1, y: .8 },
@@ -115,7 +126,7 @@ const SKILL_DATA = {
     desc: 'Stay low, drag lightning along the ground, and finish with a thunderclap.',
     timeline: [ { t: 0, op: 'sfx', id: 'voltCharge' }, { t: .1, op: 'lunge', d: 7.5, dur: .32, iframe: true, toTarget: 1.5 }, { t: .1, op: 'groundVolt', every: .03, reps: 11, c1: '#ffffff', c2: '#38d8ff' }, { t: .1, op: 'ghost', every: .07, reps: 5, c: '#38d8ff' },
       { t: .46, op: 'strike', shape: 'cone', r: 3.6, a: 130, m: 2.3, kb: 10, poise: 70, stop: .09, shake: .85, fx: 'volt', sfx: 'thunder' }, { t: .46, op: 'boltStar', n: 9, r: 4, c1: '#ffffff', c2: '#38d8ff', life: .3 }, { t: .46, op: 'ring', r: 4.5, c: '#7ce9ff', life: .35, off: 1.4 } ] },
-  blackflash: { name: 'Black Flash Strike', type: 'Gauntlets', rarity: 'Rare', tag: 'Breaker', cd: 9, sp: 24, kanji: '黒', icon: 'crack', c: ['#ff3048', '#0a0508'], clip: 'straight', dur: .72, free: .56,
+  blackflash: { name: 'Black Flash Strike', type: 'Gauntlets', rarity: 'Rare', tag: 'Finisher', cd: 9, sp: 24, kanji: '黒', icon: 'crack', c: ['#ff3048', '#0a0508'], clip: 'straight', dur: .72, free: .56,
     desc: 'One honest straight, timed to the instant space gives way.',
     timeline: [ { t: .06, op: 'sfx', id: 'swingHeavy' }, { t: .14, op: 'lunge', d: 3.2, dur: .12, toTarget: 1.3 },
       { t: .25, op: 'sfx', id: 'blackflash' }, { t: .25, op: 'boltStar', n: 13, r: 4.6, c1: '#050205', c2: '#ff1230', life: .42, ink: 1, wide: 1.7 }, { t: .25, op: 'strike', shape: 'cone', r: 3, a: 100, m: 3.2, kb: 12, poise: 80, stop: .15, shake: 1, fx: 'black', impact: 1 } ] },
@@ -153,7 +164,7 @@ const STAT_DATA = { vit: { name: 'Vitality', desc: '+30 max HP' }, str: { name: 
 /* ---- enemies. `skills[].impact` is the moment the hit lands (True Sight reads it).
    drop: chance to leave a card (or, rarely, an accessory). Bosses always pay out in the story and use `redrop` in rematches. ---- */
 const ENEMY_DATA = {
-  drifter: { name: 'Hollowed Drifter', tier: 1, look: 'drifter', hp: 150, atk: 16, speed: 3.6, poise: 24, xp: 58, yen: [30, 60], drop: 0, keep: 1.7, cool: [.9, 1.9], blood: ['#6a2cff', '#120a1c'],
+  drifter: { name: 'Hollowed Drifter', tier: 1, look: 'drifter', hp: 218, atk: 22, speed: 3.6, poise: 24, xp: 58, yen: [30, 60], drop: 0, keep: 1.7, cool: [.9, 1.9], blood: ['#6a2cff', '#120a1c'],
     skills: [
       { id: 'claw', name: 'Claw', w: 3, min: 0, max: 2.4, cd: 1.5, clip: 'claw', dur: 1.15, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 1.1, dur: .12 }, { t: .5, op: 'slash', r: 2, w: .4, arc: 130, roll: 40, dir: 1, c1: '#caa0ff', c2: '#4a12a0', life: .22, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 2.3, a: 100, m: .9, kb: 3, sfx: 'claw' } ] },
       { id: 'rift', name: 'Rift Spikes', w: 2, min: 3, max: 11, cd: 6, clip: 'groundCast', dur: 1.5, impact: .7, timeline: [ { t: .1, op: 'tele', shape: 'circle', at: 'target', r: 1.9, dur: .6 }, { t: .7, op: 'spikes', kind: 'obsidian', pattern: 'at', at: 'mark', n: 3, h: 2.9, life: .8 }, { t: .7, op: 'strike', shape: 'circle', at: 'mark', r: 1.9, m: 1.25, kb: 4, shake: .3, sfx: 'rift' } ] },
@@ -226,32 +237,32 @@ const STORY_ARC_DATA = [
     text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail alone, on tips from the people who live there, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
     unlocks: 'Second tier of the Skill Tree, and the gate to Shirono Sanctum.',
     steps: [
-      { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['w:wraps', 's:piston'], lines: [
+      { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['c:1'], lines: [
         ['riku', 'There he is. First night with your eyes open and you’re still standing. Respect.'], ['renji', 'You said you needed a hand.'],
-        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take my spare wraps. If something ate that kid’s shift, hit it twice for me.'] ] },
-      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
+        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take this card, it won’t sit still for me. If something ate that kid’s shift, hit it twice.'] ] },
+      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['c:0'],
         say: [['renji', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it. Fine. Here I am.']],
         after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['renji', 'So nobody got lost on the way out. Somebody took them on the way home. The Stall Keeper wrote this tag. I’ll start there.']] },
-      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
+      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['c:2'], lines: [
         ['vendor', 'That’s my handwriting. Where did you find it?'], ['renji', 'By the bike. Did anybody ask about your rider tonight?'],
-        ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It burns to the touch.'] ] },
+        ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It hums when you hold it.'] ] },
       { type: 'talk', npc: 'akane', text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
         ['akane', 'You showed that mark to people? Do you want it on your own door next?'], ['renji', 'You know what it is.'],
         ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I have a whole row of doors to ward before it spreads, so the mark is yours. Take the charms. All of them.'] ] },
-      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
+      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['c:1'],
         say: [['renji', 'Four of them already, standing on it like it’s a bus stop.'], ['renji', 'Last stop. Everybody off.']],
         after: [['renji', 'The mark is dead. But this chalk is bone dust and card shavings. You can’t buy that in a shop.'], ['renji', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions. I will.']] },
-      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
+      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['a:bell'], lines: [
         ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['renji', 'That was the rider’s money.'],
-        ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the staff off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
-      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
+        ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the cracked bell off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
+      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['c:0'], flag: 'rider',
         say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You were not on tonight’s page.'], ['renji', 'Write me in, then.']],
         after: [['renji', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['rider', '...Did the last order get there?'], ['renji', 'Every bowl. Come on, lean on me. I’ll get you back to the stall.'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He’ll know that name.']] },
-      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
+      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['c:2'], points: 1, flag: 'tree1', lines: [
         ['kuroda', 'You brought somebody back. In nine years I have seen that happen twice. Then you’re worth ten minutes of a tired man’s night.'], ['renji', 'Who is Kagero?'],
         ['kuroda', 'The one your collector reports to. That one is not Hollowed, kid. That is management. Counts heads in the plaza, and tonight the count came up one short.'], ['renji', 'What are these cards? They moved my hands for me.'],
         ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['kuroda', 'Your two friends will keep people out of the plaza. What happens inside it is yours alone. Halfway through, Kagero stops counting. Do not slow down when that happens.'] ] },
-      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
+      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['c:1'], points: 2, flag: 'tree2',
         after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your name... already in the margin.'], ['renji', 'It just opened by itself. Then I’ll go and read it.']] },
       { type: 'warp', to: 'shirono', text: 'Go through the gate north of the plaza', at: [0, -56] } ] },
   { id: 2, title: 'The Hidden Order', quest: 'Names in the Ledger', district: 'shirono', levels: 'Lv 11–22', playable: true, boss: 'Soryu, The Iron Banner',
@@ -261,18 +272,18 @@ const STORY_ARC_DATA = [
       { type: 'talk', npc: 'riku', text: 'Find Riku inside the Sanctum', xp: 200, lines: [
         ['riku', 'We slipped in behind you. White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
         ['renji', 'Then I take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat, all yours. We hold this door, or nobody’s walking home.'] ] },
-      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
+      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['c:2'], flag: 'yield',
         say: [['captain', 'Renji Sato. You are early. Your entry is dated for tomorrow.'], ['renji', 'You wrote down a date for me?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
         after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['renji', 'You never drew. The whole fight, you just stood by the wall.'], ['isori', 'I was hoping you would win.'], ['renji', 'Then we talk.']] },
       { type: 'talk', npc: 'isori', text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
         ['isori', 'Isori, third captain. I copied the page with your ramen stall on it. I read the rider’s name out loud, and I could not write it.'], ['renji', 'You could have stopped it.'],
         ['isori', 'Yes. I will carry that. Carry this instead: Soryu keeps the ledger behind the banner, and will not come out while the court captains stand.'], ['isori', 'Two of them, in the outer court. Beat them where he can see it, and he has to answer.'] ] },
-      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
+      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['c:1'],
         say: [['captain', 'Isori let you through. Then Isori’s name goes in the book beneath yours.'], ['renji', 'You’re going to run out of pages.']],
         after: [['renji', 'The banner is moving. There’s no wind in here.'], ['renji', 'He’s calling me out by myself. Good. That’s how I came.']] },
-      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['s:ninefold', 's:overclock'], points: 3,
+      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['c:3'], points: 3,
         after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['renji', 'It goes on past the ward. Past the city...'], ['renji', 'Kuroda needs to see this.']] },
-      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
+      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['c:3'], points: 1, lines: [
         ['kuroda', 'So the white coats bleed. And one of them can still read a name out loud. That’s worth more than the book.'], ['renji', 'Your name is in here, Kuroda. Nine years ago. Crossed out.'],
         ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['kuroda', 'They will come for the three of you now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
         ['kuroda', 'Past the citadel there is a desert where they throw what is left of us. Take this. It belonged to somebody who made it that far.'] ] } ] },
@@ -291,7 +302,7 @@ const OPENING_CUTSCENE_SCRIPT = [
     lines: [ { who: 'renji', text: 'Hey—watch out! Are you blind?!', cam: [[-22.6, 1.8, 34.3], [-22.2, 1.7, 34.1], [-13.6, 1.1, 33], -6, 50, 5] },
       { who: 'renji', text: '...Wait. They can’t see it.', cam: [[-18.9, 1.5, 32.6], [-19.3, 1.58, 32.75], [-20.6, 1.64, 33], 5, 30, 5] },
       { who: 'renji', vo: true, text: 'The card on the pavement. Grab it. Don’t freeze.', cam: [[-18.6, .5, 31.6], [-18.8, .8, 31.8], [-20.4, .9, 33], -9, 42, 5], do: 'grabCard' } ] },
-  { beat: 'Riku and Akane Step In', actors: { renji: [-20.6, 33, 1.57, 'idleSword'], riku: [-17.4, 34.2, -2, 'idleHip'], akane: [-17.6, 31.7, -1.15, 'idleArms'] }, weapon: 'katana',
+  { beat: 'Riku and Akane Step In', actors: { renji: [-20.6, 33, 1.57, 'armed'], riku: [-17.4, 34.2, -2, 'idleHip'], akane: [-17.6, 31.7, -1.15, 'idleArms'] }, armed: true,
     lines: [ { who: 'riku', text: 'Hold up—Renji?! Your eyes finally snapped open? About damn time! C’mon, let’s see if you can keep up!', cam: [[-19.7, 1.5, 33.2], [-19.4, 1.55, 33.3], [-17.4, 1.62, 34.2], -4, 36, 8] },
       { who: 'akane', text: 'Idiots, both of you. Renji, if you’re going to get ambushed, at least don’t look so reckless doing it.', cam: [[-19.6, 1.5, 32.7], [-19.3, 1.55, 32.5], [-17.6, 1.52, 31.7], 3, 36, 8] },
       { who: 'akane', text: 'Here—take this healing charm. I just happened to buy an extra, okay? Don’t get yourself killed.', cam: [[-19.1, 1.6, 32.3], [-18.95, 1.6, 32.2], [-17.6, 1.55, 31.7], 0, 28, 7] },
@@ -306,7 +317,7 @@ const DIALOGUE_DATA = {
     { gives: 'charm', lines: [['akane', 'When Riku says “keep up”, he means “stop getting hit”. I mean it too. I just say it nicer.'], ['renji', 'You really don’t.']] } ],
   riku: [
     { lines: [['riku', 'Plaza’s crawling tonight. You open them up, I crack their guard, you finish it. That’s a Resonance Chain, my guy.'], ['renji', 'You named it?'], ['riku', 'Kuroda named it. I made it look good.']] },
-    { lines: [['riku', 'Swap weapons mid-fight. Opener, Breaker, Finisher, four seconds a link. If I stagger something, that counts as your Breaker. You’re welcome.']] },
+    { lines: [['riku', 'One weapon, that’s all you need. Opener, Breaker, Finisher, four seconds a link. Miss the window and you start over.']] },
     { lines: [['riku', 'Those suits with the masks? People, Renji. Actual people. Think about that later. Right now, think about not blinking.']] } ],
   kuroda: [
     { lines: [['kuroda', 'The shrine is quiet. Use it.']] },
@@ -322,7 +333,7 @@ const LORE_DATA = [
   ['The Hollowed', 'Parasites that feed on exhaustion, stress and burnout. The sudden collapse on the last train, the coworker who never came back from lunch: most of those had something standing behind them.'],
   ['The Veil', 'A perceptual barrier over the whole city. A Hollowed can tear through a crowded street and commuters will step around what is left without registering it.'],
   ['The Awakening', 'Perception opens after a near-death encounter, or when a mind fractures inside the recurring monochrome nightmare. Once you can see the Hollowed, they can see you.'],
-  ['Weapon Accessories and Skill Cards', 'Fallen Awakened leave their combat memory behind as crystal: blades, staves, gauntlets, and cards. Socket a card into a matching weapon and you inherit the technique, the muscle memory and the aura.'],
+  ['Weapon Accessories and Skill Cards', 'Fallen Awakened leave their combat memory behind as crystal: blades, staves, gauntlets, and cards. A weapon answers to one pair of hands and those hands answer to one weapon. Socket a matching card and you inherit the technique, the muscle memory and the aura.'],
   ['The Syndicate', 'Human Awakened in a strict hierarchy of Wardens, White-Coat Captains and Arc Bosses. They run whole districts as feeding pens and harvest the high-rarity cards that outbreaks produce.'],
   ['Who carries cards', 'Hollowed never do. A Warden sometimes has one in a pocket, a White-Coat Captain a little more often, and an Arc Boss always does the first time. Most nights you go home with yen and nothing else.'],
   ['Renji Sato', 'Twenty-one, finishing a degree he pays for with closing shifts. He is not trying to be a hero. He just refuses to let the people around him get picked off in the dark.'],

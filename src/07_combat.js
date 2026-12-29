@@ -2,6 +2,9 @@
    10. ACTORS. Player, allies and enemies are the same class running the same timelines.
    ===================================================================================== */
 const POOL = {};
+const hardness = () => DIFFICULTY_DATA[S.diff];
+/* an enemy's numbers for its level and the chosen difficulty; run again when the difficulty changes mid-fight */
+function toughen(e) { const d = e.def, m = hardness()[d.boss ? 'boss' : 'foe'], hp = e.hp / e.max, po = e.poise / e.poiseMax; e.max = Math.round(d.hp * COMBAT.enemyScale(e.lvl) * m.hp); e.hp = e.max * hp; e.atk = d.atk * COMBAT.enemyAtkScale(e.lvl) * m.atk; e.poiseMax = (d.poise || 60) * m.poise; e.poise = e.poiseMax * po; }
 const IDLE_OF = look => { const m = MODEL_DATA[look] || {}; return m.hunch ? 'pounceIdle' : /spear|staff/.test(m.weapon) ? 'idleStaff' : m.weapon ? 'idleSword' : 'idleStand'; };
 /* a parsed .vrm is reused after its owner dies, so fights do not re-parse files */
 async function acquire(look, opt = {}) {
@@ -12,7 +15,7 @@ function release(look, ch) { ch.root.removeFromParent(); (POOL[look] ||= []).pus
 class Actor {
   constructor(side, id, def, ch, lvl) {
     Object.assign(this, { side, id, def, ch, lvl, look: def.look || id, pos: v3(), yaw: 0, vy: 0, float: null, lunge: null, kb: v3(), act: null, cds: {}, cool: rand(.4, 1.2), st: 0, dead: false, deadT: 0, inv: 0, dashAge: 9, slow: 0, stance: null, target: null, retarget: 0, strafe: pick([-1, 1]), speedNow: 0, bound: null, modes: {}, phase: 1, shield: 0, regenT: 0, barkT: rand(4, 9) });
-    const e = side === 'e'; this.max = this.hp = e ? Math.round(def.hp * COMBAT.enemyScale(lvl)) : 1; this.atk = e ? def.atk * COMBAT.enemyAtkScale(lvl) : 1; this.poiseMax = this.poise = def.poise || 60; this.trail = side === 'p' || def.boss || MODEL_DATA[this.look]?.weapon ? new Trail() : null; this.trailC = def.aura || def.blood || ['#dff2ff', '#5aa0ff'];
+    const e = side === 'e'; this.max = this.hp = this.atk = 1; this.poiseMax = this.poise = def.poise || 60; if (e) toughen(this); this.trail = side === 'p' || def.boss || MODEL_DATA[this.look]?.weapon ? new Trail() : null; this.trailC = def.aura || def.blood || ['#dff2ff', '#5aa0ff'];
   }
   get boss() { return !!this.def.boss; }
   head(out = v3()) { return out.copy(this.pos).setY(this.pos.y + 1.55 * this.ch.h); }
@@ -222,9 +225,10 @@ function updateHazards(dt0) { const p = G.player; for (let i = G.hazards.length 
 /* =====================================================================================
    13. PLAYER
    ===================================================================================== */
-const curWeapon = () => S.eq.w[S.eq.cur] || 'katana';
-const slotsOf = w => (S.weapons[w] ||= { slots: [null, null, null, null] }).slots;
-const fits = (skill, w) => SKILL_DATA[skill].type === 'Any' || SKILL_DATA[skill].type === WEAPON_DATA[w].type;
+/* one weapon for the whole story */
+const curWeapon = () => S.weapon;
+const slotsOf = () => S.slots;
+const fits = skill => SKILL_DATA[skill].type === 'Any' || SKILL_DATA[skill].type === WEAPON_DATA[S.weapon].type, usable = () => Object.keys(SKILL_DATA).filter(fits);
 function refreshStats(heal) { const p = G.player, w = WEAPON_DATA[curWeapon()]; refreshPerks(); const old = p.max || 1; p.max = COMBAT.playerHP(S.lvl) + S.stat.vit * 30; p.atk = COMBAT.playerATK(S.lvl) * (1 + S.stat.str * .04) * w.atk; p.hp = heal ? p.max : Math.min(p.max, p.hp * (p.max / old)); p.sp = heal ? maxSP() : Math.min(p.sp, maxSP()); p.lvl = S.lvl; }
 function equipVisual() { const p = G.player, d = WEAPON_DATA[curWeapon()]; p.ch.setWeapon(d.mesh); p.ch.idle = d.idle; p.ch.runStyle = d.run; refreshTrail(); }
 async function makePlayer() { const ch = await loadCharacter('renji', {}); scene.add(ch.root); const p = G.player = new Actor('p', 'renji', { name: 'Renji', look: 'renji', poise: 60 }, ch, S.lvl); Object.assign(p, { sta: COMBAT.dashCharges, combo: 0, comboT: 0, buf: null, freeT: 0, sp: 100, charmCd: 0 }); refreshStats(true); equipVisual(); return p; }
@@ -237,7 +241,7 @@ function meleeAct(wid, i, arcs) {
 }
 function aim(p, range = 9, dir) { if (G.lock && !G.lock.dead && dist2D(p.pos, G.lock.pos) < range + 6) return G.lock; let b = null, bs = 1e9; const yaw = dir ?? p.yaw; for (const e of foesOf(p)) { const d = dist2D(p.pos, e.pos); if (d > range) continue; const s = d + Math.abs(angDiff(yaw, faceTo(p, e.pos))) * 2.2; if (s < bs) { bs = s; b = e; } } return b; }
 function castSkill(p, i, dir) {
-  const id = slotsOf(curWeapon())[i]; if (!id) { sfx('deny'); hudDeny(i); return true; } const s = SKILL_DATA[id]; if (p.cds[id] > 0) { hudDeny(i); return false; } if (p.freeT <= 0 && p.sp < spCost(s)) { sfx('deny'); hudDeny(i); popText(p.head(), 'Not enough SP', 'txt'); return true; }
+  const id = slotsOf()[i]; if (!id) { sfx('deny'); hudDeny(i); return true; } const s = SKILL_DATA[id]; if (p.cds[id] > 0) { hudDeny(i); return false; } if (p.freeT <= 0 && p.sp < spCost(s)) { sfx('deny'); hudDeny(i); popText(p.head(), 'Not enough SP', 'txt'); return true; }
   if (p.freeT <= 0) p.sp -= spCost(s); p.cds[id] = s.cd * (PERK.cdMul || 1); if (PERK.cycle && RARITY[s.rarity].rank <= 1) for (const k in SKILL_DATA) if (SKILL_DATA[k].tag === 'Awakening' && p.cds[k] > 0) p.cds[k] = Math.max(0, p.cds[k] - PERK.cycle);
   const t = aim(p, 14, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, s, { skill: id, target: t, speed: modeMul(p, 'speed') }); p.combo = 0; const e = $('#skillname'); e.replaceChildren(Object.assign(document.createElement('small'), { textContent: s.tag }), s.name); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); return true;
 }
@@ -255,7 +259,6 @@ function stepPlayer(dt) {
     else if (b.k === 'jump') { if (p.pos.y <= .01 && !p.float && !(p.dashing > .06) && (!c || c.t >= c.def.free)) { doJump(p); used = true; } }
     else if (b.k === 'skill') { if (!(p.dashing > .1) && (!c || (c.melee ? c.t >= (PERK.cancelMelee ? c.def.hit + .02 : c.def.free) : c.t >= c.def.free))) used = castSkill(p, b.i, dir); }
     else if (b.k === 'atk') { if (!(p.dashing > .08) && (!c || (c.melee ? c.t >= c.def.next : c.t >= c.def.free))) { const w = curWeapon(), n = WEAPON_DATA[w].combo.length, i = p.combo % n; const t = aim(p, 5.5, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, meleeAct(w, i, modeHas(p, 'meleeArcs')?.meleeArcs || 1), { melee: true, target: t, speed: modeMul(p, 'speed') }); p.combo = i + 1; p.comboT = .9; used = true; } }
-    else if (b.k === 'swap') { if (!S.eq.w[1]) { toast('You only have one weapon.'); used = true; } else if (!c || (c.melee ? c.t >= c.def.hit : c.t >= c.def.free * .8)) { endAct(p); S.eq.cur ^= 1; refreshStats(); equipVisual(); hudDirty(); sfx('swap'); p.combo = 0; used = true; } }
     if (used) p.buf = null;
   }
   if (p.dashing > 0) { p.dashing -= dt; if ((p.ghostT -= dt) <= 0) { p.ghostT = .055; ghostFx(p.ch, modeHas(p, 'trail')?.trail[1] || '#7fb4ff', .3); } if (p.dashing <= 0 && !p.act) p.ch.stop(); }
@@ -276,8 +279,8 @@ function think(a, dt) {
   const D = a.def; if (a.st > 0) return null; if ((a.retarget -= dt) <= 0 || !a.target || a.target.dead) { a.retarget = rand(2.2, 4); a.target = chooseTarget(a); } const t = a.target; if (!t || (a.side === 'a' && !a.act && dist2D(a.pos, G.player.pos) > 22)) return a.side === 'a' ? followPlayer(a) : null;
   const d = dist2D(a.pos, t.pos), want = faceTo(a, t.pos), c = a.act; if (c) { if (!c.locked && c.t < (c.def.impact < 9 ? c.def.impact : 1) - .1) a.yaw = dampAng(a.yaw, want, 7, dt); return null; }
   if (a.side === 'e' && !a.awake) { if (d < 9) wake(a); else return roam(a, dt); } if (a.side === 'e' && a.home && d > 26) { a.awake = false; return roam(a, dt); }
-  a.yaw = dampAng(a.yaw, want, 9, dt); a.cool -= dt * (a.phase > 1 ? 1.35 : 1); const busy = a.side === 'e' && !a.boss && G.enemies.filter(e => e.act && !e.boss && !e.dead).length >= 2;
-  if (a.cool <= 0 && !busy) { const L = D.skills.filter(s => !(a.cds[s.id] > 0) && (!s.phase || a.phase >= s.phase)), R = L.filter(s => d >= s.min && d <= s.max), f = a.force && D.skills.find(s => s.id === a.force); let s = f; if (!s && R.length) { let r = rand(R.reduce((n, x) => n + x.w, 0)); s = R.find(x => (r -= x.w) <= 0) || R[0]; } if (s) { a.force = null; a.yaw = want; a.cds[s.id] = s.cd; a.cool = rand(...D.cool) * (a.phase > 1 ? D.phase.cool : 1) + (a.side === 'e' && !a.boss ? .3 : 0); startAct(a, s, { target: t }); return null; } }
+  a.yaw = dampAng(a.yaw, want, 9, dt); a.cool -= dt * (a.phase > 1 ? 1.35 : 1); const busy = a.side === 'e' && !a.boss && G.enemies.filter(e => e.act && !e.boss && !e.dead).length >= hardness().crowd;
+  if (a.cool <= 0 && !busy) { const L = D.skills.filter(s => !(a.cds[s.id] > 0) && (!s.phase || a.phase >= s.phase)), R = L.filter(s => d >= s.min && d <= s.max), f = a.force && D.skills.find(s => s.id === a.force); let s = f; if (!s && R.length) { let r = rand(R.reduce((n, x) => n + x.w, 0)); s = R.find(x => (r -= x.w) <= 0) || R[0]; } if (s) { a.force = null; a.yaw = want; a.cds[s.id] = s.cd; a.cool = rand(...D.cool) * (a.phase > 1 ? D.phase.cool : 1) + (a.side === 'e' && !a.boss ? .3 : 0); if (a.side === 'e') a.cool *= hardness()[a.boss ? 'boss' : 'foe'].pace; startAct(a, s, { target: t }); return null; } }
   const sp = D.speed, f = fwd(want); let k = 0, s = 0; const keep = a.cool <= 0 && !busy ? Math.min(D.keep, 1.9) : D.keep + (busy ? 1.6 : 0); if (d > keep + .5) k = d > keep + 4 ? 1.25 : 1; else if (d < keep - .6) k = -.55; if (Math.abs(d - keep) < 2.2 && a.cool > 0) { s = a.strafe * .4; if (Math.random() < dt * .4) a.strafe *= -1; }
   const m = { x: (f.x * k + f.z * s) * sp, z: (f.z * k - f.x * s) * sp }; for (const o of a.side === 'e' ? G.enemies : G.allies) if (o !== a && !o.dead) { const x = a.pos.x - o.pos.x, z = a.pos.z - o.pos.z, q = Math.hypot(x, z); if (q < 1.5 && q > .01) { m.x += x / q * (1.5 - q) * 4; m.z += z / q * (1.5 - q) * 4; } } return m;
 }
@@ -300,7 +303,8 @@ function kill(t, src) {
 }
 function rollDrop(table) {
   if (Math.random() < .07) { const L = Object.keys(ACCESSORY_DATA).filter(k => ACCESSORY_DATA[k].price && !S.accs.includes(k)); if (L.length) return 'a:' + pick(L); }
-  let r = rand(Object.values(table).reduce((a, b) => a + b, 0)), q = 'Common'; for (const k in table) if ((r -= table[k]) <= 0) { q = k; break; } let L = Object.keys(SKILL_DATA).filter(k => SKILL_DATA[k].rarity === q); if (!L.length) L = Object.keys(SKILL_DATA).filter(k => SKILL_DATA[k].rarity === 'Common'); return 's:' + pick(L);
+  let r = rand(Object.values(table).reduce((a, b) => a + b, 0)), q = 'Common'; for (const k in table) if ((r -= table[k]) <= 0) { q = k; break; }
+  const rk = k => RARITY[SKILL_DATA[k].rarity].rank, U = usable().filter(k => rk(k) <= RARITY[q].rank), top = Math.max(...U.map(rk)); return 's:' + pick(U.filter(k => rk(k) === top)); // no such card for this weapon: the next rarity down
 }
 G.drops = []; G.stats = { kills: 0, chains: 0 };
 function dropLoot(p, ref) { const it = itemOf(ref), c = RARITY[rarityOf(it)].color, g = new THREE.Group(), m = new THREE.Mesh(FXG.card, new THREE.MeshBasicMaterial({ map: cardTexture(ref), side: THREE.DoubleSide, transparent: true })), h = FX.mesh(FXG.quad, 'glow', { uC: c, uS: [2, 2.4] }), l = FX.mesh(FXG.quad, 'pillar', { uC: c }), a = rand(TAU), x = p.x + Math.cos(a) * 1.2, z = p.z + Math.sin(a) * 1.2; m.position.y = h.position.y = 1; h.material.uniforms.uA.value = .4; l.scale.set(.8, 6, 1); g.add(h, l, m); g.position.set(x, 0, z); if (!walkable(null, x, z)) g.position.set(p.x, 0, p.z); scene.add(g); G.drops.push({ g, m, ref, t: 0 }); sfx('swap', p); }
@@ -310,12 +314,16 @@ function gainXP(n) { if (S.lvl >= COMBAT.maxLevel) return; const was = S.lvl; S.
 /* adds an item, and equips it if there is an obvious empty place for it */
 function gainItem(ref, quiet) {
   const { k, id, d } = itemOf(ref); let note = d.name;
-  if (k === 'w') { if (S.weapons[id]) { S.ink += 25; note = `${d.name} ground into 25 Spirit Ink`; } else { slotsOf(id); if (!S.eq.w[1]) S.eq.w[1] = id; note = `${d.name} acquired`; for (const c in S.cards) autoSlot(c, id); } }
-  else if (k === 's') { const own = S.cards[id]; if (own) { own.n++; note = `${d.name}, duplicate`; } else { S.cards[id] = { n: 1, lv: 1 }; const w = [...S.eq.w.filter(Boolean), ...Object.keys(S.weapons)].find(w => autoSlot(id, w)); note = w ? `${d.name} socketed in ${WEAPON_DATA[w].name}` : `${d.name} acquired`; } }
+  if (k === 's') { const own = S.cards[id]; if (own) { own.n++; note = `${d.name}, duplicate`; } else { S.cards[id] = { n: 1, lv: 1 }; note = `${d.name} ${autoSlot(id) ? 'socketed' : 'acquired'}`; } }
   else { if (S.accs.includes(id)) { S.yen += 200; note = `${d.name} sold for ¥200`; } else { S.accs.push(id); if (!S.eq.acc[d.slot]) S.eq.acc[d.slot] = id; note = `${d.name} equipped`; refreshPerks(); } }
   save(); hudDirty(); if (!quiet) reveal(ref, note);
 }
-function autoSlot(card, w) { if (!fits(card, w) || Object.values(S.weapons).some(x => x.slots.includes(card))) return false; const s = slotsOf(w), i = s.indexOf(null); if (i < 0) return false; s[i] = card; return true; }
+/* a story reward. 'c:n' is card n of the chosen weapon's set; one you already hold goes up a level instead */
+function award(ref, quiet) {
+  if (ref[0] === 'c') ref = 's:' + CARD_SET[S.weapon][+ref.slice(2)]; const id = ref.slice(2), own = ref[0] === 's' && S.cards[id]; if (!own || own.lv >= 5) return gainItem(ref, quiet);
+  own.lv++; save(); hudDirty(); if (!quiet) reveal(ref, `${SKILL_DATA[id].name} deepened to level ${own.lv}`);
+}
+function autoSlot(card) { const s = slotsOf(), i = s.indexOf(null); if (!fits(card) || s.includes(card)) return false; if (i < 0) return false; s[i] = card; return true; }
 
 function clearCombat() { G.run = (G.run || 0) + 1; for (const e of G.enemies) { e.dead = true; e.remove(); release(e.look, e.ch); } for (const a of G.allies) { a.remove(); release(a.look, a.ch); } G.enemies = []; G.allies = []; for (const q of G.proj) { q.m.removeFromParent(); q.m.material.dispose(); } G.proj = []; G.hazards = []; G.timers = []; FX.clear(); G.boss = null; G.lock = null; G.skyWant = null; G.combatT = 0; G.slowT = 0; G.timeScale = 1; G.tsT = 0; G.hitstop = 0; G.dimT = 0; G.chain.stage = 0; if (G.player) { const p = G.player; p.bound = null; p.shield = 0; p.ward = null; p.st = 0; p.lunge = null; p.float = null; p.kb.set(0, 0, 0); p.pos.y = 0; p.vy = 0; p.jumping = p.sprint = false; p.buf = null; p.dashing = 0; endAct(p); p.ch.stop(); } }
 async function addAlly(id) { if (G.allies.some(a => a.id === id)) return; const D = ALLY_DATA[id], run = G.run, p = G.player; G.allyWait ||= new Set(); if (G.allyWait.has(id)) return; G.allyWait.add(id); const ch = await acquire(D.look, { idle: id === 'riku' ? 'idleFist' : 'idleStand' }); G.allyWait.delete(id); if (run !== G.run) { release(D.look, ch); syncParty(); return; } const a = new Actor('a', id, D, ch, S.lvl), y = p.yaw + Math.PI + (id === 'riku' ? .8 : -.8); let x = p.pos.x + Math.sin(y) * 2.4, z = p.pos.z + Math.cos(y) * 2.4; if (!walkable(null, x, z)) { x = p.pos.x; z = p.pos.z; } const n = G.npcs.find(n => n.who === id && dist2D(n.pos, p.pos) < 7); if (n) { x = n.pos.x; z = n.pos.z; } a.place(x, z, p.yaw); G.allies.push(a); syncNpcs(); burst(a.chest(), { n: 24, c: [D.handGlow || '#ff3a55', '#ffffff'], speed: 6, size: .12 }); bark(a, pick(D.barks)); return a; }

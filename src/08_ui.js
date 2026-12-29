@@ -10,7 +10,7 @@ function project(p, out = {}) { _sp.copy(p).applyMatrix4(camera.matrixWorldInver
 function toast(t, kind = t) { for (const c of [...H.toast.children]) if (c._k === kind) c.remove(); const d = el('div', 'slab', t); d._k = kind; while (H.toast.children.length > 2) H.toast.firstChild.remove(); H.toast.append(d); setTimeout(() => d.remove(), 2800); }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, listOf = a => a.length < 2 ? a[0] || '' : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
-const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Q', 'Swap weapon'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
+const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
 
 let REM = 16; const setRem = () => { REM = parseFloat(getComputedStyle(document.documentElement).fontSize); }, rem = n => n * REM; setRem(); addEventListener('resize', setRem);
 
@@ -22,7 +22,7 @@ function updatePops(dt) { for (let i = POPS.length - 1; i >= 0; i--) { const q =
 let slotUI = [], hudStale = true; const hudDirty = () => { hudStale = true; }, hudDeny = i => slotUI[i]?.e.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 130);
 function buildDock() {
   hudStale = false; const w = curWeapon(); H.wep.innerHTML = PAPER.weapon(w); $('#wepwrap .nm').textContent = WEAPON_DATA[w].name;
-  slotUI = slotsOf(w).map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>${s.tag}</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) e.style.cssText = PAPER.cutOf('s:' + id); return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
+  slotUI = slotsOf().map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>${s.tag}</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) e.style.cssText = PAPER.cutOf('s:' + id); return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
 }
 const LABELS = new Map();
 function label(key, pos, name, hp, say) {
@@ -52,16 +52,16 @@ function updateHUD(dt) {
 const revealQ = []; let revealing = false;
 function reveal(ref, note) { revealQ.push([ref, note]); if (!revealing) nextReveal(); }
 function nextReveal() {
-  const r = revealQ.shift(); revealing = !!r; H.reveal.replaceChildren(); if (!r) return; const it = itemOf(r[0]), z = el('div', 'pz' + (revealQ.length ? ' q' : '')); z.innerHTML = `${PAPER.card(r[0], '', '', 'div')}<div class="rb slab"><small>${rarityOf(it)} ${{ s: 'skill card', w: 'weapon', a: 'accessory' }[it.k]}</small>${it.d.name}</div>`;
+  const r = revealQ.shift(); revealing = !!r; H.reveal.replaceChildren(); if (!r) return; const it = itemOf(r[0]), z = el('div', 'pz' + (revealQ.length ? ' q' : '')); z.innerHTML = `${PAPER.card(r[0], '', '', 'div')}<div class="rb slab"><small>${rarityOf(it)} ${it.k === 's' ? 'skill card' : 'accessory'}</small>${it.d.name}</div>`;
   z.addEventListener('animationend', e => { if (e.target === z) nextReveal(); }); H.reveal.append(z); sfx('card'); toast(r[1]);
 }
 
 /* =====================================================================================
    16. PANELS: gear, skill tree, journal, shrine, shop, pause
    ===================================================================================== */
-const UI = { open: null, sock: null, card: null, weapon: null, arc: null, part: null, notes: false, shrine: 'crescent' };
+const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null };
 const btn = (t, fn, off) => { const b = el('button', 'btn slab', t); b.disabled = !!off; b.onclick = () => { sfx('ui'); fn(); }; return b; };
-function openPanel(id) { if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, weapon: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
+function openPanel(id) { if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
 function closePanel() { UI.open = null; H.panels.replaceChildren(); G.mode = 'play'; refreshPerks(); refreshStats(); hudDirty(); save(); grabMouse(); }
 /* every panel is a sheet: a function that returns its HTML. data-a names the action in ACT, data-v its value,
    data-k keeps the keyboard focus and data-scroll the scroll position when the sheet is drawn again */
@@ -74,7 +74,7 @@ function drawPanel() {
 }
 /* the red thread through the faces on the quest slip */
 function drawThread() { const s = $('.thread'); if (!s) return; const R = s.parentElement, o = R.getBoundingClientRect(), p = [...R.querySelectorAll('.fa')].map(f => { const r = f.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + R.scrollTop + r.height / 2]; }); s.style.height = R.scrollHeight + 'px'; s.innerHTML = `<polyline points="${p.map(q => q.map(v => v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#b5152b" stroke-width="3"/>`; }
-const wearer = card => Object.keys(S.weapons).find(w => S.weapons[w].slots.includes(card));
+const socketed = card => slotsOf().includes(card);
 const notchText = r => { const n = RARITY[r].rank; return `${r}, ${n ? `${n} notch${n > 1 ? 'es' : ''}` : 'no notches'}`; };
 const lvCost = id => Math.round(RARITY[SKILL_DATA[id].rarity].craft * .5 * S.cards[id].lv);
 const CHARM = { price: 80, max: 5 };
@@ -82,16 +82,14 @@ const tierOpen = t => !!S.flags[t === 3 ? 'crownfell' : 'tree' + t];
 const sealed = id => RARITY[SKILL_DATA[id].rarity].rank >= TRANSFORM_MIN_RANK && S.arc < 2;
 
 function gearPanel() {
-  const w = UI.weapon = S.weapons[UI.weapon] ? UI.weapon : curWeapon(), W = WEAPON_DATA[w], sl = slotsOf(w), k = UI.sock, i = S.eq.w.indexOf(w), acc = typeof k === 'string', c = !acc && SKILL_DATA[UI.card], own = c && S.cards[UI.card], where = c && wearer(UI.card), owned = Object.keys(SKILL_DATA).filter(id => S.cards[id]);
+  const w = curWeapon(), W = WEAPON_DATA[w], sl = slotsOf(), k = UI.sock, acc = typeof k === 'string', c = !acc && SKILL_DATA[UI.card], own = c && S.cards[UI.card], all = usable(), owned = all.filter(id => S.cards[id]);
   const pickAcc = acc && UI.card && ACCESSORY_DATA[UI.card], mine = acc ? S.accs.filter(id => ACCESSORY_DATA[id].slot === k) : [];
-  return sheet('Gear', `<div class="gear"><div class="rack"><div class="wt">${Object.keys(S.weapons).map(x => { const h = S.eq.w.indexOf(x); return `<button class="slab" data-k="w-${x}" data-a="weapon" data-v="${x}" aria-pressed="${x === w}">${WEAPON_DATA[x].name}<small>${h < 0 ? 'In the bag' : h === S.eq.cur ? 'In hand' : 'Second weapon'}</small></button>`; }).join('')}</div>
-    <div class="bench slab"><p>${W.desc}</p><div class="wp">${PAPER.weapon(w)}</div><div class="sk">${sl.map((id, n) => `<button class="so ${k === n ? 'sel' : ''}" data-k="so-${n}" data-a="sock" data-v="${n}" aria-label="Socket ${n + 1}: ${id ? SKILL_DATA[id].name : 'empty'}"><span class="hole ${id ? 'f' : ''}" style="${id ? PAPER.cutOf('s:' + id) : ''}">${id ? PAPER.pic('s:' + id) : n + 1}</span><span>${id ? SKILL_DATA[id].name : 'Empty socket'}</span></button>`).join('')}</div>
-    ${i === S.eq.cur ? '' : `<div class="hold">${i < 0 ? '<button class="btn slab lt" data-k="hold" data-a="hold" data-v="cur">Take in hand</button><button class="btn slab" data-k="hold2" data-a="hold" data-v="off">Carry as second weapon</button>' : '<button class="btn slab lt" data-k="hold" data-a="hold" data-v="cur">Take in hand</button>'}</div>`}</div>
+  return sheet('Gear', `<div class="gear"><div class="rack"><div class="bench slab"><h3>${W.name}</h3><p>${W.desc}</p><div class="wp">${PAPER.weapon(w)}</div><div class="sk">${sl.map((id, n) => `<button class="so ${k === n ? 'sel' : ''}" data-k="so-${n}" data-a="sock" data-v="${n}" aria-label="Socket ${n + 1}: ${id ? SKILL_DATA[id].name : 'empty'}"><span class="hole ${id ? 'f' : ''}" style="${id ? PAPER.cutOf('s:' + id) : ''}">${id ? PAPER.pic('s:' + id) : n + 1}</span><span>${id ? SKILL_DATA[id].name : 'Empty socket'}</span></button>`).join('')}</div></div>
     <div class="worn">${ACC_SLOTS.map((s, n) => { const id = S.eq.acc[s], some = S.accs.some(a => ACCESSORY_DATA[a].slot === s); return `<button class="${k === s ? 'sel' : ''}" data-k="ac-${n}" data-a="aslot" data-v="${s}" ${some ? '' : 'disabled'}>${PAPER.acc(id)}<span><b>${id ? ACCESSORY_DATA[id].name : s}</b>${id ? s : some ? 'Nothing worn' : 'Nothing yet'}</span></button>`; }).join('')}</div></div>
     <div class="binder slab">${acc ? `<h3>${k} <small>one at a time</small></h3><div class="cards scroll" data-scroll="binder">${mine.map(id => PAPER.card('a:' + id, `${UI.card === id ? 'sel' : ''} ${S.eq.acc[k] === id ? 'eq' : ''}`, `data-k="a-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
     <div class="note">${pickAcc ? `<div><h4>${pickAcc.name}</h4><p>${pickAcc.desc}</p></div><button class="btn slab" data-k="wear" data-a="wear">${S.eq.acc[k] === UI.card ? 'Take it off' : 'Wear it'}</button>` : '<p>Pick something to wear here.</p>'}</div>`
-    : `<h3>${k === null ? plural(owned.length, 'skill card') : `Pick a card for socket ${k + 1}`} <small>${k === null ? `of ${Object.keys(SKILL_DATA).length}` : `${W.name} takes ${W.type} cards`}</small></h3><div class="cards scroll" data-scroll="binder">${owned.map(id => PAPER.card('s:' + id, `${UI.card === id ? 'sel' : ''} ${sl.includes(id) ? 'eq' : ''} ${fits(id, w) ? '' : 'no'}`, `data-k="c-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
-    <div class="note">${own ? `<div><h4>${c.name}</h4><p>${c.desc} Costs ${spCost(c)} SP, ready again in ${c.cd}s.</p><p>${notchText(c.rarity)}. Level ${own.lv}${own.n > 1 ? `, ${plural(own.n - 1, 'spare')}` : ''}. ${where ? `In ${WEAPON_DATA[where].name}.` : 'Not socketed.'}</p></div>${where === w ? '<button class="btn slab" data-k="out" data-a="out">Take it out</button>' : fits(UI.card, w) ? `<button class="btn slab" data-k="put" data-a="put">${where ? 'Move it here' : 'Socket it'}</button>` : ''}` : '<p>Cards with a brass edge are socketed in this weapon. An Opener, a Breaker, then a Finisher in quick order rings a Resonance Chain.</p>'}</div>`}</div></div>`);
+    : `<h3>${k === null ? plural(owned.length, 'skill card') : `Pick a card for socket ${k + 1}`} <small>${k === null ? `of ${all.length}` : `${plural(owned.length, 'card')} to choose from`}</small></h3><div class="cards scroll" data-scroll="binder">${owned.map(id => PAPER.card('s:' + id, `${UI.card === id ? 'sel' : ''} ${sl.includes(id) ? 'eq' : ''}`, `data-k="c-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
+    <div class="note">${own ? `<div><h4>${c.name}</h4><p>${c.desc} Costs ${spCost(c)} SP, ready again in ${c.cd}s.</p><p>${notchText(c.rarity)}. Level ${own.lv}${own.n > 1 ? `, ${plural(own.n - 1, 'spare')}` : ''}. ${socketed(UI.card) ? 'In a socket.' : 'Not socketed.'}</p></div>${socketed(UI.card) ? '<button class="btn slab" data-k="out" data-a="out">Take it out</button>' : '<button class="btn slab" data-k="put" data-a="put">Socket it</button>'}` : '<p>Cards with a brass edge are in a socket. An Opener, a Breaker, then a Finisher in quick order rings a Resonance Chain.</p>'}</div>`}</div></div>`);
 }
 
 function treePanel() {
@@ -117,33 +115,32 @@ function shopPanel() {
 }
 
 function shrinePanel() {
-  const id = UI.shrine, c = SKILL_DATA[id], o = S.cards[id], R = RARITY[c.rarity], cost = o && lvCost(id), shut = sealed(id), spare = o ? o.n - 1 : 0;
+  if (!UI.shrine || !fits(UI.shrine)) UI.shrine = CARD_SET[S.weapon][0]; const id = UI.shrine, c = SKILL_DATA[id], o = S.cards[id], R = RARITY[c.rarity], cost = o && lvCost(id), shut = sealed(id), spare = o ? o.n - 1 : 0;
   return sheet('Moss Shrine', `<div class="shr"><div class="altar">${PAPER.ring()}${PAPER.card('s:' + id, o ? '' : 'miss', '', 'div')}<div><div class="pot"><b>${S.ink}</b> Spirit Ink</div><h3>${c.name}</h3><p>${c.desc}</p><p>${notchText(c.rarity)}. ${o ? `Level ${o.lv} of 5, ${spare ? plural(spare, 'spare') : 'no spares'}. Each level adds 8% damage.` : shut ? 'The shrine cannot reach this memory until Soryu falls.' : 'You do not have this one yet.'}</p><div class="do">${o ? `<button class="btn lt slab" data-k="deep" data-a="deepen" ${o.lv >= 5 || S.ink < cost ? 'disabled' : ''}>${o.lv >= 5 ? 'Fully deepened' : `Deepen for ${cost} ink`}</button><button class="btn slab" data-k="grind" data-a="grind" ${spare ? '' : 'disabled'}>${spare ? `Grind a spare for ${R.ink} ink` : 'No spare to grind'}</button>` : `<button class="btn lt slab" data-k="draw" data-a="draw" ${shut || S.ink < R.craft ? 'disabled' : ''}>${shut || S.ink >= R.craft ? `Draw for ${R.craft} ink` : `Needs ${R.craft} ink to draw`}</button>`}</div></div></div>
-    <div class="scroll cards" data-scroll="shr">${Object.keys(SKILL_DATA).map(x => PAPER.card('s:' + x, `${x === id ? 'sel' : ''} ${S.cards[x] ? '' : 'miss'}`, `data-k="h-${x}" data-a="pick" data-v="${x}" aria-pressed="${x === id}" aria-label="${SKILL_DATA[x].name}${S.cards[x] ? '' : ', missing'}"`)).join('')}</div></div>`);
+    <div class="scroll cards" data-scroll="shr">${usable().map(x => PAPER.card('s:' + x, `${x === id ? 'sel' : ''} ${S.cards[x] ? '' : 'miss'}`, `data-k="h-${x}" data-a="pick" data-v="${x}" aria-pressed="${x === id}" aria-label="${SKILL_DATA[x].name}${S.cards[x] ? '' : ', missing'}"`)).join('')}</div></div>`);
 }
 
 function pausePanel() {
   const row = (k, a, v, t, em) => `<button class="slab" data-k="${k}" data-a="${a}" data-v="${v}">${t}${em ? `<em>${em}</em>` : ''}</button>`;
-  return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('q', 'quit', '', 'Save and return to title')}</div>
+  return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('d', 'opt', 'diff', 'Difficulty', hardness().name.toLowerCase())}${row('q', 'quit', '', 'Save and return to title')}</div>
     <div><div class="keys">${[...KEYS, ['M', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">Progress saves by itself after every fight and reward.</p></div></div>`);
 }
 
 const ACT = {
   tab: v => openPanel(v), close: () => closePanel(),
-  weapon(v) { UI.weapon = v; UI.sock = null; }, sock(v) { const n = +v; UI.sock = UI.sock === n ? null : n; UI.card = UI.sock === null ? null : slotsOf(UI.weapon)[n]; },
+  sock(v) { const n = +v; UI.sock = UI.sock === n ? null : n; UI.card = UI.sock === null ? null : slotsOf()[n]; },
   aslot(v) { UI.sock = UI.sock === v ? null : v; UI.card = UI.sock === null ? null : S.eq.acc[v] || null; },
   /* with a socket open, one click puts the card in it */
-  card(v) { if (typeof UI.sock !== 'number' || UI.card === v) { UI.card = v; return; } UI.card = v; if (!fits(v, UI.weapon)) return 'deny'; return ACT.put(); },
-  put() { const id = UI.card, sl = slotsOf(UI.weapon); let i = UI.sock; if (typeof i !== 'number') { i = sl.indexOf(null); if (i < 0) { toast('Every socket is taken. Pick one to replace first'); return 'deny'; } } const w = wearer(id); if (w) { const o = slotsOf(w); o[o.indexOf(id)] = null; } sl[i] = id; UI.sock = null; return 'swap'; },
-  out() { const o = slotsOf(wearer(UI.card)); o[o.indexOf(UI.card)] = null; },
+  card(v) { if (typeof UI.sock !== 'number' || UI.card === v) { UI.card = v; return; } UI.card = v; return ACT.put(); },
+  put() { const id = UI.card, sl = slotsOf(); let i = UI.sock; if (typeof i !== 'number') { i = sl.indexOf(null); if (i < 0) { toast('Every socket is taken. Pick one to replace first'); return 'deny'; } } const was = sl.indexOf(id); if (was >= 0) sl[was] = sl[i]; sl[i] = id; UI.sock = null; return 'swap'; },
+  out() { const o = slotsOf(); o[o.indexOf(UI.card)] = null; },
   wear() { const s = UI.sock; S.eq.acc[s] = S.eq.acc[s] === UI.card ? null : UI.card; refreshPerks(); return 'swap'; },
-  hold(v) { const w = UI.weapon, i = S.eq.w.indexOf(w); if (i >= 0) S.eq.cur = i; else S.eq.w[v === 'cur' ? S.eq.cur : 1 - S.eq.cur] = w; equipVisual(); return 'swap'; },
   learn(v) { const n = Object.values(SKILL_TREE_DATA).flatMap(b => b.nodes).find(n => n.id === v); if (S.tree[v] || S.sp < n.cost) return 'deny'; S.sp -= n.cost; S.tree[v] = 1; refreshPerks(); return 'level'; },
   stat(v) { S.stat[v]++; S.statPts--; refreshStats(); },
   arc(v) { UI.arc = +v; UI.part = null; }, part(v) { UI.part = +v; }, notes() { UI.notes = !UI.notes; }, rematch(v) { rematch(+v); },
   buy(v) { if (v === 'charm') { S.yen -= CHARM.price; S.charms++; } else { S.yen -= ACCESSORY_DATA[v].price; gainItem('a:' + v); } return 'swap'; },
   pick(v) { UI.shrine = v; }, deepen() { const c = S.cards[UI.shrine]; S.ink -= lvCost(UI.shrine); c.lv++; return 'level'; }, grind() { S.cards[UI.shrine].n--; S.ink += RARITY[SKILL_DATA[UI.shrine].rarity].ink; return 'card'; }, draw() { S.ink -= RARITY[SKILL_DATA[UI.shrine].rarity].craft; gainItem('s:' + UI.shrine); },
-  opt(v) { if (v === 'flash') { G.reduceFlash = !G.reduceFlash; localStorage.setItem('fractured-veil-flash', G.reduceFlash ? '1' : ''); } else if (v === 'sound') AudioSys.mute(); else GFX.pick({ auto: 'full', full: 'light', light: 'auto' }[GFX.mode]); },
+  opt(v) { if (v === 'diff') { const L = Object.keys(DIFFICULTY_DATA); S.diff = L[(L.indexOf(S.diff) + 1) % L.length]; for (const e of G.enemies) if (!e.dead) toughen(e); save(); } else if (v === 'flash') { G.reduceFlash = !G.reduceFlash; localStorage.setItem('fractured-veil-flash', G.reduceFlash ? '1' : ''); } else if (v === 'sound') AudioSys.mute(); else GFX.pick({ auto: 'full', full: 'light', light: 'auto' }[GFX.mode]); },
   quit() { save(); location.reload(); },
 };
 H.panels.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !UI.open) return; const s = ACT[b.dataset.a](b.dataset.v); if (['tab', 'close', 'rematch', 'quit'].includes(b.dataset.a)) return; sfx(s || 'ui'); if (UI.open) drawPanel(); });

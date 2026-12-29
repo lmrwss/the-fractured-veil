@@ -72,7 +72,7 @@ kbd{font:900 max(11px,.78rem)/1 Satoshi,"Segoe UI",sans-serif;background:var(--b
 #dock{position:absolute;right:1.9rem;bottom:1.7rem;display:flex;align-items:flex-end;gap:.7rem}
 #wepwrap{width:8.6rem;height:5.3rem;--back:var(--brass);--cut:polygon(0 0,100% 0,calc(100% - .9rem) 100%,0 100%);padding:.5rem .7rem;display:flex;flex-direction:column;justify-content:space-between}
 #wepwrap svg{width:7rem;height:2.1rem}#wepwrap .nm{font-weight:700;font-size:.93rem;line-height:1.1}
-#wepwrap>kbd,.slot>kbd{position:absolute;left:-.3rem;top:-.6rem;z-index:3;box-shadow:.12rem .12rem 0 var(--ink)}
+.slot>kbd{position:absolute;left:-.3rem;top:-.6rem;z-index:3;box-shadow:.12rem .12rem 0 var(--ink)}
 #slots{display:flex;gap:.5rem}
 .slot{position:relative;width:5.4rem;transition:transform .14s cubic-bezier(.2,.9,.2,1)}
 .slot:hover:not(:disabled),.slot.next{transform:translateY(-.6rem)}
@@ -143,11 +143,9 @@ button.card{transition:transform .13s cubic-bezier(.2,.9,.2,1)}button.card:hover
 
 /* gear */
 .gear{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:2.4rem;height:100%}
-.rack{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.9rem;min-height:0}
-.wt{display:flex;gap:.5rem}.wt button{flex:1;padding:.5rem 1.2rem .55rem .9rem;--face:var(--soot);--back:transparent;font-weight:900;font-size:1.06rem;line-height:1.15;letter-spacing:-.01em}
-.wt small{display:block;font-weight:500;font-size:.88rem;color:var(--bone2);letter-spacing:0}.wt button[aria-pressed=true]{--face:var(--bone);--back:var(--crimson);color:var(--ink)}.wt button[aria-pressed=true] small{color:#5a4d3e}
+.rack{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.9rem;min-height:0}
 .bench{--face:var(--soot);--back:var(--ink);--cut:polygon(0 0,100% 0,97% 100%,0 100%);margin-left:-2.6rem;padding:1.1rem 2.6rem 1rem;display:flex;flex-direction:column;min-height:0}
-.bench p{max-width:34rem;color:var(--bone2)}.bench .wp{flex:1;min-height:3rem;display:flex;align-items:center}.bench .wp svg{width:100%;max-height:100%}
+.bench h3{font-size:2rem;letter-spacing:-.035em;line-height:1.05;margin-bottom:.3rem}.bench p{max-width:34rem;color:var(--bone2)}.bench .wp{flex:1;min-height:3rem;display:flex;align-items:center}.bench .wp svg{width:100%;max-height:100%}
 .sk{display:flex;gap:1.2rem;align-items:flex-start}
 .so{position:relative;width:6.1rem}.so::before{content:"";position:absolute;left:50%;bottom:100%;width:.13rem;height:1.1rem;background:var(--brass)}
 .so .hole{height:6.1rem;border:.13rem dashed var(--smoke);display:grid;place-items:center;font-weight:900;font-size:1.5rem;color:var(--smoke)}
@@ -265,9 +263,11 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #flash{position:fixed;inset:0;background:var(--bone);opacity:0;pointer-events:none;z-index:8}
 #choice{position:fixed;inset:0;z-index:9;background:rgba(12,10,14,.8);display:grid;align-content:center;gap:2rem;padding:2rem 5vw;overflow:auto}#choice.dark{background:var(--ink)}#choice h2{font-size:3.1rem;letter-spacing:-.045em;line-height:.95}
 .chrow{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}.chslab{min-height:19rem;padding:1.8rem 2.6rem 1.8rem 2rem;display:flex;flex-direction:column;justify-content:flex-end;--dx:.45rem;--dy:.45rem;--face:var(--bone);--back:var(--crimson);--cut:polygon(0 0,100% 0,calc(100% - 2.2rem) 100%,0 100%);color:var(--ink);transition:transform .14s}.chslab.c1{--face:var(--ink);--back:var(--bone);--cut:polygon(2.2rem 0,100% 0,100% 100%,0 100%);color:var(--bone);padding-left:3.4rem}
+.chrow.three{grid-template-columns:repeat(3,1fr)}.chead{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem 4rem;flex-wrap:wrap}.lvl{width:25rem}.lvl p{margin-top:.7rem;color:var(--bone2);min-height:3em}.seg{display:flex;gap:.5rem}.seg button{flex:1;padding:.6rem 1rem;font-weight:900;font-size:1.15rem;--face:var(--ink);--back:transparent}.seg button[aria-pressed=true]{--face:var(--bone);--back:var(--crimson);color:var(--ink)}
+#choice h2+p{font-size:1.25rem;margin-top:.7rem;color:var(--bone2)}.chslab .wa{margin:0 0 auto;display:block}.chslab .wa svg{width:100%;height:auto;display:block}.three .chslab{padding-left:3rem;--cut:polygon(1.6rem 0,100% 0,calc(100% - 1.6rem) 100%,0 100%)}.three .chslab b{font-size:2rem}
 .chslab .kj{font:900 7rem/1 "Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--crimson);margin-bottom:auto}.chslab b{font-size:2.3rem;letter-spacing:-.04em;line-height:1}.chslab p{font-size:1.15rem;margin-top:.6rem;max-width:26rem}.chslab:hover,.chslab:focus-visible{transform:translateY(-.5rem);--face:var(--crimson);color:var(--bone)}.chslab:hover .kj,.chslab:focus-visible .kj{color:var(--ink)}
 .credits{width:min(54rem,88vw);margin:0 auto}.credits>div{display:grid;grid-template-columns:1fr 1.4fr;gap:1.6rem;padding:.75rem 0;border-top:.13rem solid var(--ash)}.credits>div:first-child{border:0;font-size:2.2rem;letter-spacing:-.035em;line-height:1;padding-bottom:1.6rem}.credits b{text-align:right}.credits span{color:var(--bone2)}.credits .btn{margin:1.8rem 0 0 auto;display:block}
-.hold{display:flex;gap:1rem;margin-top:.5rem}.worn button.sel{border-color:var(--crimson)}.stats p{color:var(--bone2);margin-top:.5rem}.br{grid-template-rows:auto auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);max-height:none;gap:.55rem 1.5rem}.br .nd{padding:.7rem 1.6rem .7rem 1.1rem}.br .nd b{font-size:1.3rem}.br .nd span{font-size:.96rem;margin-top:.2rem;max-width:15rem}.br .nd em{padding-top:.3rem}.br .drule{margin:.75rem 0 .3rem}.br .nd .pic{max-width:none;margin:0}.br .nd .pic svg{width:4.6rem;height:4.6rem;right:.5rem;bottom:.3rem}html.locked #menus button{pointer-events:none}
+.worn button.sel{border-color:var(--crimson)}.stats p{color:var(--bone2);margin-top:.5rem}.br{grid-template-rows:auto auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);max-height:none;gap:.55rem 1.5rem}.br .nd{padding:.7rem 1.6rem .7rem 1.1rem}.br .nd b{font-size:1.3rem}.br .nd span{font-size:.96rem;margin-top:.2rem;max-width:15rem}.br .nd em{padding-top:.3rem}.br .drule{margin:.75rem 0 .3rem}.br .nd .pic{max-width:none;margin:0}.br .nd .pic svg{width:4.6rem;height:4.6rem;right:.5rem;bottom:.3rem}html.locked #menus button{pointer-events:none}
 .nt{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:1.2rem}.arcs .nb{margin-top:.8rem}.rm{display:flex;gap:1.2rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem;padding-right:.6rem;font-weight:700}.keys+.sv{color:var(--bone2);margin-top:1.6rem}.tix .pot{grid-column:1/-1}.altar .pot+h3{margin-top:.8rem}
 #title .go button:disabled{opacity:.7;--back:transparent}
 #debug{position:fixed;right:1.2rem;top:6rem;width:19rem;background:var(--ink);border-left:.3rem solid var(--crimson);padding:1rem;z-index:20;display:grid;gap:.4rem;max-height:calc(100vh - 7rem);overflow:auto;scrollbar-width:thin}#debug h4{font-weight:900;font-size:1.05rem;margin:.5rem 0 .1rem}#debug .btn{padding:.35rem .9rem .38rem .7rem;font-size:.92rem;--face:var(--ash);--back:transparent}#debug .btn:hover:not(:disabled),#debug .btn.on{--face:var(--crimson)}
@@ -278,7 +278,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
   .gear,.jr,.shop,.shr,.pause,.tree{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;gap:1.6rem}
   .in{overflow:auto;margin:0 -1.1rem;padding:0 1.1rem}.sheet{padding:1.1rem 1.1rem 0}.sheet>header{flex-wrap:wrap;gap:.7rem 1rem}.sheet h2{font-size:2.3rem}.sheet>header .x{order:1}.tabs{order:2;width:100%}
   .rack{grid-template-rows:none}.bench{margin-left:-1.1rem;padding:1rem 1.1rem}.sk{gap:.7rem}.so{width:auto;flex:1;min-width:0}.so .hole{height:5.4rem}
-  .wt button{padding:.45rem .8rem .5rem .6rem;font-size:.98rem}.worn{grid-template-columns:1fr 1fr}.binder{margin:0 -1.1rem;padding:1.2rem 1.1rem 2rem 1.5rem;grid-template-rows:none}.scroll{overflow:visible}
+  .worn{grid-template-columns:1fr 1fr}.binder{margin:0 -1.1rem;padding:1.2rem 1.1rem 2rem 1.5rem;grid-template-rows:none}.scroll{overflow:visible}
   .slip{margin:0 -.3rem;padding:1.2rem 1.1rem 0}.arcs{grid-template-columns:1fr 1fr}.said{padding-bottom:2.5rem}.lore{columns:1;height:auto}
   .br{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-bottom:2rem}.br h3{display:none}.nd{min-height:7.6rem}.br .drule{margin-top:1.4rem}
   .tix{grid-template-columns:minmax(0,1fr)}.keeper{height:15rem;margin:0 -1.1rem}.keeper>svg{filter:drop-shadow(.5rem 0 0 var(--brass));height:100%;left:52%}.keeper blockquote{left:1.1rem;right:34%;bottom:1rem;font-size:1rem}
@@ -287,7 +287,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 
 }
 @media (max-width:980px){
-  .chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
+  .chrow,.chrow.three{grid-template-columns:1fr}.chslab{min-height:11rem}
   #boss{width:min(27rem,34vw)}#obj{width:17rem}#vit{width:20rem}
 }
 @media (max-width:760px){
@@ -318,7 +318,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
       <div class="foot" id="sta"><u><i></i></u><u><i></i></u><u><i></i></u><s id="xp"><i></i></s></div></div></div>
   <div id="boss" class="hide"><div class="nm"><h3></h3><small></small></div><div class="bar"><b></b><i></i><u></u></div><div id="bpoise"><i></i></div></div>
   <div id="prompt" class="slab hide"><kbd>E</kbd><span></span></div>
-  <div id="dock"><div id="wepwrap" class="slab"><kbd>Q</kbd><div id="wep"></div><div class="nm"></div></div><div id="slots"></div>
+  <div id="dock"><div id="wepwrap" class="slab"><div id="wep"></div><div class="nm"></div></div><div id="slots"></div>
     <div id="chain"><div>Opener</div><div>Breaker</div><div>Finisher</div><hr></div></div>
   <div id="chainpop" class="slab">Resonance chain</div><div id="skillname" class="slab"></div>
 </div>
@@ -361,6 +361,13 @@ const COMBAT = {
   maxLevel: 60, xpNext: l => Math.round(70 + l * 46),
   playerHP: l => 240 + l * 26, playerATK: l => 18 + l * 3.6, enemyScale: l => 1 + (l - 1) * 0.17, enemyAtkScale: l => 1 + (l - 1) * 0.1,
 };
+/* multipliers on the enemy tables. `foe` is everyone but the bosses, who are hard enough to need less.
+   pace: time between attacks. crowd: how many may attack at once */
+const DIFFICULTY_DATA = {
+  easy:   { name: 'Easy', desc: 'Enemies hit softer and wait longer between attacks.', foe: { hp: 1.2, atk: .65, poise: 1, pace: 1.2 }, boss: { hp: .7, atk: .7, poise: 1, pace: 1.2 }, crowd: 2 },
+  normal: { name: 'Normal', desc: 'Enemies take real work. Dodging matters.', foe: { hp: 1.7, atk: .95, poise: 1.4, pace: .85 }, boss: { hp: .95, atk: .95, poise: 1, pace: 1 }, crowd: 2 },
+  hard:   { name: 'Hard', desc: 'Enemies last longer, hit harder and attack three at a time.', foe: { hp: 2.2, atk: 1.3, poise: 1.8, pace: .7 }, boss: { hp: 1.2, atk: 1.2, poise: 1.2, pace: .85 }, crowd: 3 },
+};
 const RARITY = {
   Common:    { rank: 0, color: '#c9c6bd', ink: 5,   craft: 20 },
   Uncommon:  { rank: 1, color: '#6fd08a', ink: 9,   craft: 35 },
@@ -375,24 +382,28 @@ const TRANSFORM_MIN_RANK = RARITY.Legendary.rank;   // only these rarities may c
 
 const WEAPON_DATA = {
   katana: { name: 'Kurosawa Katana', type: 'Sword', rarity: 'Common', kanji: '刀', mesh: 'katana', atk: 1, idle: 'idleSword', run: 'trail',
-    desc: 'Left on the pavement the night the veil snapped. It remembers how to cut.', trail: ['#dff2ff', '#5aa0ff'],
+    desc: 'Left on the pavement the night the veil snapped. It remembers how to cut.', play: 'Wide cuts and good reach. Its cards throw blades of light and fire.', trail: ['#dff2ff', '#5aa0ff'],
     combo: [
       { clip: 's1', dur: .46, hit: .15, r: 2.9, a: 150, m: .85, lunge: 1.1, slash: { roll: 14, dir: 1 }, sfx: 'swing' },
       { clip: 's2', dur: .46, hit: .14, r: 2.9, a: 150, m: .95, lunge: 1.1, slash: { roll: -18, dir: -1 }, sfx: 'swing' },
       { clip: 's3', dur: .64, hit: .22, r: 3.3, a: 110, m: 1.55, lunge: 1.9, kb: 7, slash: { roll: 82, dir: -1, r: 3 }, sfx: 'swingHeavy', stop: .07 } ] },
-  staff: { name: 'Ashen Spirit Staff', type: 'Staff', rarity: 'Uncommon', kanji: '杖', mesh: 'staff', atk: .95, idle: 'idleStaff', run: 'trail',
-    desc: 'Burnt shrine cedar. The rings still chime when something is listening.', trail: ['#fff4c9', '#e8a83c'],
+  staff: { name: 'Ashen Spirit Staff', type: 'Staff', rarity: 'Uncommon', kanji: '杖', mesh: 'staff', atk: 1.25, idle: 'idleStaff', run: 'trail',
+    desc: 'Burnt shrine cedar. The rings still chime when something is listening.', play: 'The longest reach, and a slam that hits all around you. Its cards strike from far away.', trail: ['#fff4c9', '#e8a83c'],
     combo: [
       { clip: 's1', dur: .5, hit: .17, r: 3.3, a: 170, m: .8, lunge: .8, slash: { roll: 8, dir: 1, r: 3.2 }, sfx: 'swing' },
       { clip: 's2', dur: .5, hit: .16, r: 3.3, a: 170, m: .85, lunge: .8, slash: { roll: -8, dir: -1, r: 3.2 }, sfx: 'swing' },
       { clip: 'slam', dur: .72, hit: .28, r: 3.4, a: 360, m: 1.45, lunge: 1, kb: 6, ring: 1, sfx: 'thud', stop: .06 } ] },
-  wraps: { name: 'Iron Wraps', type: 'Gauntlets', rarity: 'Uncommon', kanji: '拳', mesh: 'gauntlets', atk: 1.05, idle: 'idleFist', run: 'pump',
-    desc: 'Cloth, iron plate and somebody else’s broken knuckles.', trail: ['#c9fbff', '#2fd6ff'],
+  wraps: { name: 'Iron Wraps', type: 'Gauntlets', rarity: 'Uncommon', kanji: '拳', mesh: 'gauntlets', atk: 1.3, idle: 'idleFist', run: 'pump',
+    desc: 'Cloth, iron plate and somebody else’s broken knuckles.', play: 'The fastest hands and the shortest reach. Its cards close the gap and hit hard.', trail: ['#c9fbff', '#2fd6ff'],
     combo: [
       { clip: 'p1', dur: .32, hit: .1, r: 2.1, a: 100, m: .6, lunge: .9, punch: 1, sfx: 'punch' },
       { clip: 'p2', dur: .34, hit: .11, r: 2.1, a: 100, m: .7, lunge: .9, punch: 1, sfx: 'punch' },
       { clip: 'p3', dur: .56, hit: .19, r: 2.5, a: 120, m: 1.5, lunge: 1.5, kb: 8, punch: 1.7, sfx: 'punchHeavy', stop: .08 } ] },
 };
+
+/* Renji carries one weapon, chosen before the opening. Its four cards, in story order: opener, breaker,
+   finisher, then the strongest. Rewards name them 'c:0' to 'c:3', so every weapon gets a card it can use. */
+const CARD_SET = { katana: ['crescent', 'solar', 'severing', 'ninefold'], staff: ['snap', 'frost', 'starfall', 'singularity'], wraps: ['piston', 'volt', 'blackflash', 'overclock'] };
 
 /* Awakening / transformation modes, referenced by skills of Legendary rarity or higher. */
 const MODE_DATA = {
@@ -409,7 +420,7 @@ const SKILL_DATA = {
       { t: .15, op: 'slash', r: 3.1, w: .55, arc: 230, roll: 36, dir: 1, c1: '#ffffff', c2: '#4f9dff', life: .32 },
       { t: .16, op: 'strike', shape: 'cone', r: 3.2, a: 170, m: 1.0, kb: 3, stop: .05, shake: .25, fx: 'cut' },
       { t: .17, op: 'proj', kind: 'crescent', speed: 25, life: .62, r: 1.7, m: 1.4, pierce: true, c1: '#ffffff', c2: '#4f9dff', roll: 32, dust: true } ] },
-  solar: { name: 'Solar Wheel', type: 'Sword', rarity: 'Rare', tag: 'Finisher', cd: 8, sp: 26, kanji: '炎', icon: 'wheel', c: ['#ffd27a', '#ff4a1c'], clip: 'wheel', dur: .95, free: .8,
+  solar: { name: 'Solar Wheel', type: 'Sword', rarity: 'Rare', tag: 'Breaker', cd: 8, sp: 26, kanji: '炎', icon: 'wheel', c: ['#ffd27a', '#ff4a1c'], clip: 'wheel', dur: .95, free: .8,
     desc: 'Leap and turn a full circle of fire. Embers keep falling after you land.',
     timeline: [ { t: 0, op: 'sfx', id: 'solar' }, { t: .06, op: 'leap', v: 6.4 }, { t: .06, op: 'lunge', d: 3, dur: .5 },
       { t: .16, op: 'slash', r: 2.7, w: .85, arc: 350, roll: 90, dir: -1, c1: '#fff0b8', c2: '#ff4a1c', life: .55, flame: 1, ink: 1, y: .8 },
@@ -451,7 +462,7 @@ const SKILL_DATA = {
     desc: 'Stay low, drag lightning along the ground, and finish with a thunderclap.',
     timeline: [ { t: 0, op: 'sfx', id: 'voltCharge' }, { t: .1, op: 'lunge', d: 7.5, dur: .32, iframe: true, toTarget: 1.5 }, { t: .1, op: 'groundVolt', every: .03, reps: 11, c1: '#ffffff', c2: '#38d8ff' }, { t: .1, op: 'ghost', every: .07, reps: 5, c: '#38d8ff' },
       { t: .46, op: 'strike', shape: 'cone', r: 3.6, a: 130, m: 2.3, kb: 10, poise: 70, stop: .09, shake: .85, fx: 'volt', sfx: 'thunder' }, { t: .46, op: 'boltStar', n: 9, r: 4, c1: '#ffffff', c2: '#38d8ff', life: .3 }, { t: .46, op: 'ring', r: 4.5, c: '#7ce9ff', life: .35, off: 1.4 } ] },
-  blackflash: { name: 'Black Flash Strike', type: 'Gauntlets', rarity: 'Rare', tag: 'Breaker', cd: 9, sp: 24, kanji: '黒', icon: 'crack', c: ['#ff3048', '#0a0508'], clip: 'straight', dur: .72, free: .56,
+  blackflash: { name: 'Black Flash Strike', type: 'Gauntlets', rarity: 'Rare', tag: 'Finisher', cd: 9, sp: 24, kanji: '黒', icon: 'crack', c: ['#ff3048', '#0a0508'], clip: 'straight', dur: .72, free: .56,
     desc: 'One honest straight, timed to the instant space gives way.',
     timeline: [ { t: .06, op: 'sfx', id: 'swingHeavy' }, { t: .14, op: 'lunge', d: 3.2, dur: .12, toTarget: 1.3 },
       { t: .25, op: 'sfx', id: 'blackflash' }, { t: .25, op: 'boltStar', n: 13, r: 4.6, c1: '#050205', c2: '#ff1230', life: .42, ink: 1, wide: 1.7 }, { t: .25, op: 'strike', shape: 'cone', r: 3, a: 100, m: 3.2, kb: 12, poise: 80, stop: .15, shake: 1, fx: 'black', impact: 1 } ] },
@@ -489,7 +500,7 @@ const STAT_DATA = { vit: { name: 'Vitality', desc: '+30 max HP' }, str: { name: 
 /* ---- enemies. `skills[].impact` is the moment the hit lands (True Sight reads it).
    drop: chance to leave a card (or, rarely, an accessory). Bosses always pay out in the story and use `redrop` in rematches. ---- */
 const ENEMY_DATA = {
-  drifter: { name: 'Hollowed Drifter', tier: 1, look: 'drifter', hp: 150, atk: 16, speed: 3.6, poise: 24, xp: 58, yen: [30, 60], drop: 0, keep: 1.7, cool: [.9, 1.9], blood: ['#6a2cff', '#120a1c'],
+  drifter: { name: 'Hollowed Drifter', tier: 1, look: 'drifter', hp: 218, atk: 22, speed: 3.6, poise: 24, xp: 58, yen: [30, 60], drop: 0, keep: 1.7, cool: [.9, 1.9], blood: ['#6a2cff', '#120a1c'],
     skills: [
       { id: 'claw', name: 'Claw', w: 3, min: 0, max: 2.4, cd: 1.5, clip: 'claw', dur: 1.15, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 1.1, dur: .12 }, { t: .5, op: 'slash', r: 2, w: .4, arc: 130, roll: 40, dir: 1, c1: '#caa0ff', c2: '#4a12a0', life: .22, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 2.3, a: 100, m: .9, kb: 3, sfx: 'claw' } ] },
       { id: 'rift', name: 'Rift Spikes', w: 2, min: 3, max: 11, cd: 6, clip: 'groundCast', dur: 1.5, impact: .7, timeline: [ { t: .1, op: 'tele', shape: 'circle', at: 'target', r: 1.9, dur: .6 }, { t: .7, op: 'spikes', kind: 'obsidian', pattern: 'at', at: 'mark', n: 3, h: 2.9, life: .8 }, { t: .7, op: 'strike', shape: 'circle', at: 'mark', r: 1.9, m: 1.25, kb: 4, shake: .3, sfx: 'rift' } ] },
@@ -562,32 +573,32 @@ const STORY_ARC_DATA = [
     text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail alone, on tips from the people who live there, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
     unlocks: 'Second tier of the Skill Tree, and the gate to Shirono Sanctum.',
     steps: [
-      { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['w:wraps', 's:piston'], lines: [
+      { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['c:1'], lines: [
         ['riku', 'There he is. First night with your eyes open and you’re still standing. Respect.'], ['renji', 'You said you needed a hand.'],
-        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take my spare wraps. If something ate that kid’s shift, hit it twice for me.'] ] },
-      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
+        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take this card, it won’t sit still for me. If something ate that kid’s shift, hit it twice.'] ] },
+      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['c:0'],
         say: [['renji', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it. Fine. Here I am.']],
         after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['renji', 'So nobody got lost on the way out. Somebody took them on the way home. The Stall Keeper wrote this tag. I’ll start there.']] },
-      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
+      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['c:2'], lines: [
         ['vendor', 'That’s my handwriting. Where did you find it?'], ['renji', 'By the bike. Did anybody ask about your rider tonight?'],
-        ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It burns to the touch.'] ] },
+        ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It hums when you hold it.'] ] },
       { type: 'talk', npc: 'akane', text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
         ['akane', 'You showed that mark to people? Do you want it on your own door next?'], ['renji', 'You know what it is.'],
         ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I have a whole row of doors to ward before it spreads, so the mark is yours. Take the charms. All of them.'] ] },
-      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
+      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['c:1'],
         say: [['renji', 'Four of them already, standing on it like it’s a bus stop.'], ['renji', 'Last stop. Everybody off.']],
         after: [['renji', 'The mark is dead. But this chalk is bone dust and card shavings. You can’t buy that in a shop.'], ['renji', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions. I will.']] },
-      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
+      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['a:bell'], lines: [
         ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['renji', 'That was the rider’s money.'],
-        ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the staff off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
-      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
+        ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the cracked bell off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
+      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['c:0'], flag: 'rider',
         say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You were not on tonight’s page.'], ['renji', 'Write me in, then.']],
         after: [['renji', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['rider', '...Did the last order get there?'], ['renji', 'Every bowl. Come on, lean on me. I’ll get you back to the stall.'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He’ll know that name.']] },
-      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
+      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['c:2'], points: 1, flag: 'tree1', lines: [
         ['kuroda', 'You brought somebody back. In nine years I have seen that happen twice. Then you’re worth ten minutes of a tired man’s night.'], ['renji', 'Who is Kagero?'],
         ['kuroda', 'The one your collector reports to. That one is not Hollowed, kid. That is management. Counts heads in the plaza, and tonight the count came up one short.'], ['renji', 'What are these cards? They moved my hands for me.'],
         ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['kuroda', 'Your two friends will keep people out of the plaza. What happens inside it is yours alone. Halfway through, Kagero stops counting. Do not slow down when that happens.'] ] },
-      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
+      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['c:1'], points: 2, flag: 'tree2',
         after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your name... already in the margin.'], ['renji', 'It just opened by itself. Then I’ll go and read it.']] },
       { type: 'warp', to: 'shirono', text: 'Go through the gate north of the plaza', at: [0, -56] } ] },
   { id: 2, title: 'The Hidden Order', quest: 'Names in the Ledger', district: 'shirono', levels: 'Lv 11–22', playable: true, boss: 'Soryu, The Iron Banner',
@@ -597,18 +608,18 @@ const STORY_ARC_DATA = [
       { type: 'talk', npc: 'riku', text: 'Find Riku inside the Sanctum', xp: 200, lines: [
         ['riku', 'We slipped in behind you. White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
         ['renji', 'Then I take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat, all yours. We hold this door, or nobody’s walking home.'] ] },
-      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
+      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['c:2'], flag: 'yield',
         say: [['captain', 'Renji Sato. You are early. Your entry is dated for tomorrow.'], ['renji', 'You wrote down a date for me?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
         after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['renji', 'You never drew. The whole fight, you just stood by the wall.'], ['isori', 'I was hoping you would win.'], ['renji', 'Then we talk.']] },
       { type: 'talk', npc: 'isori', text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
         ['isori', 'Isori, third captain. I copied the page with your ramen stall on it. I read the rider’s name out loud, and I could not write it.'], ['renji', 'You could have stopped it.'],
         ['isori', 'Yes. I will carry that. Carry this instead: Soryu keeps the ledger behind the banner, and will not come out while the court captains stand.'], ['isori', 'Two of them, in the outer court. Beat them where he can see it, and he has to answer.'] ] },
-      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
+      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['c:1'],
         say: [['captain', 'Isori let you through. Then Isori’s name goes in the book beneath yours.'], ['renji', 'You’re going to run out of pages.']],
         after: [['renji', 'The banner is moving. There’s no wind in here.'], ['renji', 'He’s calling me out by myself. Good. That’s how I came.']] },
-      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['s:ninefold', 's:overclock'], points: 3,
+      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['c:3'], points: 3,
         after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['renji', 'It goes on past the ward. Past the city...'], ['renji', 'Kuroda needs to see this.']] },
-      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
+      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['c:3'], points: 1, lines: [
         ['kuroda', 'So the white coats bleed. And one of them can still read a name out loud. That’s worth more than the book.'], ['renji', 'Your name is in here, Kuroda. Nine years ago. Crossed out.'],
         ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['kuroda', 'They will come for the three of you now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
         ['kuroda', 'Past the citadel there is a desert where they throw what is left of us. Take this. It belonged to somebody who made it that far.'] ] } ] },
@@ -627,7 +638,7 @@ const OPENING_CUTSCENE_SCRIPT = [
     lines: [ { who: 'renji', text: 'Hey—watch out! Are you blind?!', cam: [[-22.6, 1.8, 34.3], [-22.2, 1.7, 34.1], [-13.6, 1.1, 33], -6, 50, 5] },
       { who: 'renji', text: '...Wait. They can’t see it.', cam: [[-18.9, 1.5, 32.6], [-19.3, 1.58, 32.75], [-20.6, 1.64, 33], 5, 30, 5] },
       { who: 'renji', vo: true, text: 'The card on the pavement. Grab it. Don’t freeze.', cam: [[-18.6, .5, 31.6], [-18.8, .8, 31.8], [-20.4, .9, 33], -9, 42, 5], do: 'grabCard' } ] },
-  { beat: 'Riku and Akane Step In', actors: { renji: [-20.6, 33, 1.57, 'idleSword'], riku: [-17.4, 34.2, -2, 'idleHip'], akane: [-17.6, 31.7, -1.15, 'idleArms'] }, weapon: 'katana',
+  { beat: 'Riku and Akane Step In', actors: { renji: [-20.6, 33, 1.57, 'armed'], riku: [-17.4, 34.2, -2, 'idleHip'], akane: [-17.6, 31.7, -1.15, 'idleArms'] }, armed: true,
     lines: [ { who: 'riku', text: 'Hold up—Renji?! Your eyes finally snapped open? About damn time! C’mon, let’s see if you can keep up!', cam: [[-19.7, 1.5, 33.2], [-19.4, 1.55, 33.3], [-17.4, 1.62, 34.2], -4, 36, 8] },
       { who: 'akane', text: 'Idiots, both of you. Renji, if you’re going to get ambushed, at least don’t look so reckless doing it.', cam: [[-19.6, 1.5, 32.7], [-19.3, 1.55, 32.5], [-17.6, 1.52, 31.7], 3, 36, 8] },
       { who: 'akane', text: 'Here—take this healing charm. I just happened to buy an extra, okay? Don’t get yourself killed.', cam: [[-19.1, 1.6, 32.3], [-18.95, 1.6, 32.2], [-17.6, 1.55, 31.7], 0, 28, 7] },
@@ -642,7 +653,7 @@ const DIALOGUE_DATA = {
     { gives: 'charm', lines: [['akane', 'When Riku says “keep up”, he means “stop getting hit”. I mean it too. I just say it nicer.'], ['renji', 'You really don’t.']] } ],
   riku: [
     { lines: [['riku', 'Plaza’s crawling tonight. You open them up, I crack their guard, you finish it. That’s a Resonance Chain, my guy.'], ['renji', 'You named it?'], ['riku', 'Kuroda named it. I made it look good.']] },
-    { lines: [['riku', 'Swap weapons mid-fight. Opener, Breaker, Finisher, four seconds a link. If I stagger something, that counts as your Breaker. You’re welcome.']] },
+    { lines: [['riku', 'One weapon, that’s all you need. Opener, Breaker, Finisher, four seconds a link. Miss the window and you start over.']] },
     { lines: [['riku', 'Those suits with the masks? People, Renji. Actual people. Think about that later. Right now, think about not blinking.']] } ],
   kuroda: [
     { lines: [['kuroda', 'The shrine is quiet. Use it.']] },
@@ -658,7 +669,7 @@ const LORE_DATA = [
   ['The Hollowed', 'Parasites that feed on exhaustion, stress and burnout. The sudden collapse on the last train, the coworker who never came back from lunch: most of those had something standing behind them.'],
   ['The Veil', 'A perceptual barrier over the whole city. A Hollowed can tear through a crowded street and commuters will step around what is left without registering it.'],
   ['The Awakening', 'Perception opens after a near-death encounter, or when a mind fractures inside the recurring monochrome nightmare. Once you can see the Hollowed, they can see you.'],
-  ['Weapon Accessories and Skill Cards', 'Fallen Awakened leave their combat memory behind as crystal: blades, staves, gauntlets, and cards. Socket a card into a matching weapon and you inherit the technique, the muscle memory and the aura.'],
+  ['Weapon Accessories and Skill Cards', 'Fallen Awakened leave their combat memory behind as crystal: blades, staves, gauntlets, and cards. A weapon answers to one pair of hands and those hands answer to one weapon. Socket a matching card and you inherit the technique, the muscle memory and the aura.'],
   ['The Syndicate', 'Human Awakened in a strict hierarchy of Wardens, White-Coat Captains and Arc Bosses. They run whole districts as feeding pens and harvest the high-rarity cards that outbreaks produce.'],
   ['Who carries cards', 'Hollowed never do. A Warden sometimes has one in a pocket, a White-Coat Captain a little more often, and an Arc Boss always does the first time. Most nights you go home with yen and nothing else.'],
   ['Renji Sato', 'Twenty-one, finishing a degree he pays for with closing shifts. He is not trying to be a hero. He just refuses to let the people around him get picked off in the dark.'],
@@ -741,29 +752,29 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
 {
   const claw = { id: 'claw', name: 'Claw', w: 3, min: 0, max: 2.4, cd: 1.4, clip: 'claw', dur: 1.1, impact: .5 }, clawLine = (c1, c2) => [ { t: .42, op: 'lunge', d: 1.2, dur: .12 }, { t: .5, op: 'slash', r: 2.1, w: .4, arc: 130, roll: 40, dir: 1, c1, c2, life: .22, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 2.4, a: 100, m: .9, kb: 3, sfx: 'claw' } ];
   Object.assign(ENEMY_DATA, {
-    gleaner: { name: 'Sand Gleaner', tier: 1, look: 'drifter_ash', hp: 165, atk: 16, speed: 3.9, poise: 26, xp: 66, yen: [90, 140], drop: 0, keep: 1.8, cool: [.8, 1.8], blood: ['#cdbcff', '#2a2240'],
+    gleaner: { name: 'Sand Gleaner', tier: 1, look: 'drifter_ash', hp: 462, atk: 35, speed: 3.9, poise: 26, xp: 66, yen: [90, 140], drop: 0, keep: 1.8, cool: [.8, 1.8], blood: ['#cdbcff', '#2a2240'],
       skills: [ { ...claw, timeline: clawLine('#ffffff', '#8a6cff') },
         { id: 'toss', name: 'Scavenged Blades', w: 3, min: 5, max: 16, cd: 4.5, clip: 'cast', dur: 1.35, impact: .62, timeline: [ { t: .1, op: 'tele', shape: 'line', at: 'self', len: 13, w: 1, dur: .5 }, { t: .62, op: 'proj', every: .12, reps: 3, kind: 'needle', speed: 21, life: .9, r: .5, m: .5, alt: .4, c1: '#ffffff', c2: '#a08cff', sfx: 'spear' } ] },
         { id: 'pounce', name: 'Dune Pounce', w: 2, min: 2.6, max: 7, cd: 5, clip: 'pounce', dur: 1.3, impact: .62, timeline: [ { t: .1, op: 'tele', shape: 'line', at: 'self', len: 6.5, w: 1.1, dur: .48 }, { t: .56, op: 'lunge', d: 6, dur: .26 }, { t: .56, op: 'darkTrail', every: .03, reps: 8 }, { t: .62, op: 'strike', every: .08, reps: 3, shape: 'cone', r: 1.7, a: 120, m: 1, kb: 3, once: true, sfx: 'bite' } ] } ] },
-    crownguard: { name: 'Crown Guard', tier: 2, look: 'warden_ash', hp: 460, atk: 24, speed: 3.2, poise: 80, xp: 150, yen: [180, 260], drop: .06, keep: 3.4, cool: [.9, 1.8], blood: ['#a278ff', '#14101e'],
+    crownguard: { name: 'Crown Guard', tier: 2, look: 'warden_ash', hp: 966, atk: 43, speed: 3.2, poise: 80, xp: 150, yen: [180, 260], drop: .06, keep: 3.4, cool: [.9, 1.8], blood: ['#a278ff', '#14101e'],
       skills: [
         { id: 'pike', name: 'Long Thrust', w: 3, min: 0, max: 6.5, cd: 2.2, clip: 'thrust', dur: 1.35, impact: .56, timeline: [ { t: .08, op: 'tele', shape: 'line', at: 'self', len: 7, w: 1.4, dur: .46 }, { t: .54, op: 'lunge', d: 3.2, dur: .12 }, { t: .56, op: 'strike', shape: 'line', at: 'mark', len: 7.4, w: 1.5, m: 1.15, kb: 6, shake: .3, sfx: 'swingHeavy' } ] },
         { id: 'turn', name: 'Wide Turn', w: 2, min: 0, max: 3.6, cd: 3.4, clip: 's1slow', dur: 1.3, impact: .56, timeline: [ { t: .56, op: 'slash', r: 3.6, w: .4, arc: 300, roll: 3, dir: 1, c1: '#ffffff', c2: '#7a4cff', life: .3, ink: 1 }, { t: .56, op: 'strike', shape: 'circle', r: 3.6, m: 1, kb: 6, sfx: 'swingHeavy' } ] },
         { id: 'markers', name: 'Grave Markers', w: 2, min: 4, max: 15, cd: 9, clip: 'groundCast', dur: 1.7, impact: .85, timeline: [ { t: .1, op: 'tele', every: .28, reps: 3, shape: 'circle', at: 'target', scatter: 1.6, r: 1.9, dur: .75, boom: { m: .95, spikes: 3, h: 2.6 } } ] } ] },
-    livewire: { name: 'Livewire', tier: 1, look: 'drifter_storm', hp: 170, atk: 17, speed: 4.4, poise: 26, xp: 74, yen: [130, 190], drop: 0, keep: 1.8, cool: [.7, 1.6], blood: ['#5fd0ff', '#08131e'],
+    livewire: { name: 'Livewire', tier: 1, look: 'drifter_storm', hp: 520, atk: 32, speed: 4.4, poise: 26, xp: 74, yen: [130, 190], drop: 0, keep: 1.8, cool: [.7, 1.6], blood: ['#5fd0ff', '#08131e'],
       skills: [ { ...claw, timeline: clawLine('#ffffff', '#2fa8ff') },
         { id: 'arc', name: 'Arc Leap', w: 3, min: 3, max: 9, cd: 4.2, clip: 'voltDash', dur: 1.25, impact: .56, timeline: [ { t: .06, op: 'tele', shape: 'line', at: 'self', len: 8, w: 1.3, dur: .46 }, { t: .52, op: 'lunge', d: 7.5, dur: .2 }, { t: .52, op: 'groundVolt', every: .025, reps: 9, c1: '#ffffff', c2: '#38b8ff' }, { t: .56, op: 'strike', every: .07, reps: 3, shape: 'circle', r: 1.7, m: 1, kb: 4, once: true, fx: 'volt', sfx: 'thunder' } ] },
         { id: 'ground', name: 'Ground Fault', w: 2, min: 0, max: 5, cd: 7, clip: 'stomp', dur: 1.3, impact: .7, timeline: [ { t: .08, op: 'tele', shape: 'circle', at: 'self', r: 3.2, dur: .6 }, { t: .68, op: 'strike', shape: 'circle', at: 'mark', r: 3.2, m: 1.1, kb: 6, shake: .3, fx: 'volt', sfx: 'thunder' }, { t: .68, op: 'boltStar', n: 8, r: 3.4, c1: '#ffffff', c2: '#38b8ff', life: .3 }, { t: .68, op: 'ring', at: 'mark', r: 3.4, c: '#7ce9ff', life: .3 } ] } ] },
-    foreman: { name: 'Relay Foreman', tier: 2, look: 'warden_storm', hp: 520, atk: 25, speed: 3, poise: 95, xp: 170, yen: [240, 340], drop: .07, keep: 2.6, cool: [.9, 1.8], blood: ['#ffd25a', '#0a121c'],
+    foreman: { name: 'Relay Foreman', tier: 2, look: 'warden_storm', hp: 980, atk: 38, speed: 3, poise: 95, xp: 170, yen: [240, 340], drop: .07, keep: 2.6, cool: [.9, 1.8], blood: ['#ffd25a', '#0a121c'],
       skills: [
         { id: 'hammer', name: 'Breaker Bar', w: 3, min: 0, max: 3.6, cd: 2.2, clip: 'heavySlam', dur: 1.55, impact: .78, timeline: [ { t: .15, op: 'tele', shape: 'circle', at: 'front', off: 1.9, r: 2.4, dur: .63 }, { t: .78, op: 'strike', shape: 'circle', at: 'mark', r: 2.4, m: 1.5, kb: 8, shake: .6, fx: 'volt', sfx: 'thud' }, { t: .78, op: 'ring', at: 'mark', r: 3.2, c: '#ffd25a', life: .35 }, { t: .8, op: 'boltStar', n: 7, r: 3, c1: '#ffffff', c2: '#ffd25a', life: .3 } ] },
         { id: 'line', name: 'Live Rail', w: 2, min: 4, max: 15, cd: 6, clip: 'groundCast', dur: 1.5, impact: .7, timeline: [ { t: .08, op: 'tele', shape: 'line', at: 'self', len: 14, w: 1.8, dur: .62 }, { t: .7, op: 'nullBeam', len: 14, r: .8, life: .45, c1: '#dff4ff', c2: '#2f8fe0' }, { t: .7, op: 'strike', shape: 'line', at: 'mark', len: 14, w: 1.9, m: 1.2, kb: 5, shake: .4, fx: 'volt', sfx: 'thunder' } ] },
         { id: 'cage', name: 'Lockout', w: 1, min: 3, max: 12, cd: 15, clip: 'cast', dur: 1.5, impact: .85, timeline: [ { t: .15, op: 'sfx', id: 'chains' }, { t: .15, op: 'tele', shape: 'circle', at: 'target', r: 3, dur: .7 }, { t: .85, op: 'cage', at: 'mark', r: 3, dur: 3.5 } ] } ] },
-    blot: { name: 'Ink Blot', tier: 1, look: 'drifter_ink', hp: 180, atk: 18, speed: 4.6, poise: 28, xp: 84, yen: [180, 260], drop: 0, keep: 1.8, cool: [.6, 1.5], blood: ['#ff2a3c', '#050506'],
+    blot: { name: 'Ink Blot', tier: 1, look: 'drifter_ink', hp: 540, atk: 36, speed: 4.6, poise: 28, xp: 84, yen: [180, 260], drop: 0, keep: 1.8, cool: [.6, 1.5], blood: ['#ff2a3c', '#050506'],
       skills: [ { ...claw, timeline: clawLine('#ff5a68', '#050506') },
         { id: 'behind', name: 'Wrong Side', w: 2, min: 4, max: 16, cd: 6, clip: 'claw', dur: 1.35, impact: .72, timeline: [ { t: .06, op: 'blink', d: 2 }, { t: .14, op: 'tele', shape: 'circle', at: 'self', r: 2.6, dur: .58 }, { t: .72, op: 'strike', shape: 'circle', at: 'mark', r: 2.6, m: 1.1, kb: 5, sfx: 'claw' }, { t: .72, op: 'ring', at: 'mark', r: 2.8, c: '#ff2a3c', life: .3 } ] },
         { id: 'spill', name: 'Spill', w: 2, min: 3, max: 12, cd: 6.5, clip: 'groundCast', dur: 1.5, impact: .8, timeline: [ { t: .1, op: 'tele', every: .22, reps: 2, shape: 'circle', at: 'target', scatter: .8, r: 1.9, dur: .7, boom: { m: 1, spikes: 3, h: 2.8 } } ] } ] },
-    redactor: { name: 'Redactor', tier: 3, look: 'captain_ink', hp: 760, atk: 29, speed: 4.3, poise: 110, xp: 320, yen: [380, 520], drop: .14, keep: 2.7, cool: [.8, 1.6], blood: ['#ffffff', '#c2202e'],
+    redactor: { name: 'Redactor', tier: 3, look: 'captain_ink', hp: 1120, atk: 33, speed: 4.3, poise: 110, xp: 320, yen: [380, 520], drop: .14, keep: 2.7, cool: [.8, 1.6], blood: ['#ffffff', '#c2202e'],
       skills: [
         { id: 'strike', name: 'Strikethrough', w: 3, min: 0, max: 7, cd: 2.4, clip: 's2slow', dur: 1.15, impact: .5, timeline: [ { t: .04, op: 'tele', shape: 'line', at: 'self', len: 7.5, w: 1.3, dur: .42 }, { t: .46, op: 'lunge', d: 5.5, dur: .1 }, { t: .5, op: 'slash', r: 3, w: .3, arc: 190, roll: 4, dir: -1, c1: '#ffffff', c2: '#c2202e', life: .26, ink: 1 }, { t: .5, op: 'strike', shape: 'line', at: 'mark', len: 7.8, w: 1.5, m: 1.05, kb: 4, sfx: 'swing' } ] },
         { id: 'margins', name: 'Margins', w: 2, min: 4, max: 14, cd: 5.5, clip: 's1slow', dur: 1.4, impact: .56, timeline: [ { t: .12, op: 'tele', shape: 'line', at: 'self', len: 15, w: 1.8, dur: .42 }, { t: .56, op: 'proj', every: .16, reps: 2, kind: 'crescent', speed: 24, life: .62, r: 1.3, m: .9, pierce: true, c1: '#ffffff', c2: '#c2202e', roll: 80, sfx: 'crescent' } ] },
@@ -975,9 +986,15 @@ const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.wid
 const G = { mode: 'title', t: 0, sim: 0, hitstop: 0, timeScale: 1, tsT: 0, enemyTime: 1, slowT: 0, shake: 0, district: null, D: null, actors: [], enemies: [], allies: [], npcs: [], civs: [], proj: [], hazards: [], timers: [],
   player: null, boss: null, lock: null, combatT: 0, openingCrit: false, chain: { stage: 0, t: 0 }, reduceFlash: false, bw: 0, impactT: 0, dimT: 0, dimV: 1, skyWant: null };
 /* persistent progress: plain JSON so it can be saved */
-const freshSave = () => ({ v: 1, quest: 2, lvl: 1, xp: 0, sp: 0, stat: { vit: 0, str: 0, spi: 0 }, statPts: 0, yen: 120, ink: 20, charms: 1, tree: {}, weapons: { katana: { slots: ['crescent', null, null, null] } }, cards: { crescent: { n: 1, lv: 1 } }, accs: [], eq: { w: ['katana', null], cur: 0, acc: {} }, arc: 0, step: 0, flags: {}, district: 'kurosawa', talk: {} });
+const freshSave = (w = 'katana') => ({ v: 1, quest: 3, diff: 'normal', weapon: w, slots: [CARD_SET[w][0], null, null, null], lvl: 1, xp: 0, sp: 0, stat: { vit: 0, str: 0, spi: 0 }, statPts: 0, yen: 120, ink: 20, charms: 1, tree: {}, cards: { [CARD_SET[w][0]]: { n: 1, lv: 1 } }, accs: [], eq: { acc: {} }, arc: 0, step: 0, flags: {}, district: 'kurosawa', talk: {} });
 /* saves from before the connected quest counted fewer steps: move them to the matching one */
-function upgradeSave(o) { if (o.quest === 2) return o; o.step = ([[0, 7, 8, 9], [0, 4, 5]][o.arc] || [])[o.step] || 0; if (o.arc > 0 || o.step >= 7) o.flags.rider = 1; if (o.arc > 1 || (o.arc === 1 && o.step >= 4)) o.flags.yield = 1; delete o.flags.wave; o.quest = 2; return o; }
+function upgradeSave(o) { if (o.quest >= 2) return o; o.step = ([[0, 7, 8, 9], [0, 4, 5]][o.arc] || [])[o.step] || 0; if (o.arc > 0 || o.step >= 7) o.flags.rider = 1; if (o.arc > 1 || (o.arc === 1 && o.step >= 4)) o.flags.yield = 1; delete o.flags.wave; o.quest = 2; return o; }
+/* saves from when several weapons could be carried: the cards of the others become the kept weapon's own */
+function keepOne(o, w) {
+  const had = o.weapons?.[w]?.slots || [], cards = {}; for (const id in o.cards) { const c = o.cards[id], set = Object.values(CARD_SET).find(s => s.includes(id)), to = set ? CARD_SET[w][set.indexOf(id)] : id, have = cards[to]; if (have) { have.lv = Math.max(have.lv, c.lv); have.n += c.n; } else cards[to] = { ...c }; }
+  const first = CARD_SET[w][0]; cards[first] ||= { n: 1, lv: 1 }; const slots = [0, 1, 2, 3].map(i => cards[had[i]] ? had[i] : null); for (const id of [...CARD_SET[w], ...Object.keys(cards)]) if (cards[id] && !slots.includes(id) && slots.includes(null)) slots[slots.indexOf(null)] = id;
+  Object.assign(o, { weapon: w, slots, cards, eq: { acc: o.eq.acc }, quest: 3 }); delete o.weapons; return o;
+}
 let S = freshSave();
 const SAVE_KEY = 'fractured-veil-save';
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* private mode */ } };
@@ -2139,7 +2156,7 @@ const accArt = (id, line) => svg(100, 100, ACC_ART[id] || P('50,12 88,50 50,88 1
 
 const WEAPON_ART = {
   katana: P('150,62 540,40 588,30 560,52 150,76', C.bone) + P('150,70 552,50 560,52 150,76', C.bone3) + P('138,50 148,48 154,88 143,90', C.brass) + P('8,72 138,60 139,78 12,90', C.ink) + [20, 44, 68, 92, 116].map(x => P(`${x},${80 - x * .09} ${x + 9},${70 - x * .09} ${x + 18},${78 - x * .09} ${x + 9},${88 - x * .09}`, C.red)).join('') + P('0,72 9,70 13,91 3,92', C.brass),
-  staff: P('20,72 470,60 470,72 20,82', C.bone3) + P('20,72 470,60 470,65 20,76', C.bone) + P('60,66 150,64 150,80 60,82', C.ink) + D('M470 66L500 20L560 28L584 66L560 104L500 112ZM500 66L516 88L548 82L560 66L548 48L516 42Z', C.brass, 'fill-rule="evenodd"') + [[506, 104], [530, 110], [554, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${C.bone}" stroke-width="5"/>`).join('') + P('524,54 538,66 524,78 510,66', C.red),
+  staff: P('20,72 470,60 470,72 20,82', C.bone3) + P('20,72 470,60 470,65 20,76', C.bone) + P('60,66 150,64 150,80 60,82', C.red) + D('M470 66L500 20L560 28L584 66L560 104L500 112ZM500 66L516 88L548 82L560 66L548 48L516 42Z', C.brass, 'fill-rule="evenodd"') + [[506, 104], [530, 110], [554, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${C.bone}" stroke-width="5"/>`).join('') + P('524,54 538,66 524,78 510,66', C.red),
   wraps: [[30, 0], [320, 14]].map(([x, y]) => `<g transform="translate(${x} ${y})">${P('0,40 110,28 120,96 4,108', C.bone)}${[10, 40, 70].map(k => P(`${k},${39 - k * .1} ${k + 14},${37.5 - k * .1} ${k + 26},${106 - k * .1} ${k + 12},${107 - k * .1}`, C.bone3)).join('')}${P('110,24 176,18 214,34 222,78 196,104 122,100', C.ink)}${P('128,30 178,26 186,54 134,60', C.steel)}${[0, 1, 2, 3].map(k => P(`${190 + k * 4},${36 + k * 15} ${216 + k * 3},${36 + k * 14} ${219 + k * 2},${46 + k * 14} ${192 + k * 3},${48 + k * 14}`, C.bone2)).join('')}${P('112,72 170,66 174,74 114,82', C.red)}</g>`).join(''),
 };
 const weaponArt = id => svg(600, 130, WEAPON_ART[id], 'preserveAspectRatio="xMidYMid meet"');
@@ -2208,6 +2225,9 @@ return { svg, pic, card, cutOf, bust, ring, load, bitmaps, weapon: weaponArt, ac
    10. ACTORS. Player, allies and enemies are the same class running the same timelines.
    ===================================================================================== */
 const POOL = {};
+const hardness = () => DIFFICULTY_DATA[S.diff];
+/* an enemy's numbers for its level and the chosen difficulty; run again when the difficulty changes mid-fight */
+function toughen(e) { const d = e.def, m = hardness()[d.boss ? 'boss' : 'foe'], hp = e.hp / e.max, po = e.poise / e.poiseMax; e.max = Math.round(d.hp * COMBAT.enemyScale(e.lvl) * m.hp); e.hp = e.max * hp; e.atk = d.atk * COMBAT.enemyAtkScale(e.lvl) * m.atk; e.poiseMax = (d.poise || 60) * m.poise; e.poise = e.poiseMax * po; }
 const IDLE_OF = look => { const m = MODEL_DATA[look] || {}; return m.hunch ? 'pounceIdle' : /spear|staff/.test(m.weapon) ? 'idleStaff' : m.weapon ? 'idleSword' : 'idleStand'; };
 /* a parsed .vrm is reused after its owner dies, so fights do not re-parse files */
 async function acquire(look, opt = {}) {
@@ -2218,7 +2238,7 @@ function release(look, ch) { ch.root.removeFromParent(); (POOL[look] ||= []).pus
 class Actor {
   constructor(side, id, def, ch, lvl) {
     Object.assign(this, { side, id, def, ch, lvl, look: def.look || id, pos: v3(), yaw: 0, vy: 0, float: null, lunge: null, kb: v3(), act: null, cds: {}, cool: rand(.4, 1.2), st: 0, dead: false, deadT: 0, inv: 0, dashAge: 9, slow: 0, stance: null, target: null, retarget: 0, strafe: pick([-1, 1]), speedNow: 0, bound: null, modes: {}, phase: 1, shield: 0, regenT: 0, barkT: rand(4, 9) });
-    const e = side === 'e'; this.max = this.hp = e ? Math.round(def.hp * COMBAT.enemyScale(lvl)) : 1; this.atk = e ? def.atk * COMBAT.enemyAtkScale(lvl) : 1; this.poiseMax = this.poise = def.poise || 60; this.trail = side === 'p' || def.boss || MODEL_DATA[this.look]?.weapon ? new Trail() : null; this.trailC = def.aura || def.blood || ['#dff2ff', '#5aa0ff'];
+    const e = side === 'e'; this.max = this.hp = this.atk = 1; this.poiseMax = this.poise = def.poise || 60; if (e) toughen(this); this.trail = side === 'p' || def.boss || MODEL_DATA[this.look]?.weapon ? new Trail() : null; this.trailC = def.aura || def.blood || ['#dff2ff', '#5aa0ff'];
   }
   get boss() { return !!this.def.boss; }
   head(out = v3()) { return out.copy(this.pos).setY(this.pos.y + 1.55 * this.ch.h); }
@@ -2428,9 +2448,10 @@ function updateHazards(dt0) { const p = G.player; for (let i = G.hazards.length 
 /* =====================================================================================
    13. PLAYER
    ===================================================================================== */
-const curWeapon = () => S.eq.w[S.eq.cur] || 'katana';
-const slotsOf = w => (S.weapons[w] ||= { slots: [null, null, null, null] }).slots;
-const fits = (skill, w) => SKILL_DATA[skill].type === 'Any' || SKILL_DATA[skill].type === WEAPON_DATA[w].type;
+/* one weapon for the whole story */
+const curWeapon = () => S.weapon;
+const slotsOf = () => S.slots;
+const fits = skill => SKILL_DATA[skill].type === 'Any' || SKILL_DATA[skill].type === WEAPON_DATA[S.weapon].type, usable = () => Object.keys(SKILL_DATA).filter(fits);
 function refreshStats(heal) { const p = G.player, w = WEAPON_DATA[curWeapon()]; refreshPerks(); const old = p.max || 1; p.max = COMBAT.playerHP(S.lvl) + S.stat.vit * 30; p.atk = COMBAT.playerATK(S.lvl) * (1 + S.stat.str * .04) * w.atk; p.hp = heal ? p.max : Math.min(p.max, p.hp * (p.max / old)); p.sp = heal ? maxSP() : Math.min(p.sp, maxSP()); p.lvl = S.lvl; }
 function equipVisual() { const p = G.player, d = WEAPON_DATA[curWeapon()]; p.ch.setWeapon(d.mesh); p.ch.idle = d.idle; p.ch.runStyle = d.run; refreshTrail(); }
 async function makePlayer() { const ch = await loadCharacter('renji', {}); scene.add(ch.root); const p = G.player = new Actor('p', 'renji', { name: 'Renji', look: 'renji', poise: 60 }, ch, S.lvl); Object.assign(p, { sta: COMBAT.dashCharges, combo: 0, comboT: 0, buf: null, freeT: 0, sp: 100, charmCd: 0 }); refreshStats(true); equipVisual(); return p; }
@@ -2443,7 +2464,7 @@ function meleeAct(wid, i, arcs) {
 }
 function aim(p, range = 9, dir) { if (G.lock && !G.lock.dead && dist2D(p.pos, G.lock.pos) < range + 6) return G.lock; let b = null, bs = 1e9; const yaw = dir ?? p.yaw; for (const e of foesOf(p)) { const d = dist2D(p.pos, e.pos); if (d > range) continue; const s = d + Math.abs(angDiff(yaw, faceTo(p, e.pos))) * 2.2; if (s < bs) { bs = s; b = e; } } return b; }
 function castSkill(p, i, dir) {
-  const id = slotsOf(curWeapon())[i]; if (!id) { sfx('deny'); hudDeny(i); return true; } const s = SKILL_DATA[id]; if (p.cds[id] > 0) { hudDeny(i); return false; } if (p.freeT <= 0 && p.sp < spCost(s)) { sfx('deny'); hudDeny(i); popText(p.head(), 'Not enough SP', 'txt'); return true; }
+  const id = slotsOf()[i]; if (!id) { sfx('deny'); hudDeny(i); return true; } const s = SKILL_DATA[id]; if (p.cds[id] > 0) { hudDeny(i); return false; } if (p.freeT <= 0 && p.sp < spCost(s)) { sfx('deny'); hudDeny(i); popText(p.head(), 'Not enough SP', 'txt'); return true; }
   if (p.freeT <= 0) p.sp -= spCost(s); p.cds[id] = s.cd * (PERK.cdMul || 1); if (PERK.cycle && RARITY[s.rarity].rank <= 1) for (const k in SKILL_DATA) if (SKILL_DATA[k].tag === 'Awakening' && p.cds[k] > 0) p.cds[k] = Math.max(0, p.cds[k] - PERK.cycle);
   const t = aim(p, 14, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, s, { skill: id, target: t, speed: modeMul(p, 'speed') }); p.combo = 0; const e = $('#skillname'); e.replaceChildren(Object.assign(document.createElement('small'), { textContent: s.tag }), s.name); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); return true;
 }
@@ -2461,7 +2482,6 @@ function stepPlayer(dt) {
     else if (b.k === 'jump') { if (p.pos.y <= .01 && !p.float && !(p.dashing > .06) && (!c || c.t >= c.def.free)) { doJump(p); used = true; } }
     else if (b.k === 'skill') { if (!(p.dashing > .1) && (!c || (c.melee ? c.t >= (PERK.cancelMelee ? c.def.hit + .02 : c.def.free) : c.t >= c.def.free))) used = castSkill(p, b.i, dir); }
     else if (b.k === 'atk') { if (!(p.dashing > .08) && (!c || (c.melee ? c.t >= c.def.next : c.t >= c.def.free))) { const w = curWeapon(), n = WEAPON_DATA[w].combo.length, i = p.combo % n; const t = aim(p, 5.5, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, meleeAct(w, i, modeHas(p, 'meleeArcs')?.meleeArcs || 1), { melee: true, target: t, speed: modeMul(p, 'speed') }); p.combo = i + 1; p.comboT = .9; used = true; } }
-    else if (b.k === 'swap') { if (!S.eq.w[1]) { toast('You only have one weapon.'); used = true; } else if (!c || (c.melee ? c.t >= c.def.hit : c.t >= c.def.free * .8)) { endAct(p); S.eq.cur ^= 1; refreshStats(); equipVisual(); hudDirty(); sfx('swap'); p.combo = 0; used = true; } }
     if (used) p.buf = null;
   }
   if (p.dashing > 0) { p.dashing -= dt; if ((p.ghostT -= dt) <= 0) { p.ghostT = .055; ghostFx(p.ch, modeHas(p, 'trail')?.trail[1] || '#7fb4ff', .3); } if (p.dashing <= 0 && !p.act) p.ch.stop(); }
@@ -2482,8 +2502,8 @@ function think(a, dt) {
   const D = a.def; if (a.st > 0) return null; if ((a.retarget -= dt) <= 0 || !a.target || a.target.dead) { a.retarget = rand(2.2, 4); a.target = chooseTarget(a); } const t = a.target; if (!t || (a.side === 'a' && !a.act && dist2D(a.pos, G.player.pos) > 22)) return a.side === 'a' ? followPlayer(a) : null;
   const d = dist2D(a.pos, t.pos), want = faceTo(a, t.pos), c = a.act; if (c) { if (!c.locked && c.t < (c.def.impact < 9 ? c.def.impact : 1) - .1) a.yaw = dampAng(a.yaw, want, 7, dt); return null; }
   if (a.side === 'e' && !a.awake) { if (d < 9) wake(a); else return roam(a, dt); } if (a.side === 'e' && a.home && d > 26) { a.awake = false; return roam(a, dt); }
-  a.yaw = dampAng(a.yaw, want, 9, dt); a.cool -= dt * (a.phase > 1 ? 1.35 : 1); const busy = a.side === 'e' && !a.boss && G.enemies.filter(e => e.act && !e.boss && !e.dead).length >= 2;
-  if (a.cool <= 0 && !busy) { const L = D.skills.filter(s => !(a.cds[s.id] > 0) && (!s.phase || a.phase >= s.phase)), R = L.filter(s => d >= s.min && d <= s.max), f = a.force && D.skills.find(s => s.id === a.force); let s = f; if (!s && R.length) { let r = rand(R.reduce((n, x) => n + x.w, 0)); s = R.find(x => (r -= x.w) <= 0) || R[0]; } if (s) { a.force = null; a.yaw = want; a.cds[s.id] = s.cd; a.cool = rand(...D.cool) * (a.phase > 1 ? D.phase.cool : 1) + (a.side === 'e' && !a.boss ? .3 : 0); startAct(a, s, { target: t }); return null; } }
+  a.yaw = dampAng(a.yaw, want, 9, dt); a.cool -= dt * (a.phase > 1 ? 1.35 : 1); const busy = a.side === 'e' && !a.boss && G.enemies.filter(e => e.act && !e.boss && !e.dead).length >= hardness().crowd;
+  if (a.cool <= 0 && !busy) { const L = D.skills.filter(s => !(a.cds[s.id] > 0) && (!s.phase || a.phase >= s.phase)), R = L.filter(s => d >= s.min && d <= s.max), f = a.force && D.skills.find(s => s.id === a.force); let s = f; if (!s && R.length) { let r = rand(R.reduce((n, x) => n + x.w, 0)); s = R.find(x => (r -= x.w) <= 0) || R[0]; } if (s) { a.force = null; a.yaw = want; a.cds[s.id] = s.cd; a.cool = rand(...D.cool) * (a.phase > 1 ? D.phase.cool : 1) + (a.side === 'e' && !a.boss ? .3 : 0); if (a.side === 'e') a.cool *= hardness()[a.boss ? 'boss' : 'foe'].pace; startAct(a, s, { target: t }); return null; } }
   const sp = D.speed, f = fwd(want); let k = 0, s = 0; const keep = a.cool <= 0 && !busy ? Math.min(D.keep, 1.9) : D.keep + (busy ? 1.6 : 0); if (d > keep + .5) k = d > keep + 4 ? 1.25 : 1; else if (d < keep - .6) k = -.55; if (Math.abs(d - keep) < 2.2 && a.cool > 0) { s = a.strafe * .4; if (Math.random() < dt * .4) a.strafe *= -1; }
   const m = { x: (f.x * k + f.z * s) * sp, z: (f.z * k - f.x * s) * sp }; for (const o of a.side === 'e' ? G.enemies : G.allies) if (o !== a && !o.dead) { const x = a.pos.x - o.pos.x, z = a.pos.z - o.pos.z, q = Math.hypot(x, z); if (q < 1.5 && q > .01) { m.x += x / q * (1.5 - q) * 4; m.z += z / q * (1.5 - q) * 4; } } return m;
 }
@@ -2506,7 +2526,8 @@ function kill(t, src) {
 }
 function rollDrop(table) {
   if (Math.random() < .07) { const L = Object.keys(ACCESSORY_DATA).filter(k => ACCESSORY_DATA[k].price && !S.accs.includes(k)); if (L.length) return 'a:' + pick(L); }
-  let r = rand(Object.values(table).reduce((a, b) => a + b, 0)), q = 'Common'; for (const k in table) if ((r -= table[k]) <= 0) { q = k; break; } let L = Object.keys(SKILL_DATA).filter(k => SKILL_DATA[k].rarity === q); if (!L.length) L = Object.keys(SKILL_DATA).filter(k => SKILL_DATA[k].rarity === 'Common'); return 's:' + pick(L);
+  let r = rand(Object.values(table).reduce((a, b) => a + b, 0)), q = 'Common'; for (const k in table) if ((r -= table[k]) <= 0) { q = k; break; }
+  const rk = k => RARITY[SKILL_DATA[k].rarity].rank, U = usable().filter(k => rk(k) <= RARITY[q].rank), top = Math.max(...U.map(rk)); return 's:' + pick(U.filter(k => rk(k) === top)); // no such card for this weapon: the next rarity down
 }
 G.drops = []; G.stats = { kills: 0, chains: 0 };
 function dropLoot(p, ref) { const it = itemOf(ref), c = RARITY[rarityOf(it)].color, g = new THREE.Group(), m = new THREE.Mesh(FXG.card, new THREE.MeshBasicMaterial({ map: cardTexture(ref), side: THREE.DoubleSide, transparent: true })), h = FX.mesh(FXG.quad, 'glow', { uC: c, uS: [2, 2.4] }), l = FX.mesh(FXG.quad, 'pillar', { uC: c }), a = rand(TAU), x = p.x + Math.cos(a) * 1.2, z = p.z + Math.sin(a) * 1.2; m.position.y = h.position.y = 1; h.material.uniforms.uA.value = .4; l.scale.set(.8, 6, 1); g.add(h, l, m); g.position.set(x, 0, z); if (!walkable(null, x, z)) g.position.set(p.x, 0, p.z); scene.add(g); G.drops.push({ g, m, ref, t: 0 }); sfx('swap', p); }
@@ -2516,12 +2537,16 @@ function gainXP(n) { if (S.lvl >= COMBAT.maxLevel) return; const was = S.lvl; S.
 /* adds an item, and equips it if there is an obvious empty place for it */
 function gainItem(ref, quiet) {
   const { k, id, d } = itemOf(ref); let note = d.name;
-  if (k === 'w') { if (S.weapons[id]) { S.ink += 25; note = `${d.name} ground into 25 Spirit Ink`; } else { slotsOf(id); if (!S.eq.w[1]) S.eq.w[1] = id; note = `${d.name} acquired`; for (const c in S.cards) autoSlot(c, id); } }
-  else if (k === 's') { const own = S.cards[id]; if (own) { own.n++; note = `${d.name}, duplicate`; } else { S.cards[id] = { n: 1, lv: 1 }; const w = [...S.eq.w.filter(Boolean), ...Object.keys(S.weapons)].find(w => autoSlot(id, w)); note = w ? `${d.name} socketed in ${WEAPON_DATA[w].name}` : `${d.name} acquired`; } }
+  if (k === 's') { const own = S.cards[id]; if (own) { own.n++; note = `${d.name}, duplicate`; } else { S.cards[id] = { n: 1, lv: 1 }; note = `${d.name} ${autoSlot(id) ? 'socketed' : 'acquired'}`; } }
   else { if (S.accs.includes(id)) { S.yen += 200; note = `${d.name} sold for ¥200`; } else { S.accs.push(id); if (!S.eq.acc[d.slot]) S.eq.acc[d.slot] = id; note = `${d.name} equipped`; refreshPerks(); } }
   save(); hudDirty(); if (!quiet) reveal(ref, note);
 }
-function autoSlot(card, w) { if (!fits(card, w) || Object.values(S.weapons).some(x => x.slots.includes(card))) return false; const s = slotsOf(w), i = s.indexOf(null); if (i < 0) return false; s[i] = card; return true; }
+/* a story reward. 'c:n' is card n of the chosen weapon's set; one you already hold goes up a level instead */
+function award(ref, quiet) {
+  if (ref[0] === 'c') ref = 's:' + CARD_SET[S.weapon][+ref.slice(2)]; const id = ref.slice(2), own = ref[0] === 's' && S.cards[id]; if (!own || own.lv >= 5) return gainItem(ref, quiet);
+  own.lv++; save(); hudDirty(); if (!quiet) reveal(ref, `${SKILL_DATA[id].name} deepened to level ${own.lv}`);
+}
+function autoSlot(card) { const s = slotsOf(), i = s.indexOf(null); if (!fits(card) || s.includes(card)) return false; if (i < 0) return false; s[i] = card; return true; }
 
 function clearCombat() { G.run = (G.run || 0) + 1; for (const e of G.enemies) { e.dead = true; e.remove(); release(e.look, e.ch); } for (const a of G.allies) { a.remove(); release(a.look, a.ch); } G.enemies = []; G.allies = []; for (const q of G.proj) { q.m.removeFromParent(); q.m.material.dispose(); } G.proj = []; G.hazards = []; G.timers = []; FX.clear(); G.boss = null; G.lock = null; G.skyWant = null; G.combatT = 0; G.slowT = 0; G.timeScale = 1; G.tsT = 0; G.hitstop = 0; G.dimT = 0; G.chain.stage = 0; if (G.player) { const p = G.player; p.bound = null; p.shield = 0; p.ward = null; p.st = 0; p.lunge = null; p.float = null; p.kb.set(0, 0, 0); p.pos.y = 0; p.vy = 0; p.jumping = p.sprint = false; p.buf = null; p.dashing = 0; endAct(p); p.ch.stop(); } }
 async function addAlly(id) { if (G.allies.some(a => a.id === id)) return; const D = ALLY_DATA[id], run = G.run, p = G.player; G.allyWait ||= new Set(); if (G.allyWait.has(id)) return; G.allyWait.add(id); const ch = await acquire(D.look, { idle: id === 'riku' ? 'idleFist' : 'idleStand' }); G.allyWait.delete(id); if (run !== G.run) { release(D.look, ch); syncParty(); return; } const a = new Actor('a', id, D, ch, S.lvl), y = p.yaw + Math.PI + (id === 'riku' ? .8 : -.8); let x = p.pos.x + Math.sin(y) * 2.4, z = p.pos.z + Math.cos(y) * 2.4; if (!walkable(null, x, z)) { x = p.pos.x; z = p.pos.z; } const n = G.npcs.find(n => n.who === id && dist2D(n.pos, p.pos) < 7); if (n) { x = n.pos.x; z = n.pos.z; } a.place(x, z, p.yaw); G.allies.push(a); syncNpcs(); burst(a.chest(), { n: 24, c: [D.handGlow || '#ff3a55', '#ffffff'], speed: 6, size: .12 }); bark(a, pick(D.barks)); return a; }
@@ -2546,7 +2571,7 @@ function project(p, out = {}) { _sp.copy(p).applyMatrix4(camera.matrixWorldInver
 function toast(t, kind = t) { for (const c of [...H.toast.children]) if (c._k === kind) c.remove(); const d = el('div', 'slab', t); d._k = kind; while (H.toast.children.length > 2) H.toast.firstChild.remove(); H.toast.append(d); setTimeout(() => d.remove(), 2800); }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, listOf = a => a.length < 2 ? a[0] || '' : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
-const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Q', 'Swap weapon'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
+const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
 
 let REM = 16; const setRem = () => { REM = parseFloat(getComputedStyle(document.documentElement).fontSize); }, rem = n => n * REM; setRem(); addEventListener('resize', setRem);
 
@@ -2558,7 +2583,7 @@ function updatePops(dt) { for (let i = POPS.length - 1; i >= 0; i--) { const q =
 let slotUI = [], hudStale = true; const hudDirty = () => { hudStale = true; }, hudDeny = i => slotUI[i]?.e.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 130);
 function buildDock() {
   hudStale = false; const w = curWeapon(); H.wep.innerHTML = PAPER.weapon(w); $('#wepwrap .nm').textContent = WEAPON_DATA[w].name;
-  slotUI = slotsOf(w).map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>${s.tag}</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) e.style.cssText = PAPER.cutOf('s:' + id); return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
+  slotUI = slotsOf().map((id, i) => { const s = SKILL_DATA[id], e = el('div', 'slot' + (s ? '' : ' none')); e.innerHTML = s ? `<kbd>${i + 1}</kbd><span class="bk"></span><span class="im">${PAPER.pic('s:' + id)}<span class="cv"></span><span class="cd"></span></span><span class="c"><span>${s.tag}</span><em>${spCost(s)}</em></span>` : `<kbd>${i + 1}</kbd><span class="im">Empty</span><span class="c">&nbsp;</span>`; if (s) e.style.cssText = PAPER.cutOf('s:' + id); return { e, cv: e.querySelector('.cv'), n: e.querySelector('.cd'), id, s, was: 0 }; }); H.slots.replaceChildren(...slotUI.map(x => x.e));
 }
 const LABELS = new Map();
 function label(key, pos, name, hp, say) {
@@ -2588,16 +2613,16 @@ function updateHUD(dt) {
 const revealQ = []; let revealing = false;
 function reveal(ref, note) { revealQ.push([ref, note]); if (!revealing) nextReveal(); }
 function nextReveal() {
-  const r = revealQ.shift(); revealing = !!r; H.reveal.replaceChildren(); if (!r) return; const it = itemOf(r[0]), z = el('div', 'pz' + (revealQ.length ? ' q' : '')); z.innerHTML = `${PAPER.card(r[0], '', '', 'div')}<div class="rb slab"><small>${rarityOf(it)} ${{ s: 'skill card', w: 'weapon', a: 'accessory' }[it.k]}</small>${it.d.name}</div>`;
+  const r = revealQ.shift(); revealing = !!r; H.reveal.replaceChildren(); if (!r) return; const it = itemOf(r[0]), z = el('div', 'pz' + (revealQ.length ? ' q' : '')); z.innerHTML = `${PAPER.card(r[0], '', '', 'div')}<div class="rb slab"><small>${rarityOf(it)} ${it.k === 's' ? 'skill card' : 'accessory'}</small>${it.d.name}</div>`;
   z.addEventListener('animationend', e => { if (e.target === z) nextReveal(); }); H.reveal.append(z); sfx('card'); toast(r[1]);
 }
 
 /* =====================================================================================
    16. PANELS: gear, skill tree, journal, shrine, shop, pause
    ===================================================================================== */
-const UI = { open: null, sock: null, card: null, weapon: null, arc: null, part: null, notes: false, shrine: 'crescent' };
+const UI = { open: null, sock: null, card: null, arc: null, part: null, notes: false, shrine: null };
 const btn = (t, fn, off) => { const b = el('button', 'btn slab', t); b.disabled = !!off; b.onclick = () => { sfx('ui'); fn(); }; return b; };
-function openPanel(id) { if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, weapon: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
+function openPanel(id) { if (UI.open === null && G.mode !== 'play') return; G.mode = id === 'pause' ? 'pause' : 'panel'; UI.open = id; Object.assign(UI, { sock: null, card: null, arc: null, part: null, notes: false }); G.input = {}; document.exitPointerLock?.(); sfx('ui'); drawPanel(); }
 function closePanel() { UI.open = null; H.panels.replaceChildren(); G.mode = 'play'; refreshPerks(); refreshStats(); hudDirty(); save(); grabMouse(); }
 /* every panel is a sheet: a function that returns its HTML. data-a names the action in ACT, data-v its value,
    data-k keeps the keyboard focus and data-scroll the scroll position when the sheet is drawn again */
@@ -2610,7 +2635,7 @@ function drawPanel() {
 }
 /* the red thread through the faces on the quest slip */
 function drawThread() { const s = $('.thread'); if (!s) return; const R = s.parentElement, o = R.getBoundingClientRect(), p = [...R.querySelectorAll('.fa')].map(f => { const r = f.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + R.scrollTop + r.height / 2]; }); s.style.height = R.scrollHeight + 'px'; s.innerHTML = `<polyline points="${p.map(q => q.map(v => v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#b5152b" stroke-width="3"/>`; }
-const wearer = card => Object.keys(S.weapons).find(w => S.weapons[w].slots.includes(card));
+const socketed = card => slotsOf().includes(card);
 const notchText = r => { const n = RARITY[r].rank; return `${r}, ${n ? `${n} notch${n > 1 ? 'es' : ''}` : 'no notches'}`; };
 const lvCost = id => Math.round(RARITY[SKILL_DATA[id].rarity].craft * .5 * S.cards[id].lv);
 const CHARM = { price: 80, max: 5 };
@@ -2618,16 +2643,14 @@ const tierOpen = t => !!S.flags[t === 3 ? 'crownfell' : 'tree' + t];
 const sealed = id => RARITY[SKILL_DATA[id].rarity].rank >= TRANSFORM_MIN_RANK && S.arc < 2;
 
 function gearPanel() {
-  const w = UI.weapon = S.weapons[UI.weapon] ? UI.weapon : curWeapon(), W = WEAPON_DATA[w], sl = slotsOf(w), k = UI.sock, i = S.eq.w.indexOf(w), acc = typeof k === 'string', c = !acc && SKILL_DATA[UI.card], own = c && S.cards[UI.card], where = c && wearer(UI.card), owned = Object.keys(SKILL_DATA).filter(id => S.cards[id]);
+  const w = curWeapon(), W = WEAPON_DATA[w], sl = slotsOf(), k = UI.sock, acc = typeof k === 'string', c = !acc && SKILL_DATA[UI.card], own = c && S.cards[UI.card], all = usable(), owned = all.filter(id => S.cards[id]);
   const pickAcc = acc && UI.card && ACCESSORY_DATA[UI.card], mine = acc ? S.accs.filter(id => ACCESSORY_DATA[id].slot === k) : [];
-  return sheet('Gear', `<div class="gear"><div class="rack"><div class="wt">${Object.keys(S.weapons).map(x => { const h = S.eq.w.indexOf(x); return `<button class="slab" data-k="w-${x}" data-a="weapon" data-v="${x}" aria-pressed="${x === w}">${WEAPON_DATA[x].name}<small>${h < 0 ? 'In the bag' : h === S.eq.cur ? 'In hand' : 'Second weapon'}</small></button>`; }).join('')}</div>
-    <div class="bench slab"><p>${W.desc}</p><div class="wp">${PAPER.weapon(w)}</div><div class="sk">${sl.map((id, n) => `<button class="so ${k === n ? 'sel' : ''}" data-k="so-${n}" data-a="sock" data-v="${n}" aria-label="Socket ${n + 1}: ${id ? SKILL_DATA[id].name : 'empty'}"><span class="hole ${id ? 'f' : ''}" style="${id ? PAPER.cutOf('s:' + id) : ''}">${id ? PAPER.pic('s:' + id) : n + 1}</span><span>${id ? SKILL_DATA[id].name : 'Empty socket'}</span></button>`).join('')}</div>
-    ${i === S.eq.cur ? '' : `<div class="hold">${i < 0 ? '<button class="btn slab lt" data-k="hold" data-a="hold" data-v="cur">Take in hand</button><button class="btn slab" data-k="hold2" data-a="hold" data-v="off">Carry as second weapon</button>' : '<button class="btn slab lt" data-k="hold" data-a="hold" data-v="cur">Take in hand</button>'}</div>`}</div>
+  return sheet('Gear', `<div class="gear"><div class="rack"><div class="bench slab"><h3>${W.name}</h3><p>${W.desc}</p><div class="wp">${PAPER.weapon(w)}</div><div class="sk">${sl.map((id, n) => `<button class="so ${k === n ? 'sel' : ''}" data-k="so-${n}" data-a="sock" data-v="${n}" aria-label="Socket ${n + 1}: ${id ? SKILL_DATA[id].name : 'empty'}"><span class="hole ${id ? 'f' : ''}" style="${id ? PAPER.cutOf('s:' + id) : ''}">${id ? PAPER.pic('s:' + id) : n + 1}</span><span>${id ? SKILL_DATA[id].name : 'Empty socket'}</span></button>`).join('')}</div></div>
     <div class="worn">${ACC_SLOTS.map((s, n) => { const id = S.eq.acc[s], some = S.accs.some(a => ACCESSORY_DATA[a].slot === s); return `<button class="${k === s ? 'sel' : ''}" data-k="ac-${n}" data-a="aslot" data-v="${s}" ${some ? '' : 'disabled'}>${PAPER.acc(id)}<span><b>${id ? ACCESSORY_DATA[id].name : s}</b>${id ? s : some ? 'Nothing worn' : 'Nothing yet'}</span></button>`; }).join('')}</div></div>
     <div class="binder slab">${acc ? `<h3>${k} <small>one at a time</small></h3><div class="cards scroll" data-scroll="binder">${mine.map(id => PAPER.card('a:' + id, `${UI.card === id ? 'sel' : ''} ${S.eq.acc[k] === id ? 'eq' : ''}`, `data-k="a-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
     <div class="note">${pickAcc ? `<div><h4>${pickAcc.name}</h4><p>${pickAcc.desc}</p></div><button class="btn slab" data-k="wear" data-a="wear">${S.eq.acc[k] === UI.card ? 'Take it off' : 'Wear it'}</button>` : '<p>Pick something to wear here.</p>'}</div>`
-    : `<h3>${k === null ? plural(owned.length, 'skill card') : `Pick a card for socket ${k + 1}`} <small>${k === null ? `of ${Object.keys(SKILL_DATA).length}` : `${W.name} takes ${W.type} cards`}</small></h3><div class="cards scroll" data-scroll="binder">${owned.map(id => PAPER.card('s:' + id, `${UI.card === id ? 'sel' : ''} ${sl.includes(id) ? 'eq' : ''} ${fits(id, w) ? '' : 'no'}`, `data-k="c-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
-    <div class="note">${own ? `<div><h4>${c.name}</h4><p>${c.desc} Costs ${spCost(c)} SP, ready again in ${c.cd}s.</p><p>${notchText(c.rarity)}. Level ${own.lv}${own.n > 1 ? `, ${plural(own.n - 1, 'spare')}` : ''}. ${where ? `In ${WEAPON_DATA[where].name}.` : 'Not socketed.'}</p></div>${where === w ? '<button class="btn slab" data-k="out" data-a="out">Take it out</button>' : fits(UI.card, w) ? `<button class="btn slab" data-k="put" data-a="put">${where ? 'Move it here' : 'Socket it'}</button>` : ''}` : '<p>Cards with a brass edge are socketed in this weapon. An Opener, a Breaker, then a Finisher in quick order rings a Resonance Chain.</p>'}</div>`}</div></div>`);
+    : `<h3>${k === null ? plural(owned.length, 'skill card') : `Pick a card for socket ${k + 1}`} <small>${k === null ? `of ${all.length}` : `${plural(owned.length, 'card')} to choose from`}</small></h3><div class="cards scroll" data-scroll="binder">${owned.map(id => PAPER.card('s:' + id, `${UI.card === id ? 'sel' : ''} ${sl.includes(id) ? 'eq' : ''}`, `data-k="c-${id}" data-a="card" data-v="${id}" aria-pressed="${UI.card === id}"`)).join('')}</div>
+    <div class="note">${own ? `<div><h4>${c.name}</h4><p>${c.desc} Costs ${spCost(c)} SP, ready again in ${c.cd}s.</p><p>${notchText(c.rarity)}. Level ${own.lv}${own.n > 1 ? `, ${plural(own.n - 1, 'spare')}` : ''}. ${socketed(UI.card) ? 'In a socket.' : 'Not socketed.'}</p></div>${socketed(UI.card) ? '<button class="btn slab" data-k="out" data-a="out">Take it out</button>' : '<button class="btn slab" data-k="put" data-a="put">Socket it</button>'}` : '<p>Cards with a brass edge are in a socket. An Opener, a Breaker, then a Finisher in quick order rings a Resonance Chain.</p>'}</div>`}</div></div>`);
 }
 
 function treePanel() {
@@ -2653,33 +2676,32 @@ function shopPanel() {
 }
 
 function shrinePanel() {
-  const id = UI.shrine, c = SKILL_DATA[id], o = S.cards[id], R = RARITY[c.rarity], cost = o && lvCost(id), shut = sealed(id), spare = o ? o.n - 1 : 0;
+  if (!UI.shrine || !fits(UI.shrine)) UI.shrine = CARD_SET[S.weapon][0]; const id = UI.shrine, c = SKILL_DATA[id], o = S.cards[id], R = RARITY[c.rarity], cost = o && lvCost(id), shut = sealed(id), spare = o ? o.n - 1 : 0;
   return sheet('Moss Shrine', `<div class="shr"><div class="altar">${PAPER.ring()}${PAPER.card('s:' + id, o ? '' : 'miss', '', 'div')}<div><div class="pot"><b>${S.ink}</b> Spirit Ink</div><h3>${c.name}</h3><p>${c.desc}</p><p>${notchText(c.rarity)}. ${o ? `Level ${o.lv} of 5, ${spare ? plural(spare, 'spare') : 'no spares'}. Each level adds 8% damage.` : shut ? 'The shrine cannot reach this memory until Soryu falls.' : 'You do not have this one yet.'}</p><div class="do">${o ? `<button class="btn lt slab" data-k="deep" data-a="deepen" ${o.lv >= 5 || S.ink < cost ? 'disabled' : ''}>${o.lv >= 5 ? 'Fully deepened' : `Deepen for ${cost} ink`}</button><button class="btn slab" data-k="grind" data-a="grind" ${spare ? '' : 'disabled'}>${spare ? `Grind a spare for ${R.ink} ink` : 'No spare to grind'}</button>` : `<button class="btn lt slab" data-k="draw" data-a="draw" ${shut || S.ink < R.craft ? 'disabled' : ''}>${shut || S.ink >= R.craft ? `Draw for ${R.craft} ink` : `Needs ${R.craft} ink to draw`}</button>`}</div></div></div>
-    <div class="scroll cards" data-scroll="shr">${Object.keys(SKILL_DATA).map(x => PAPER.card('s:' + x, `${x === id ? 'sel' : ''} ${S.cards[x] ? '' : 'miss'}`, `data-k="h-${x}" data-a="pick" data-v="${x}" aria-pressed="${x === id}" aria-label="${SKILL_DATA[x].name}${S.cards[x] ? '' : ', missing'}"`)).join('')}</div></div>`);
+    <div class="scroll cards" data-scroll="shr">${usable().map(x => PAPER.card('s:' + x, `${x === id ? 'sel' : ''} ${S.cards[x] ? '' : 'miss'}`, `data-k="h-${x}" data-a="pick" data-v="${x}" aria-pressed="${x === id}" aria-label="${SKILL_DATA[x].name}${S.cards[x] ? '' : ', missing'}"`)).join('')}</div></div>`);
 }
 
 function pausePanel() {
   const row = (k, a, v, t, em) => `<button class="slab" data-k="${k}" data-a="${a}" data-v="${v}">${t}${em ? `<em>${em}</em>` : ''}</button>`;
-  return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('q', 'quit', '', 'Save and return to title')}</div>
+  return sheet('Paused', `<div class="pause"><div class="big">${row('r', 'close', '', 'Resume')}${row('f', 'opt', 'flash', 'Bright flashes', G.reduceFlash ? 'reduced' : 'on')}${row('s', 'opt', 'sound', 'Sound', AudioSys.muted ? 'off' : 'on')}${row('g', 'opt', 'gfx', 'Graphics', { auto: 'automatic', full: 'always full', light: 'light' }[GFX.mode])}${row('d', 'opt', 'diff', 'Difficulty', hardness().name.toLowerCase())}${row('q', 'quit', '', 'Save and return to title')}</div>
     <div><div class="keys">${[...KEYS, ['M', 'Sound on or off']].map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join('')}</div><p class="sv">Progress saves by itself after every fight and reward.</p></div></div>`);
 }
 
 const ACT = {
   tab: v => openPanel(v), close: () => closePanel(),
-  weapon(v) { UI.weapon = v; UI.sock = null; }, sock(v) { const n = +v; UI.sock = UI.sock === n ? null : n; UI.card = UI.sock === null ? null : slotsOf(UI.weapon)[n]; },
+  sock(v) { const n = +v; UI.sock = UI.sock === n ? null : n; UI.card = UI.sock === null ? null : slotsOf()[n]; },
   aslot(v) { UI.sock = UI.sock === v ? null : v; UI.card = UI.sock === null ? null : S.eq.acc[v] || null; },
   /* with a socket open, one click puts the card in it */
-  card(v) { if (typeof UI.sock !== 'number' || UI.card === v) { UI.card = v; return; } UI.card = v; if (!fits(v, UI.weapon)) return 'deny'; return ACT.put(); },
-  put() { const id = UI.card, sl = slotsOf(UI.weapon); let i = UI.sock; if (typeof i !== 'number') { i = sl.indexOf(null); if (i < 0) { toast('Every socket is taken. Pick one to replace first'); return 'deny'; } } const w = wearer(id); if (w) { const o = slotsOf(w); o[o.indexOf(id)] = null; } sl[i] = id; UI.sock = null; return 'swap'; },
-  out() { const o = slotsOf(wearer(UI.card)); o[o.indexOf(UI.card)] = null; },
+  card(v) { if (typeof UI.sock !== 'number' || UI.card === v) { UI.card = v; return; } UI.card = v; return ACT.put(); },
+  put() { const id = UI.card, sl = slotsOf(); let i = UI.sock; if (typeof i !== 'number') { i = sl.indexOf(null); if (i < 0) { toast('Every socket is taken. Pick one to replace first'); return 'deny'; } } const was = sl.indexOf(id); if (was >= 0) sl[was] = sl[i]; sl[i] = id; UI.sock = null; return 'swap'; },
+  out() { const o = slotsOf(); o[o.indexOf(UI.card)] = null; },
   wear() { const s = UI.sock; S.eq.acc[s] = S.eq.acc[s] === UI.card ? null : UI.card; refreshPerks(); return 'swap'; },
-  hold(v) { const w = UI.weapon, i = S.eq.w.indexOf(w); if (i >= 0) S.eq.cur = i; else S.eq.w[v === 'cur' ? S.eq.cur : 1 - S.eq.cur] = w; equipVisual(); return 'swap'; },
   learn(v) { const n = Object.values(SKILL_TREE_DATA).flatMap(b => b.nodes).find(n => n.id === v); if (S.tree[v] || S.sp < n.cost) return 'deny'; S.sp -= n.cost; S.tree[v] = 1; refreshPerks(); return 'level'; },
   stat(v) { S.stat[v]++; S.statPts--; refreshStats(); },
   arc(v) { UI.arc = +v; UI.part = null; }, part(v) { UI.part = +v; }, notes() { UI.notes = !UI.notes; }, rematch(v) { rematch(+v); },
   buy(v) { if (v === 'charm') { S.yen -= CHARM.price; S.charms++; } else { S.yen -= ACCESSORY_DATA[v].price; gainItem('a:' + v); } return 'swap'; },
   pick(v) { UI.shrine = v; }, deepen() { const c = S.cards[UI.shrine]; S.ink -= lvCost(UI.shrine); c.lv++; return 'level'; }, grind() { S.cards[UI.shrine].n--; S.ink += RARITY[SKILL_DATA[UI.shrine].rarity].ink; return 'card'; }, draw() { S.ink -= RARITY[SKILL_DATA[UI.shrine].rarity].craft; gainItem('s:' + UI.shrine); },
-  opt(v) { if (v === 'flash') { G.reduceFlash = !G.reduceFlash; localStorage.setItem('fractured-veil-flash', G.reduceFlash ? '1' : ''); } else if (v === 'sound') AudioSys.mute(); else GFX.pick({ auto: 'full', full: 'light', light: 'auto' }[GFX.mode]); },
+  opt(v) { if (v === 'diff') { const L = Object.keys(DIFFICULTY_DATA); S.diff = L[(L.indexOf(S.diff) + 1) % L.length]; for (const e of G.enemies) if (!e.dead) toughen(e); save(); } else if (v === 'flash') { G.reduceFlash = !G.reduceFlash; localStorage.setItem('fractured-veil-flash', G.reduceFlash ? '1' : ''); } else if (v === 'sound') AudioSys.mute(); else GFX.pick({ auto: 'full', full: 'light', light: 'auto' }[GFX.mode]); },
   quit() { save(); location.reload(); },
 };
 H.panels.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !UI.open) return; const s = ACT[b.dataset.a](b.dataset.v); if (['tab', 'close', 'rematch', 'quit'].includes(b.dataset.a)) return; sfx(s || 'ui'); if (UI.open) drawPanel(); });
@@ -2713,14 +2735,14 @@ const lockOn = () => { if (G.lock) { G.lock = null; return; } const p = G.player
 /* Ctrl sprints: tap it to keep sprinting until you stop, or hold it. Browsers close the tab on Ctrl+W and
    a page cannot stop that, so the tap means Ctrl need not stay down, and the browser asks first if it is */
 let ctrlT = 0, ctrlDown = false; const isCtrl = k => k === 'ControlLeft' || k === 'ControlRight';
-addEventListener('keydown', e => { if (G.mode !== 'play') return; if (isCtrl(e.code)) { if (!e.repeat) { ctrlDown = true; ctrlT = performance.now(); G.player.runOn = !G.player.runOn; } } else if (e.ctrlKey && /^(Key[SDAFEHQ]|Digit\d)$/.test(e.code)) e.preventDefault(); }, true);
+addEventListener('keydown', e => { if (G.mode !== 'play') return; if (isCtrl(e.code)) { if (!e.repeat) { ctrlDown = true; ctrlT = performance.now(); G.player.runOn = !G.player.runOn; } } else if (e.ctrlKey && /^(Key[SDAFEH]|Digit\d)$/.test(e.code)) e.preventDefault(); }, true);
 addEventListener('keyup', e => { if (!isCtrl(e.code)) return; ctrlDown = false; if (performance.now() - ctrlT > 350 && G.player) G.player.runOn = false; });
 addEventListener('beforeunload', e => { if (ctrlDown && G.mode === 'play') { save(); e.preventDefault(); } });
 addEventListener('keydown', e => {
   const k = e.code; if (G.mode === 'choice') return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyM' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
   if (G.mode === 'cut' || G.mode === 'talk') { if (k === 'Escape' && G.mode === 'cut') CUT.skip(); else if (['Space', 'Enter', 'KeyE'].includes(k)) DLG.next(); return; }
   if (UI.open) { if (k === 'Escape' || k === 'Key' + UI.open) closePanel(); else if (UI.open !== 'pause' && ['KeyI', 'KeyK', 'KeyJ'].includes(k)) openPanel(k.slice(3)); return; }
-  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'KeyQ') buffer({ k: 'swap', t: .7 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
+  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
 });
 addEventListener('keyup', e => { G.input[e.code] = false; });
 
@@ -2749,9 +2771,9 @@ const CUT = {
     this.cam = OPENING_CUTSCENE_SCRIPT[0].lines[0].cam; this.t = 0; await Promise.all(ids.map(async id => { const ch = await acquire(this.lookO(id)); ch.root.visible = false; if (this.run !== run) { release(this.lookO(id), ch); return; } this.cast[id] = { ch, look: this.lookO(id) }; })); if (this.run !== run) return; p.ch.setWeapon(null);
     for (const b of OPENING_CUTSCENE_SCRIPT) { if (this.run !== run) return; this.beat(b); await DLG.run(b.lines, { auto: true, onLine: l => { this.cam = l.cam; this.t = 0; if (l.do) this[l.do](); } }); if (this.run !== run) return; } this.finish();
   },
-  beat(b) { if (b.flash) shatter(); if (b.sfx) sfx(b.sfx); G.bw = b.mono || 0; const ink = b.invert || (b.mono && !G.world.sky); G.skyWant = ink ? 'ink' : null; skyW.ink = ink ? 1 : 0; for (const id in this.cast) { const c = this.cast[id], a = b.actors[id]; c.ch.root.visible = !!a; if (!a) continue; const walk = a[3] === 'walk'; Object.assign(c, { pos: v3(a[0], 0, a[1]), yaw: a[2], speed: a[4] || 0 }); c.ch.stop(); c.ch.idle = walk ? 'idleStand' : a[3]; c.ch.root.position.copy(c.pos); } if (b.weapon) this.cast.renji.ch.setWeapon(WEAPON_DATA[b.weapon].mesh); this.card?.removeFromParent(); this.card = null; if (b.lines.some(l => l.do === 'grabCard')) { const r = this.cast.renji, f = fwd(r.yaw), m = this.card = new THREE.Mesh(FXG.card, new THREE.MeshBasicMaterial({ map: cardTexture('w:katana'), side: THREE.DoubleSide, toneMapped: false })); m.position.set(r.pos.x + f.x * .55, .05, r.pos.z + f.z * .55); m.rotation.set(-Math.PI / 2, 0, .7); m.scale.setScalar(.55); scene.add(m); } },
+  beat(b) { if (b.flash) shatter(); if (b.sfx) sfx(b.sfx); G.bw = b.mono || 0; const ink = b.invert || (b.mono && !G.world.sky); G.skyWant = ink ? 'ink' : null; skyW.ink = ink ? 1 : 0; for (const id in this.cast) { const c = this.cast[id], a = b.actors[id]; c.ch.root.visible = !!a; if (!a) continue; const walk = a[3] === 'walk'; Object.assign(c, { pos: v3(a[0], 0, a[1]), yaw: a[2], speed: a[4] || 0 }); c.ch.stop(); c.ch.idle = walk ? 'idleStand' : a[3] === 'armed' ? WEAPON_DATA[S.weapon].idle : a[3]; c.ch.root.position.copy(c.pos); } if (b.armed) this.cast.renji.ch.setWeapon(WEAPON_DATA[S.weapon].mesh); this.card?.removeFromParent(); this.card = null; if (b.lines.some(l => l.do === 'grabCard')) { const r = this.cast.renji, f = fwd(r.yaw), m = this.card = new THREE.Mesh(FXG.card, new THREE.MeshBasicMaterial({ map: cardTexture('w:' + S.weapon), side: THREE.DoubleSide, toneMapped: false })); m.position.set(r.pos.x + f.x * .55, .05, r.pos.z + f.z * .55); m.rotation.set(-Math.PI / 2, 0, .7); m.scale.setScalar(.55); scene.add(m); } },
   stopRenji() { this.cast.renji.stopT = .8; },
-  grabCard() { const r = this.cast.renji, tok = this.run; r.ch.play('grab'); sfx('card'); setTimeout(() => { if (!this.on || this.run !== tok || !this.card) return; const p = this.card.position.clone().setY(.5); this.card.removeFromParent(); this.card = null; r.ch.setWeapon('katana'); sfx('crescent'); burst(p, { n: 40, c: ['#ffffff', '#5aa0ff'], speed: 7, size: .1, up: 4 }); ringFx(p, 4, '#8fc7ff', .7); boltStarFx(p, { n: 7, r: 2.6, c1: '#ffffff', c2: '#4f9dff', life: .3 }); }, 950); },
+  grabCard() { const r = this.cast.renji, tok = this.run; r.ch.play('grab'); sfx('card'); setTimeout(() => { if (!this.on || this.run !== tok || !this.card) return; const p = this.card.position.clone().setY(.5); this.card.removeFromParent(); this.card = null; r.ch.setWeapon(WEAPON_DATA[S.weapon].mesh); sfx('crescent'); burst(p, { n: 40, c: ['#ffffff', '#5aa0ff'], speed: 7, size: .1, up: 4 }); ringFx(p, 4, '#8fc7ff', .7); boltStarFx(p, { n: 7, r: 2.6, c1: '#ffffff', c2: '#4f9dff', life: .3 }); }, 950); },
   skip() { if (!this.on) return; this.run++; DLG.lines = null; DLG.done = null; show(H.dlg, false); this.finish(); },
   finish() { this.on = false; G.bw = 0; G.skyWant = null; skyW.ink = 0; this.card?.removeFromParent(); this.card = null; H.cut.classList.remove('on'); show(H.skip, false); for (const id in this.cast) if (id !== 'renji') release(this.cast[id].look, this.cast[id].ch); this.cast = {}; FX.clear(); equipVisual(); S.flags.opened = 1; enterDistrict('kurosawa'); },
   update(dt) { this.t += dt; for (const id in this.cast) { const c = this.cast[id]; if (!c.pos || !c.ch.root.visible) continue; if (c.stopT > 0 && (c.stopT -= dt) <= 0) c.speed = 0; if (c.speed) { const f = fwd(c.yaw); c.pos.x += f.x * c.speed * dt; c.pos.z += f.z * c.speed * dt; } c.ch.root.position.copy(c.pos); c.ch.root.rotation.y = c.yaw; c.ch.update(dt, c.speed); } const [a, b, l, roll, fov, s] = this.cam, k = smooth(0, 1, this.t / s); camera.position.set(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)); camera.lookAt(...l); camera.rotateZ(roll * DEG); setFov(fov); this.look.set(...l); },
@@ -2840,7 +2862,7 @@ function objective() {
 const arenaC = () => { const m = G.world.marks.arena; return m ? [m[0], m[1]] : G.D.arena.c; };
 function titleCard(h, p, kj, ms = 2300) { H.titlecard.replaceChildren(); const s = el('div', 'rib'); s.append(el('div', 'kj', kj), el('h1', '', h), el('p', '', p)); H.titlecard.append(s); show(H.titlecard, true); clearTimeout(titleCard.t); titleCard.t = setTimeout(() => show(H.titlecard, false), ms); }
 function advance() {
-  const st = step(); if (!st) return; const a = arc(); if (st.reward) for (const r of st.reward) gainItem(r); if (st.xp) gainXP(st.xp); if (st.points) { S.sp += st.points; toast(`${st.points} skill point${st.points > 1 ? 's' : ''} earned (K)`); } if (st.flag) S.flags[st.flag] = 1; if (st.flag === 'tree1') toast('Kuroda will teach you. Skill tree open (K)'); S.step++;
+  const st = step(); if (!st) return; const a = arc(); if (st.reward) for (const r of st.reward) award(r); if (st.xp) gainXP(st.xp); if (st.points) { S.sp += st.points; toast(`${st.points} skill point${st.points > 1 ? 's' : ''} earned (K)`); } if (st.flag) S.flags[st.flag] = 1; if (st.flag === 'tree1') toast('Kuroda will teach you. Skill tree open (K)'); S.step++;
   if (S.step >= a.steps.length) { S.arc++; S.step = 0; titleCard('Arc complete', a.title, '完'); sfx('level'); if (S.arc >= STORY_ARC_DATA.length) setTimeout(() => toast('The story is over. Every district, bounty and rematch stays open.'), 2400); } const nx = step(); if (nx) toast(nx.text, 'quest'); syncGate(); syncNpcs(); syncParty(); save(); hudDirty();
 }
 /* ring wall: keeps a fight inside its arena */
@@ -2874,6 +2896,12 @@ function stepFight(dt) {
   if (F.kind === 'slay') { F.wait = 1.5; F.next = () => { endFight(); finishStep(F.st); }; }
   else if (F.kind === 'boss') { F.wait = 2.6; F.next = () => { endFight(); G.skyWant = null; if (F.st) finishStep(F.st); else { toast(`${F.name} falls again`); syncParty(); save(); } }; }
   else { const y = 120 + S.lvl * 25; S.yen += y; F.wait = .4; F.next = () => { endFight(); toast(`Bounty paid, ¥${y}`); syncParty(); save(); }; }
+}
+/* how hard the fights are and which weapon Renji picks up; the weapon starts the game. `old` is a save from when he could carry several */
+function chooseWeapon(old) {
+  G.mode = 'choice'; G.input = {}; sfx('dream'); const row = el('div', 'chrow three'), head = el('div', 'chead'), said = el('div'), lv = el('div', 'lvl'), why = el('p'); let diff = old?.diff || 'normal'; const mark = () => { for (const b of lv.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.id === diff); why.textContent = DIFFICULTY_DATA[diff].desc; };
+  const set = el('div', 'seg'); set.setAttribute('role', 'group'); set.setAttribute('aria-label', 'Difficulty'); for (const k in DIFFICULTY_DATA) { const b = el('button', 'slab', DIFFICULTY_DATA[k].name); b.dataset.id = k; b.onclick = () => { diff = k; sfx('ui'); mark(); }; set.append(b); } lv.append(set, why); mark(); head.append(said, lv); said.append(el('h2', '', old ? 'One weapon from here on' : 'Three weapons on the pavement'), el('p', '', old ? 'Keep one. Your cards for the other two become cards for it.' : 'Take one. It stays with you for the whole story.'));
+  return new Promise(res => { ['katana', 'wraps', 'staff'].forEach(k => { const d = WEAPON_DATA[k], b = el('button', 'slab chslab c' + (k === 'wraps' ? 0 : 1)); b.dataset.id = k; b.innerHTML = `<span class="wa">${PAPER.weapon(k)}</span>`; b.append(el('b', '', d.name), el('p', '', d.play)); b.onclick = () => { sfx('chainPop'); show(H.choice, false); H.choice.replaceChildren(); res({ weapon: k, diff }); }; row.append(b); }); H.choice.replaceChildren(head, row); show(H.choice, true); });
 }
 /* the last decision: two slabs, then the ending it leads to */
 let choosing = false;
@@ -2914,14 +2942,14 @@ async function getUp() { const p = G.player, line = pick(['Akane drags you out b
 function toggleDebug() { const on = H.debug.classList.contains('hide'); show(H.debug, on); if (on) { drawDebug(); G.noPause = true; document.exitPointerLock?.(); } }
 function drawDebug() {
   const h = t => el('h4', '', t), ally = id => { const b = btn(`${ALLY_DATA[id].name} as ally: ${G.allies.some(a => a.id === id) ? 'on' : 'off'}`, async () => { if (G.allies.some(a => a.id === id)) { if (G.debugAlly) delete G.debugAlly[id]; dropAlly(id); } else { (G.debugAlly ||= {})[id] = 1; await toArena(); await addAlly(id); if (!G.fight && !G.enemies.some(e => e.awake)) { const st = step(); if (st?.type !== 'boss') startHunt(); } } drawDebug(); }); b.classList.toggle('on', G.allies.some(a => a.id === id)); return b; };
-  H.debug.replaceChildren(h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random weapon', () => near('w:' + pick(Object.keys(WEAPON_DATA)))), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(Object.keys(SKILL_DATA)))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card and weapon', () => { for (const k in WEAPON_DATA) if (!S.weapons[k]) gainItem('w:' + k, true); for (const k in SKILL_DATA) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
+  H.debug.replaceChildren(h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(usable()))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card', () => { for (const k of usable()) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
 }
 const near = ref => { const f = fwd(G.player.yaw); dropLoot(v3(G.player.pos.x + f.x * 5, 0, G.player.pos.z + f.z * 5), ref); };
 async function toArena() { const c = arenaC(), p = G.player, r = G.D.arena.r; if (Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z) > r - 2) { p.place(c[0], c[1] + r - 4, Math.PI); CAM.yaw = 0; CAM.snap = true; } }
 async function dbgBoss(id) { const home = STORY_ARC_DATA.find(a => a.steps?.some(s => s.enemy === id)).district; toggleDebug(); if (G.district !== home) await enterDistrict(home); clearCombat(); endFight(); clearRoam(); raise(DISTRICT_DATA[home].band[0]); const st = step(); await toArena(); startBoss(id, st?.type === 'boss' && st.enemy === id ? st : null); }
 const raise = l => { while (S.lvl < l) gainXP(COMBAT.xpNext(S.lvl) - S.xp); };
 /* jumps to the start of an arc with everything the earlier arcs would have given */
-async function dbgArc(n) { if (!H.debug.classList.contains('hide')) toggleDebug(); STORY_ARC_DATA.slice(0, n).forEach((a, i) => { if (S.arc > i) return; for (const s of a.steps) { for (const r of s.reward || []) if (!(r[0] === 'w' ? S.weapons[r.slice(2)] : r[0] === 'a' ? S.accs.includes(r.slice(2)) : S.cards[r.slice(2)])) gainItem(r, true); if (s.flag) S.flags[s.flag] = 1; S.sp += s.points || 0; } }); if (S.arc < n) { S.arc = n; S.step = 0; } raise(DISTRICT_DATA[STORY_ARC_DATA[n].district].band[0]); await enterDistrict(STORY_ARC_DATA[n].district); }
+async function dbgArc(n) { if (!H.debug.classList.contains('hide')) toggleDebug(); STORY_ARC_DATA.slice(0, n).forEach((a, i) => { if (S.arc > i) return; for (const s of a.steps.slice(S.arc === i ? S.step : 0)) { for (const r of s.reward || []) if (!S.accs.includes(r.slice(2))) award(r, true); if (s.flag) S.flags[s.flag] = 1; S.sp += s.points || 0; } }); if (S.arc < n) { S.arc = n; S.step = 0; } raise(DISTRICT_DATA[STORY_ARC_DATA[n].district].band[0]); await enterDistrict(STORY_ARC_DATA[n].district); }
 
 /* =====================================================================================
    22. MAIN LOOP + BOOT
@@ -2946,11 +2974,11 @@ async function boot() {
   let old = null; try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (j?.v === 1) old = j; } catch { /* unreadable save: start fresh */ }
   say('Loading district…'); await showDistrict('kurosawa'); say('Loading characters…'); await loadProps(); const p = await makePlayer(), [x, z, yaw] = placeOf('spawn', G.D.spawn); p.place(x, z, yaw || 0); await fillNpcs(); syncGate(); say('Drawing cards…'); await PAPER.load(); $('#title').prepend(...el2(PAPER.ring())); prewarm();
   const timer = new THREE.Timer(); timer.connect(document); renderer.setAnimationLoop(() => { timer.update(); if (window.VEIL.hold) return; if (G.mode === 'play') GFX.frame(timer.getDelta()); try { tick(clamp(timer.getDelta(), 0, .05)); drawFrame(); } catch (e) { fail(e); } });
-  const start = fn => { AudioSys.start(); show(H.title, false); fn(); }; say('New game'); go.disabled = false; go.classList.toggle('lt', !old); go.onclick = () => start(() => { S = freshSave(); refreshStats(true); equipVisual(); save(); CUT.play(); }); H.skip.onclick = () => CUT.skip();
-  if (old) { const b = $('#bCont'); show(b, true); b.onclick = () => start(() => { S = Object.assign(freshSave(), upgradeSave(old)); refreshStats(true); equipVisual(); if (S.flags.opened) enterDistrict(S.district); else CUT.play(); }); } window.READY = 1;
+  const start = fn => { AudioSys.start(); show(H.title, false); fn(); }; say('New game'); go.disabled = false; go.classList.toggle('lt', !old); go.onclick = () => start(async () => { const c = await chooseWeapon(); S = freshSave(c.weapon); S.diff = c.diff; refreshStats(true); equipVisual(); save(); CUT.play(); }); H.skip.onclick = () => CUT.skip();
+  if (old) { const b = $('#bCont'); show(b, true); b.onclick = () => start(async () => { upgradeSave(old); if (old.quest < 3) { const c = await chooseWeapon(old); keepOne(old, c.weapon); old.diff = c.diff; } S = Object.assign(freshSave(), old); save(); refreshStats(true); equipVisual(); if (S.flags.opened) enterDistrict(S.district); else CUT.play(); }); } window.READY = 1;
 }
 /* console handle for tuning and automated playtests */
-window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: drawFrame, composer, startAct, castSkill, setMode, hurt, gainItem, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
+window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: drawFrame, composer, startAct, castSkill, setMode, hurt, gainItem, award, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
 boot().catch(fail);
 
 </script></body></html>
