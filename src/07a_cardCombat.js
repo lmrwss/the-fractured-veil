@@ -145,10 +145,24 @@
       m.position.copy(p).addScaledVector(d,u*15);m.position.y+=1.6;m.rotation.set(0,yaw,0,'YXZ');
       m.rotateX(Math.PI/2);m.translateZ(-1.6);m.scale.set(j===0?1.05:.75,1,3.2);m.translateY(-j*.025);m.renderOrder=7+j;
     },true);
-    else for(let j=0;j<3;j++) ribbon('beam',.46,ash,rim,(m,u)=>{
-      m.position.copy(p);m.position.y=1.18;m.rotation.set(0,yaw,j*Math.PI/3,'YXZ');
-      m.scale.set(2.4*(1-.55*u),1,length);
-    },true);
+    else {
+      // All release effects use the same frozen origin and strike frame.
+      CombatFX.kick(yaw,.105);
+      impactFrame(.055/COMBAT.impactFrame);
+      flashLight(p,'#e32840',22,.23,6);
+      for(let j=0;j<3;j++) ribbon('beam',.46,ash,rim,(m,u)=>{
+        m.position.copy(p);m.position.y=1.18;m.rotation.set(0,yaw,j*Math.PI/3,'YXZ');
+        m.scale.set(2.4*(1-.55*u),1,length);
+      },true,'oath');
+      ribbon('slash',.37,ash,rim,(m,u)=>{
+        m.position.copy(p);m.position.y=1.12;m.rotation.set(0,yaw,1.46,'YXZ');
+        m.scale.setScalar(2.2+u);
+      },true,'oath');
+      ribbon('ring',.44,ash,rim,(m,u)=>{
+        m.position.copy(p).addScaledVector(d,1.4);
+        m.rotation.y=yaw;m.scale.setScalar(4*(1-(1-u)**3));
+      },true,'oath');
+    }
     ribbon('beam',rift?.91:1.5,ash,rim,(m,u)=>{
       m.position.copy(p);m.rotation.y=yaw;m.scale.set(rift?.32:1.28,1,length*(rift?Math.min(1,u*.91/.31):1));
     },true);
@@ -162,7 +176,6 @@
           c.hits.add(x);
           if(rift){x.kb.x-=d.z*side*5;x.kb.z+=d.x*side*5;}
           G.shake=Math.max(G.shake,rift?.26:.74);
-          if(!rift) CombatFX.kick(yaw,.105);
         }
       }
       burst(p.clone().addScaledVector(d,to),{n:9,c:[ash,rim],up:3,speed:2,life:.65,grav:-1});

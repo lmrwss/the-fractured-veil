@@ -1076,13 +1076,16 @@ const AudioSys = {
     const x = this.ctx = new AC();
     this.master = x.createGain(); this.master.gain.value = this.muted ? 0 : .5;
     const comp = x.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
-    this.master.connect(comp).connect(x.destination);
+    this.vacuum = x.createGain();
+    this.master.connect(this.vacuum).connect(comp).connect(x.destination);
     const len = x.sampleRate * 2; this.noise = x.createBuffer(1, len, x.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     const ir = x.createBuffer(2, x.sampleRate * 1.9, x.sampleRate); for (let c = 0; c < 2; c++) { const a = ir.getChannelData(c); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / a.length, 3.1); }
     this.rev = x.createConvolver(); this.rev.buffer = ir; const rg = x.createGain(); rg.gain.value = .22; this.rev.connect(rg).connect(this.master);
     this.fx = x.createGain(); this.fx.connect(this.master); this.fx.connect(this.rev);
-    this.mus = x.createGain(); this.mus.gain.value = .5; this.mus.connect(this.master); this.mus.connect(this.rev);
-    const r = x.createBufferSource(); r.buffer = this.noise; r.loop = true; const f = x.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .35; this.rain = x.createGain(); this.rain.gain.value = 0; r.connect(f).connect(this.rain).connect(this.master); r.start();
+    this.mus = x.createGain(); this.mus.gain.value = .5; this.bed = x.createGain();
+    this.mus.connect(this.bed); this.bed.connect(this.master); this.mus.connect(this.rev);
+    const r = x.createBufferSource(); r.buffer = this.noise; r.loop = true; const f = x.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .35; this.rain = x.createGain(); this.rain.gain.value = 0; r.connect(f).connect(this.rain).connect(this.bed); r.start();
+    if (typeof impactSamples !== 'undefined') impactSamples.load(this);
     this.next = x.currentTime + .1; this.step = 0;
   },
   mute() { this.muted = !this.muted; if (this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : .5, this.ctx.currentTime, .03); return this.muted; },
@@ -1099,6 +1102,7 @@ const AudioSys = {
     const def = SFX_DATA[id]; if (!def || !this.ctx || this.ctx.state !== 'running') return;
     const now = this.ctx.currentTime; if (now - (this.last[id] || 0) < .022) return; this.last[id] = now;
     if (at && G.player) vol *= clamp(1.25 - dist2D(at, G.player.pos) / 30, .12, 1);
+    if (typeof impactSamples !== 'undefined' && impactSamples.play(this, id, vol)) return;
     for (const l of def) this.layer(l, now + .002, this.fx, rand(.95, 1.06), vol);
   },
   /* small generative score: sparse koto while exploring, taiko + bass ostinato in fights */

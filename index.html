@@ -1076,13 +1076,16 @@ const AudioSys = {
     const x = this.ctx = new AC();
     this.master = x.createGain(); this.master.gain.value = this.muted ? 0 : .5;
     const comp = x.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
-    this.master.connect(comp).connect(x.destination);
+    this.vacuum = x.createGain();
+    this.master.connect(this.vacuum).connect(comp).connect(x.destination);
     const len = x.sampleRate * 2; this.noise = x.createBuffer(1, len, x.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     const ir = x.createBuffer(2, x.sampleRate * 1.9, x.sampleRate); for (let c = 0; c < 2; c++) { const a = ir.getChannelData(c); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / a.length, 3.1); }
     this.rev = x.createConvolver(); this.rev.buffer = ir; const rg = x.createGain(); rg.gain.value = .22; this.rev.connect(rg).connect(this.master);
     this.fx = x.createGain(); this.fx.connect(this.master); this.fx.connect(this.rev);
-    this.mus = x.createGain(); this.mus.gain.value = .5; this.mus.connect(this.master); this.mus.connect(this.rev);
-    const r = x.createBufferSource(); r.buffer = this.noise; r.loop = true; const f = x.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .35; this.rain = x.createGain(); this.rain.gain.value = 0; r.connect(f).connect(this.rain).connect(this.master); r.start();
+    this.mus = x.createGain(); this.mus.gain.value = .5; this.bed = x.createGain();
+    this.mus.connect(this.bed); this.bed.connect(this.master); this.mus.connect(this.rev);
+    const r = x.createBufferSource(); r.buffer = this.noise; r.loop = true; const f = x.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .35; this.rain = x.createGain(); this.rain.gain.value = 0; r.connect(f).connect(this.rain).connect(this.bed); r.start();
+    if (typeof impactSamples !== 'undefined') impactSamples.load(this);
     this.next = x.currentTime + .1; this.step = 0;
   },
   mute() { this.muted = !this.muted; if (this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : .5, this.ctx.currentTime, .03); return this.muted; },
@@ -1099,6 +1102,7 @@ const AudioSys = {
     const def = SFX_DATA[id]; if (!def || !this.ctx || this.ctx.state !== 'running') return;
     const now = this.ctx.currentTime; if (now - (this.last[id] || 0) < .022) return; this.last[id] = now;
     if (at && G.player) vol *= clamp(1.25 - dist2D(at, G.player.pos) / 30, .12, 1);
+    if (typeof impactSamples !== 'undefined' && impactSamples.play(this, id, vol)) return;
     for (const l of def) this.layer(l, now + .002, this.fx, rand(.95, 1.06), vol);
   },
   /* small generative score: sparse koto while exploring, taiko + bass ostinato in fights */
@@ -2133,6 +2137,40 @@ function prewarm() {
   KEEPERS.visible = true; KEEPERS.position.copy(camera.position); drawFrame(); KEEPERS.visible = false;
 }
 
+// One repeating grain texture shared by the two heavy ink effects.
+const inkErosion = (() => {
+  const data = new Uint8Array(128 * 128);
+  let seed = 73;
+  for (let i = 0; i < data.length; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    data[i] = seed >>> 24;
+  }
+  const map = new THREE.DataTexture(data, 128, 128, THREE.RedFormat);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.minFilter = map.magFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+})();
+const inkStrikeFragment = `
+  varying vec2 st;
+  uniform sampler2D grain;
+  uniform vec3 core, rim;
+  uniform float age, alpha, oath;
+  void main() {
+    vec2 p = st * vec2(0.64, 0.095) - vec2(age * 0.11, 0.);
+    float n = texture2D(grain,p).r * .68 + texture2D(grain,p*3.5).r * .32;
+    float edge = abs(2.*st.y-1.) + (n-.5)*.36;
+    float cut = smoothstep(.36,1.,age) * 1.45 + .34*edge;
+    float coverage = smoothstep(cut,cut+.08,n+.29);
+    if (edge>1. || coverage<.015) discard;
+    vec3 border = mix(vec3(.005,.004,.008),vec3(1.,.47,.32),oath);
+    vec3 band = mix(core,rim,step(.39,edge));
+    band = mix(band,border,step(.81,edge));
+    gl_FragColor = vec4(band,coverage*alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }`;
+
 /* =====================================================================================
    14b. CUT-PAPER ART for the interface, the dialogue portraits and the cards that lie in the
    world: flat polygons, no image files. Add a card, relic, tree node or face by adding a row.
@@ -2280,17 +2318,56 @@ return { svg, pic, card, cutOf, bust, ring, load, bitmaps, weapon: weaponArt, ac
     spinPop: [hum(235,54,.24,.52),air(2400,160,.18,.45)]
   });
 }
-function vacuumDuck(speed) {
-  const x = AudioSys.ctx;
-  if (!x) return;
-  for (const bus of [AudioSys.fx, AudioSys.mus, AudioSys.rain]) {
-    const g = bus.gain, t = x.currentTime, base = g.value;
-    g.setValueAtTime(base,t);
-    g.linearRampToValueAtTime(base * .05,t+.07/speed);
-    g.setValueAtTime(base * .05,t+.29/speed);
-    g.linearRampToValueAtTime(base,t+.34/speed);
-  }
+// Automate only unity-gain stages. Rain, mute and music retain their own curves.
+function duckStage(bus, depth, attack, hold, end) {
+  const g = bus.gain, t = bus.context.currentTime;
+  if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t);
+  else { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }
+  g.linearRampToValueAtTime(depth, t + attack);
+  g.linearRampToValueAtTime(depth, t + hold);
+  g.linearRampToValueAtTime(1, t + end);
 }
+function vacuumDuck(speed = 1) {
+  if (AudioSys.vacuum) duckStage(AudioSys.vacuum, .05, .07/speed, .29/speed, .34/speed);
+}
+
+const impactSamples = (() => {
+  const cues = {
+    coil3: [['coil-edge', .74, 0], ['coil-weight', .83, .045]],
+    oathRise: [['oath-draw', .48, 0], ['oath-tension', .42, 0]],
+    blackened_oath: [['oath-impact', .92, 0], ['oath-beam', .74, .016]]
+  };
+  const buffers = new Map();
+  return {
+    load(audio) {
+      for (const [name] of Object.values(cues).flat()) {
+        const path = './assets/sfx/' + name + '.mp3';
+        fetch(path).then(r => {
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          return r.arrayBuffer();
+        }).then(bytes => audio.ctx.decodeAudioData(bytes))
+          .then(buffer => buffers.set(name, buffer))
+          .catch(err => console.warn('Using synthesized fallback for ' + path, err));
+      }
+    },
+    play(audio, id, vol) {
+      const layers = cues[id];
+      if (!layers) return false;
+      const rise = id === 'oathRise', heavy = id === 'blackened_oath';
+      duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
+      if (!layers.every(([name]) => buffers.has(name))) return false;
+      const t = audio.ctx.currentTime + .002;
+      for (const [name, level, delay] of layers) {
+        const src = audio.ctx.createBufferSource(), gain = audio.ctx.createGain();
+        src.buffer = buffers.get(name);
+        gain.gain.value = level * vol;
+        src.connect(gain).connect(audio.fx);
+        src.start(t + delay);
+      }
+      return true;
+    }
+  };
+})();
 
 // World-space effect pool. Only socket effects resample the rig after release.
 const CombatFX = (() => {
@@ -2343,9 +2420,9 @@ const CombatFX = (() => {
     flame: () => strip((u,j)=>[(j-.5)*(1-u)+.13*Math.sin(10*u),u,0]),
     crack: () => strip((u,j,i)=>[.08*Math.sin(i*14)+(j-.5)*.045*(1-u),0,u],13)
   };
-  function ribbon(kind,life,core,rim,draw,teeth=false) {
+  function ribbon(kind,life,core,rim,draw,teeth=false,inkStyle=null) {
     if (!geos.has(kind)) geos.set(kind,shapes[kind]());
-    return lease(kind,()=>{
+    return lease(inkStyle ? inkStyle + ':' + kind : kind,()=>{
       const material=new THREE.ShaderMaterial({
         side: THREE.DoubleSide, transparent:true, depthWrite:false,
         uniforms:{core:{value:new THREE.Color()},rim:{value:new THREE.Color()},age:{value:0},alpha:{value:1},teeth:{value:0}},
@@ -2363,6 +2440,11 @@ const CombatFX = (() => {
           #include <colorspace_fragment>
         }`
       });
+      if (inkStyle) {
+        material.uniforms.grain={value:inkErosion};
+        material.uniforms.oath={value:inkStyle==='oath' ? 1 : 0};
+        material.fragmentShader=inkStrikeFragment;
+      }
       material.forceSinglePass=true;
       return new THREE.Mesh(geos.get(kind),material);
     },life,(m,u,e,dt)=>{
@@ -2446,10 +2528,11 @@ const CombatFX = (() => {
     }
     const c=staff?mint:'#8f2eff', b=staff?white:heavy?'#ffffff':'#f7f3ff';
     const life=staff?(heavy?.32:.24):(heavy?.34:.22), roll=(staff?[3,-46,85]:[32,-43,16])[i];
+    const fixed=heavy && !staff;
     ribbon('slash',life,b,c,(m,u,s)=>{
-      m.position.copy(p); m.rotation.set(0,yaw+(i===1?-1:1)*(u-.5)*1.2,roll*DEG,'YXZ');
+      m.position.copy(p); m.rotation.set(0,fixed ? yaw : yaw+(i===1?-1:1)*(u-.5)*1.2,roll*DEG,'YXZ');
       m.scale.setScalar((staff?3.15:heavy?3:2.65)*(.8+.2*smooth(0,.42,u))); s.alpha.value*=.78;
-    },!staff);
+    },!staff,fixed ? 'coil' : null);
     burst(p,{n:heavy?22:12,c:[c,b],speed:4,size:.075,life:.42,up:2,grav:-3});
     if(staff && i!==1) {
       const d=fwd(yaw);
@@ -2462,8 +2545,8 @@ const CombatFX = (() => {
       for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{socket(m,a);m.rotateZ(j*Math.PI+u*13);m.scale.x=m.scale.y=1.7;});
     } else if(heavy) {
       for(let j=0;j<2;j++) ribbon('coil',.45,j?b:violet,violet,(m,u,s)=>{
-        m.position.copy(p); m.rotation.set(0,yaw+u-.5,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
-      },true);
+        m.position.copy(p); m.rotation.set(0,yaw,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
+      },true,'coil');
     } else if(i===1) {
       for(let j=0;j<4;j++) ribbon('flame',.29,violet,'#e495ff',(m,u,s)=>{
         const a=yaw+j*1.3+u*3;
@@ -3008,10 +3091,24 @@ function stepCombat(dt) {
       m.position.copy(p).addScaledVector(d,u*15);m.position.y+=1.6;m.rotation.set(0,yaw,0,'YXZ');
       m.rotateX(Math.PI/2);m.translateZ(-1.6);m.scale.set(j===0?1.05:.75,1,3.2);m.translateY(-j*.025);m.renderOrder=7+j;
     },true);
-    else for(let j=0;j<3;j++) ribbon('beam',.46,ash,rim,(m,u)=>{
-      m.position.copy(p);m.position.y=1.18;m.rotation.set(0,yaw,j*Math.PI/3,'YXZ');
-      m.scale.set(2.4*(1-.55*u),1,length);
-    },true);
+    else {
+      // All release effects use the same frozen origin and strike frame.
+      CombatFX.kick(yaw,.105);
+      impactFrame(.055/COMBAT.impactFrame);
+      flashLight(p,'#e32840',22,.23,6);
+      for(let j=0;j<3;j++) ribbon('beam',.46,ash,rim,(m,u)=>{
+        m.position.copy(p);m.position.y=1.18;m.rotation.set(0,yaw,j*Math.PI/3,'YXZ');
+        m.scale.set(2.4*(1-.55*u),1,length);
+      },true,'oath');
+      ribbon('slash',.37,ash,rim,(m,u)=>{
+        m.position.copy(p);m.position.y=1.12;m.rotation.set(0,yaw,1.46,'YXZ');
+        m.scale.setScalar(2.2+u);
+      },true,'oath');
+      ribbon('ring',.44,ash,rim,(m,u)=>{
+        m.position.copy(p).addScaledVector(d,1.4);
+        m.rotation.y=yaw;m.scale.setScalar(4*(1-(1-u)**3));
+      },true,'oath');
+    }
     ribbon('beam',rift?.91:1.5,ash,rim,(m,u)=>{
       m.position.copy(p);m.rotation.y=yaw;m.scale.set(rift?.32:1.28,1,length*(rift?Math.min(1,u*.91/.31):1));
     },true);
@@ -3025,7 +3122,6 @@ function stepCombat(dt) {
           c.hits.add(x);
           if(rift){x.kb.x-=d.z*side*5;x.kb.z+=d.x*side*5;}
           G.shake=Math.max(G.shake,rift?.26:.74);
-          if(!rift) CombatFX.kick(yaw,.105);
         }
       }
       burst(p.clone().addScaledVector(d,to),{n:9,c:[ash,rim],up:3,speed:2,life:.65,grav:-1});
@@ -3475,7 +3571,26 @@ async function getUp() { const p = G.player, line = pick(['Akane drags you out b
 function toggleDebug() { const on = H.debug.classList.contains('hide'); show(H.debug, on); if (on) { drawDebug(); G.noPause = true; document.exitPointerLock?.(); } }
 function drawDebug() {
   const h = t => el('h4', '', t), ally = id => { const b = btn(`${ALLY_DATA[id].name} as ally: ${G.allies.some(a => a.id === id) ? 'on' : 'off'}`, async () => { if (G.allies.some(a => a.id === id)) { if (G.debugAlly) delete G.debugAlly[id]; dropAlly(id); } else { (G.debugAlly ||= {})[id] = 1; await toArena(); await addAlly(id); if (!G.fight && !G.enemies.some(e => e.awake)) { const st = step(); if (st?.type !== 'boss') startHunt(); } } drawDebug(); }); b.classList.toggle('on', G.allies.some(a => a.id === id)); return b; };
-  H.debug.replaceChildren(h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(usable()))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), ...Object.keys(NEW_CARDS).map(id => btn('Drop ' + SKILL_DATA[id].name, () => near('s:' + id))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card', () => { for (const k of usable()) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
+  const previewStrike = sword => {
+    const p = G.player;
+    if (G.mode !== 'play' || p.dead || p.act) return toast('Wait until idle in play mode');
+    if (curWeapon() !== 'katana') return toast('Use a Sword save for this test');
+    if (sword) startAct(p, meleeAct('katana', 2, 1), { melee: true });
+    else startAct(p, SKILL_DATA.blackened_oath, { skill: 'blackened_oath' });
+  };
+  const checkDuck = () => {
+    AudioSys.start();
+    for (const ms of [0, 65, 130, 195]) setTimeout(() => vacuumDuck(), ms);
+    setTimeout(() => {
+      const ok = Math.abs(AudioSys.vacuum.gain.value - 1) < .001;
+      toast(ok ? 'Repulse duck recovered to 100%' : 'Duck still active. Retry when idle.');
+    }, 800);
+  };
+  H.debug.replaceChildren(h('Combat tests'),
+    btn('Sword combo hit 3', () => previewStrike(true)),
+    btn('Blackened Oath', () => previewStrike(false)),
+    btn('Repulse duck overlap', checkDuck),
+    h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(usable()))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), ...Object.keys(NEW_CARDS).map(id => btn('Drop ' + SKILL_DATA[id].name, () => near('s:' + id))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card', () => { for (const k of usable()) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
 }
 const near = ref => { const f = fwd(G.player.yaw); dropLoot(v3(G.player.pos.x + f.x * 5, 0, G.player.pos.z + f.z * 5), ref); };
 async function toArena() { const c = arenaC(), p = G.player, r = G.D.arena.r; if (Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z) > r - 2) { p.place(c[0], c[1] + r - 4, Math.PI); CAM.yaw = 0; CAM.snap = true; } }

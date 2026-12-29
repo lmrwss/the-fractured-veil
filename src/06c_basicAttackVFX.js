@@ -49,9 +49,9 @@ const CombatFX = (() => {
     flame: () => strip((u,j)=>[(j-.5)*(1-u)+.13*Math.sin(10*u),u,0]),
     crack: () => strip((u,j,i)=>[.08*Math.sin(i*14)+(j-.5)*.045*(1-u),0,u],13)
   };
-  function ribbon(kind,life,core,rim,draw,teeth=false) {
+  function ribbon(kind,life,core,rim,draw,teeth=false,inkStyle=null) {
     if (!geos.has(kind)) geos.set(kind,shapes[kind]());
-    return lease(kind,()=>{
+    return lease(inkStyle ? inkStyle + ':' + kind : kind,()=>{
       const material=new THREE.ShaderMaterial({
         side: THREE.DoubleSide, transparent:true, depthWrite:false,
         uniforms:{core:{value:new THREE.Color()},rim:{value:new THREE.Color()},age:{value:0},alpha:{value:1},teeth:{value:0}},
@@ -69,6 +69,11 @@ const CombatFX = (() => {
           #include <colorspace_fragment>
         }`
       });
+      if (inkStyle) {
+        material.uniforms.grain={value:inkErosion};
+        material.uniforms.oath={value:inkStyle==='oath' ? 1 : 0};
+        material.fragmentShader=inkStrikeFragment;
+      }
       material.forceSinglePass=true;
       return new THREE.Mesh(geos.get(kind),material);
     },life,(m,u,e,dt)=>{
@@ -152,10 +157,11 @@ const CombatFX = (() => {
     }
     const c=staff?mint:'#8f2eff', b=staff?white:heavy?'#ffffff':'#f7f3ff';
     const life=staff?(heavy?.32:.24):(heavy?.34:.22), roll=(staff?[3,-46,85]:[32,-43,16])[i];
+    const fixed=heavy && !staff;
     ribbon('slash',life,b,c,(m,u,s)=>{
-      m.position.copy(p); m.rotation.set(0,yaw+(i===1?-1:1)*(u-.5)*1.2,roll*DEG,'YXZ');
+      m.position.copy(p); m.rotation.set(0,fixed ? yaw : yaw+(i===1?-1:1)*(u-.5)*1.2,roll*DEG,'YXZ');
       m.scale.setScalar((staff?3.15:heavy?3:2.65)*(.8+.2*smooth(0,.42,u))); s.alpha.value*=.78;
-    },!staff);
+    },!staff,fixed ? 'coil' : null);
     burst(p,{n:heavy?22:12,c:[c,b],speed:4,size:.075,life:.42,up:2,grav:-3});
     if(staff && i!==1) {
       const d=fwd(yaw);
@@ -168,8 +174,8 @@ const CombatFX = (() => {
       for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{socket(m,a);m.rotateZ(j*Math.PI+u*13);m.scale.x=m.scale.y=1.7;});
     } else if(heavy) {
       for(let j=0;j<2;j++) ribbon('coil',.45,j?b:violet,violet,(m,u,s)=>{
-        m.position.copy(p); m.rotation.set(0,yaw+u-.5,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
-      },true);
+        m.position.copy(p); m.rotation.set(0,yaw,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
+      },true,'coil');
     } else if(i===1) {
       for(let j=0;j<4;j++) ribbon('flame',.29,violet,'#e495ff',(m,u,s)=>{
         const a=yaw+j*1.3+u*3;

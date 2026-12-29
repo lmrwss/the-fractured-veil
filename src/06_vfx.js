@@ -159,3 +159,37 @@ function prewarm() {
   if (!KEEPERS.children.length) { for (const k in FX_SHADERS) { const geo = k === 'bolt' ? (() => { const g = FXG.quad.clone(); g.setAttribute('k', new THREE.Float32BufferAttribute([0, 0, 1, 1], 1)); return g; })() : FXG.quad; KEEPERS.add(new THREE.Mesh(geo, fxMat(k))); } for (const k in SPIKE_LOOK) KEEPERS.add(new THREE.InstancedMesh(FXG.spike, spikeMat(k), 1)); KEEPERS.add(new THREE.Mesh(FXG.quad, portalMat('#ffffff', '#ffb52e'))); KEEPERS.children.forEach(m => { m.frustumCulled = false; m.scale.setScalar(.001); }); scene.add(KEEPERS); }
   KEEPERS.visible = true; KEEPERS.position.copy(camera.position); drawFrame(); KEEPERS.visible = false;
 }
+
+// One repeating grain texture shared by the two heavy ink effects.
+const inkErosion = (() => {
+  const data = new Uint8Array(128 * 128);
+  let seed = 73;
+  for (let i = 0; i < data.length; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    data[i] = seed >>> 24;
+  }
+  const map = new THREE.DataTexture(data, 128, 128, THREE.RedFormat);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.minFilter = map.magFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+})();
+const inkStrikeFragment = `
+  varying vec2 st;
+  uniform sampler2D grain;
+  uniform vec3 core, rim;
+  uniform float age, alpha, oath;
+  void main() {
+    vec2 p = st * vec2(0.64, 0.095) - vec2(age * 0.11, 0.);
+    float n = texture2D(grain,p).r * .68 + texture2D(grain,p*3.5).r * .32;
+    float edge = abs(2.*st.y-1.) + (n-.5)*.36;
+    float cut = smoothstep(.36,1.,age) * 1.45 + .34*edge;
+    float coverage = smoothstep(cut,cut+.08,n+.29);
+    if (edge>1. || coverage<.015) discard;
+    vec3 border = mix(vec3(.005,.004,.008),vec3(1.,.47,.32),oath);
+    vec3 band = mix(core,rim,step(.39,edge));
+    band = mix(band,border,step(.81,edge));
+    gl_FragColor = vec4(band,coverage*alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }`;

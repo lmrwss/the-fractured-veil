@@ -24,14 +24,53 @@
     spinPop: [hum(235,54,.24,.52),air(2400,160,.18,.45)]
   });
 }
-function vacuumDuck(speed) {
-  const x = AudioSys.ctx;
-  if (!x) return;
-  for (const bus of [AudioSys.fx, AudioSys.mus, AudioSys.rain]) {
-    const g = bus.gain, t = x.currentTime, base = g.value;
-    g.setValueAtTime(base,t);
-    g.linearRampToValueAtTime(base * .05,t+.07/speed);
-    g.setValueAtTime(base * .05,t+.29/speed);
-    g.linearRampToValueAtTime(base,t+.34/speed);
-  }
+// Automate only unity-gain stages. Rain, mute and music retain their own curves.
+function duckStage(bus, depth, attack, hold, end) {
+  const g = bus.gain, t = bus.context.currentTime;
+  if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t);
+  else { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }
+  g.linearRampToValueAtTime(depth, t + attack);
+  g.linearRampToValueAtTime(depth, t + hold);
+  g.linearRampToValueAtTime(1, t + end);
 }
+function vacuumDuck(speed = 1) {
+  if (AudioSys.vacuum) duckStage(AudioSys.vacuum, .05, .07/speed, .29/speed, .34/speed);
+}
+
+const impactSamples = (() => {
+  const cues = {
+    coil3: [['coil-edge', .74, 0], ['coil-weight', .83, .045]],
+    oathRise: [['oath-draw', .48, 0], ['oath-tension', .42, 0]],
+    blackened_oath: [['oath-impact', .92, 0], ['oath-beam', .74, .016]]
+  };
+  const buffers = new Map();
+  return {
+    load(audio) {
+      for (const [name] of Object.values(cues).flat()) {
+        const path = './assets/sfx/' + name + '.mp3';
+        fetch(path).then(r => {
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          return r.arrayBuffer();
+        }).then(bytes => audio.ctx.decodeAudioData(bytes))
+          .then(buffer => buffers.set(name, buffer))
+          .catch(err => console.warn('Using synthesized fallback for ' + path, err));
+      }
+    },
+    play(audio, id, vol) {
+      const layers = cues[id];
+      if (!layers) return false;
+      const rise = id === 'oathRise', heavy = id === 'blackened_oath';
+      duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
+      if (!layers.every(([name]) => buffers.has(name))) return false;
+      const t = audio.ctx.currentTime + .002;
+      for (const [name, level, delay] of layers) {
+        const src = audio.ctx.createBufferSource(), gain = audio.ctx.createGain();
+        src.buffer = buffers.get(name);
+        gain.gain.value = level * vol;
+        src.connect(gain).connect(audio.fx);
+        src.start(t + delay);
+      }
+      return true;
+    }
+  };
+})();
