@@ -81,7 +81,7 @@ Shift dodges and sprints while held. Ctrl sprints too: a tap lasts until you sto
 
 ## Publishing
 
-- **Blocked on 2026-12-29:** Vercel refuses new deployments because the commit author (`lmrwss` on GitHub) is not linked to the Vercel account that owns the project. Link that GitHub account in the Vercel account settings, then run `vercel deploy --prod`. Until then the public page shows an older build.
+- The site is live at https://the-fractured-veil.vercel.app. Publish with `vercel deploy --prod`. Vercel only accepts commits whose GitHub author is linked to the Vercel account that owns the project.
 - The site is static: Vercel serves the folder as it is, minus `.vercelignore`. Run the build first.
 - Vercel's free plan accepts at most 100 MB per command-line upload. `assets/` is about 91 MB, so check its size before adding models.
 - Textures inside the `.vrm` files are WebP and the skies are run-length encoded, both at full size. That took the models and skies from 174 MB (218 MB with duplicate files) to 49 MB.
