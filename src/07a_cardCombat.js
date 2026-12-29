@@ -44,17 +44,18 @@
         });
   }
   function vortex(a,c,life,target) {
+    const contact=target?.chest();
     const track=(m,u,e)=>{
       if(!target && a.act!==c) {e.dead=true;return;}
       a.ch.bones.hR.getWorldPosition(m.position);
-      if(target) target.chest(m.position);
+      if(target) m.position.copy(contact);
       else { m.position.x+=Math.sin(a.yaw)*.24; m.position.z+=Math.cos(a.yaw)*.24; }
       m.rotation.set(1.2,u*16,.45);
     };
     const list=[sphere(null,.48,life,'#32cbe8',track)];
     for(let j=0;j<3;j++) list.push(ribbon('ring',life,'#ecfff9','#32cbe8',(m,u,s,e)=>{
       track(m,u,e);m.rotateX(j*1.04);m.rotateZ(u*8);m.scale.set(.52,1,.43);
-    }));
+    },false,'spin'));
     return list;
   }
   ACTION_OPS.primeCard=(a,o,c)=>{
@@ -79,19 +80,30 @@
   };
   function storm(a,c) {
     const obj=new THREE.Object3D();
+    flashLight(a.pos,fire,5,.23,6);
     lease('petals',()=>{
       const g=new THREE.OctahedronGeometry(1);
       const mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,
-        vertexShader:`varying float edge;
-        void main(){edge=abs(position.x);gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-        fragmentShader:`varying float edge;
-        void main(){gl_FragColor=vec4(mix(vec3(.009,.008,.011),vec3(.72,.042,.06),step(.59,edge)),1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
+        uniforms:{grain:{value:inkErosion},age:{value:0}},
+        vertexShader:`varying vec2 st;
+        void main(){
+          st=position.zx*.5+.5;
+          gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+        }`,
+        fragmentShader:`varying vec2 st; uniform sampler2D grain; uniform float age;
+        void main(){
+          float n=texture2D(grain,st*.24+vec2(age*.2,0.)).r;
+          if(n+.08<smoothstep(.85,1.,age)*1.1) discard;
+          float edge=abs(st.y-.5)*2.+abs(st.x-.5)*1.3;
+          vec3 band=mix(vec3(.009,.008,.011),vec3(.22,.012,.022),step(.52,edge));
+          gl_FragColor=vec4(mix(band,vec3(.72,.042,.06),step(.74,edge)),1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
         }`});
       const m=new THREE.InstancedMesh(g,mat,240);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);return m;
     },3,(m,u,e)=>{
       if(a.dead){e.dead=true;return;}
+      m.material.uniforms.age.value=u;
       m.position.copy(a.pos);
       const envelope=Math.min(1,u*13,(1-u)*12);
       for(let i=0;i<240;i++){
@@ -105,6 +117,7 @@
     for(let i=1;i<=12;i++) later(i*.25,()=>{
       if(a.dead)return;
       // Each third wave may use the ordinary chain resolver once, regardless of enemy count.
+      if(i%3===0) inkWave('bloom',a.chest(),a.yaw,7,.45,ash,fire,i%2 ? .15 : -.15);
       const wave={...c,chained:i%3!==0,hits:new Set()};
       if(strike(a,{shape:'circle',r:7,m:.36,poise:8,kb:.35,fx:'cut'},wave,a.pos,a.yaw)) sfx('petalTick',a.pos);
     });
@@ -116,14 +129,16 @@
       m.rotation.y=j*2.1+u*8;
       m.scale.set(size*(j===2?.52:1),size*(1.68+.42*Math.sin(32*u+j)),1);
       s.alpha.value=1-smooth(.88,1,u);
-    });
+    },false,'pyre');
   }
   function pyre(a,c) {
     const t=aimOf(a,c) || aim(a,14), p=t?t.pos.clone():a.pos.clone().addScaledVector(fwd(a.yaw),6);
     p.y=.02;
+    flashLight(p,'#ff5a28',9,.42,6);
+    inkWave('pyre',p,a.yaw,3.1,.38,ash,'#ffa82e');
     flame(p,1.75,3.5);
     for(let j=0;j<6;j++) flame(p.clone().addScaledVector(fwd(j*TAU/6),1.7),.85,3.5);
-    ribbon('patch',3.5,ash,fire,(m,u,s)=>{m.position.copy(p);m.scale.setScalar(3);s.alpha.value=.68*(1-smooth(.9,1,u));});
+    ribbon('patch',3.5,ash,fire,(m,u,s)=>{m.position.copy(p);m.scale.setScalar(3);s.alpha.value=.68*(1-smooth(.9,1,u));},false,'pyre');
     const burning=new Set();
     function tick(i) {
       if(a.dead)return;
@@ -141,10 +156,11 @@
   function cleave(a,c,rift) {
     const p=a.pos.clone(), yaw=a.yaw, d=fwd(yaw), length=rift?15:18, rim=rift?'#8f2eff':'#b8252e';
     p.y=.02;
+    if(rift) flashLight(p,rim,6,.2,5);
     if(rift) for(let j=0;j<2;j++) ribbon('beam',.31,j===0?'#f6f0ff':ash,j===0?'#f6f0ff':rim,(m,u)=>{
       m.position.copy(p).addScaledVector(d,u*15);m.position.y+=1.6;m.rotation.set(0,yaw,0,'YXZ');
       m.rotateX(Math.PI/2);m.translateZ(-1.6);m.scale.set(j===0?1.05:.75,1,3.2);m.translateY(-j*.025);m.renderOrder=7+j;
-    },true);
+    },true,'rift');
     else {
       // All release effects use the same frozen origin and strike frame.
       CombatFX.kick(yaw,.105);
@@ -165,7 +181,7 @@
     }
     ribbon('beam',rift?.91:1.5,ash,rim,(m,u)=>{
       m.position.copy(p);m.rotation.y=yaw;m.scale.set(rift?.32:1.28,1,length*(rift?Math.min(1,u*.91/.31):1));
-    },true);
+    },true,rift ? 'rift' : null);
     const hit=(from,to)=>{
       if(a.dead)return;
       for(const x of foesOf(a)){
@@ -186,13 +202,14 @@
   function repulse(a,c) {
     const p=a.pos.clone();p.y=.02;
     for(const q of G.proj) if(q.foe && dist2D(q.m.position,p)<=10) q.t=0;
-    sphere(p,10,.48,bone);ring(p,10,bone,slate,.51);
+    flashLight(p,bone,11,.22,9);
+    sphere(p,10,.48,bone);ring(p,10,bone,slate,.51,false,0,'pulse');
     ribbon('ring',1.2,ash,slate,(m,u,s)=>{
       m.position.copy(p);m.scale.setScalar(7.5*smooth(0,.25,u));s.alpha.value*=.68;
-    },true);
+    },true,'pulse');
     for(let j=0;j<18;j++) ribbon('crack',1.2,ash,slate,m=>{
       m.position.copy(p);m.rotation.y=j*2.4;m.scale.set(2,1,5+j%6);
-    });
+    },false,'pulse');
     burst(p,{n:65,c:[bone,slate,'#423e39'],speed:14,up:6,grav:-17,size:.24,life:.87});
     for(const x of foesOf(a)) if(dist2D(x.pos,p)<=10)
       hurt(x,a,{act:c,m:2.4,poise:x.def.tier>=2?110:55,kb:31,from:p,fx:'blunt'});
@@ -206,19 +223,23 @@
       if(z>=0 && z<=20 && Math.abs(dx*d.z-dz*d.x)<1.25+z*.29)
         hurt(x,a,{act:c,m:closing?10:6.5,poise:110,kb:42,fx:'blunt',from:p});
     }
+    CombatFX.kick(yaw,.115);
+    flashLight(a.pos,bone,14,.18,7);
     impactFrame(.15/COMBAT.impactFrame);G.shake=Math.max(G.shake,.92);
     for(let i=1;i<=10;i++){
       const center=p.clone().addScaledVector(d,i*2);
       ribbon('ring',.65,bone,slate,(m,u,s)=>{
         m.position.copy(center);m.rotation.set(Math.PI/2,yaw,0,'YXZ');
         const t=clamp((u-i*.032)*2);m.scale.setScalar((1+i*.59)*t);s.alpha.value*=1-t*.54;
-      });
+      },false,'part');
       for(const sign of [-1,1]) burst(center,{n:7,c:[bone,slate],dir:v3(d.z*sign,.08,-d.x*sign),speed:12,life:.52,size:.14});
     }
   }
   function drive(a,c) {
     const x=c.target;
     if(!x || x.dead || dist2D(x.pos,a.pos)>2.7)return;
+    flashLight(x.pos,'#32cbe8',6,.26,4);
+    inkWave('spin',x.chest(),a.yaw,1.45,.32,'#ecfff9','#32cbe8',Math.PI/2);
     vortex(a,c,.35,x);dust(x.pos,1.35);
     function spin(last) {
       if(a.dead || x.dead || dist2D(x.pos,a.pos)>3.3)return;
@@ -227,7 +248,7 @@
         endAct(x,true);x.st=Math.max(x.st,.1);x.kb.set(0,0,0);
       }
       burst(x.chest(),{n:8,c:['#32cbe8','#ecfff9'],speed:6,life:.24});
-      if(last){sfx('spinPop',x.pos);ring(x.pos,2,bone,'#32cbe8');}
+      if(last){sfx('spinPop',x.pos);ring(x.pos,2,bone,'#32cbe8',.35,false,0,'spin');}
     }
     spin(false);for(let i=1;i<=7;i++)later(i*.05,()=>spin(i===7));
   }

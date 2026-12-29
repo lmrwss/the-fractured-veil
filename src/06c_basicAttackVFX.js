@@ -83,13 +83,13 @@ const CombatFX = (() => {
       draw(m,u,s,e,dt);
     });
   }
-  function ring(p,r,c,b,life=.35,vertical=false,yaw=0) {
+  function ring(p,r,c,b,life=.35,vertical=false,yaw=0,style=null) {
     const pos=p.clone();
     return ribbon('ring',life,c,b,(m,u)=>{
       m.position.copy(pos); if (!vertical) m.position.y=.025;
       m.rotation.set(vertical?Math.PI/2:0,yaw,0,'YXZ');
       m.scale.setScalar(r*(1-(1-u)**3));
-    });
+    },false,style);
   }
   function forks(p,yaw,n,r,life,back=false,pull=false,c=red) {
     const pos=p.clone();
@@ -100,7 +100,7 @@ const CombatFX = (() => {
         m.position.copy(pos); m.rotation.set(tilt,a,i+u*3,'YXZ');
         if(j) { m.translateZ(.45*l); m.rotateY(.64); }
         m.scale.set(j ? .56 : 1,1,l*(j ? .36 : 1)); s.alpha.value*=.84;
-      });
+      },false,c===red ? 'surge' : 'cut');
     }
   }
   function socket(m,a,side,arm) {
@@ -125,7 +125,7 @@ const CombatFX = (() => {
     const list=[];
     function add(kind,c,b,draw) {
       const e=ribbon(kind,life,c,b,(m,u,s,e,dt)=>{
-        if(a.dead || curWeapon()!==w) { e.dead=true; return; }
+        if(a.dead || (curWeapon()!==w && a.act?.previewWeapon!==w)) { e.dead=true; return; }
         draw(m,u,s,e,dt); s.alpha.value*=.76+.17*Math.sin(22*u);
       });
       e.heavy=i===2; list.push(e);
@@ -153,25 +153,43 @@ const CombatFX = (() => {
     if(w==='wraps'){
       a.ch.bones[i===1?'hL':'hR'].getWorldPosition(p);
       forks(p,yaw,4,1.4,heavy?.3:.18,true);
+      flashLight(p,red,heavy ? 6 : 3,.13,3);
+      const d=fwd(yaw);
+      for(let j=0;j<3;j++) ribbon('ring',heavy ? .3 : .18,ink,red,(m,u,s)=>{
+        const t=clamp(u*1.35-j*.15);
+        m.position.copy(p).addScaledVector(d,1.5*t);
+        m.rotation.set(Math.PI/2,yaw,0,'YXZ');
+        m.scale.setScalar((heavy ? 1.1 : .62)*t);
+        s.alpha.value*=.84;
+      },false,'surge');
       return;
     }
     const c=staff?mint:'#8f2eff', b=staff?white:heavy?'#ffffff':'#f7f3ff';
     const life=staff?(heavy?.32:.24):(heavy?.34:.22), roll=(staff?[3,-46,85]:[32,-43,16])[i];
-    const fixed=heavy && !staff;
+    const style=staff ? 'gale' : heavy ? 'coil' : 'cut';
+    if(staff) flashLight(a.pos,mint,heavy ? 6 : 3,.2,4);
     ribbon('slash',life,b,c,(m,u,s)=>{
-      m.position.copy(p); m.rotation.set(0,fixed ? yaw : yaw+(i===1?-1:1)*(u-.5)*1.2,roll*DEG,'YXZ');
+      m.position.copy(p); m.rotation.set(0,yaw,roll*DEG,'YXZ');
       m.scale.setScalar((staff?3.15:heavy?3:2.65)*(.8+.2*smooth(0,.42,u))); s.alpha.value*=.78;
-    },!staff,fixed ? 'coil' : null);
+    },!staff,style);
     burst(p,{n:heavy?22:12,c:[c,b],speed:4,size:.075,life:.42,up:2,grav:-3});
     if(staff && i!==1) {
       const d=fwd(yaw);
       ribbon('wave',heavy?.34:.24,b,c,(m,u,s)=>{
         m.position.copy(p).addScaledVector(d,u*(heavy?7:4.5)); m.rotation.set(0,yaw,heavy?.85:0,'YXZ');
         m.scale.setScalar(1.65); s.alpha.value*=.71;
-      });
-      if(heavy) dust(a.pos,2);
+      },false,'gale');
+      if(heavy) {
+        dust(a.pos,2);
+        ring(a.pos,3,mint,white,.32,false,yaw,'gale');
+      }
     } else if(staff) {
-      for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{socket(m,a);m.rotateZ(j*Math.PI+u*13);m.scale.x=m.scale.y=1.7;});
+      const start=a.ch.tip(false,v3()), finish=a.ch.tip(true,v3());
+      const along=finish.sub(start), len=along.length();
+      const rotation=new THREE.Quaternion().setFromUnitVectors(axis,along.normalize());
+      for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{
+        m.position.copy(start);m.quaternion.copy(rotation);m.rotateZ(j*Math.PI+u*13);m.scale.set(1.7,1.7,len);
+      },false,'gale');
     } else if(heavy) {
       for(let j=0;j<2;j++) ribbon('coil',.45,j?b:violet,violet,(m,u,s)=>{
         m.position.copy(p); m.rotation.set(0,yaw,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
@@ -194,9 +212,9 @@ const CombatFX = (() => {
     G.attackKick={x:Math.sin(yaw)*strength,z:Math.cos(yaw)*strength,t:.13};
   }
   function punch(p,yaw,i) {
-    kick(yaw,i===2?.07:.028);
+    if(i===2) kick(yaw,.07);
     const heavy=i===2;
-    ring(p,heavy?2:1.2,ink,red,heavy?.3:.18,true,yaw);
+    ring(p,heavy?2:1.2,ink,red,heavy?.3:.18,true,yaw,'surge');
     burst(p,{n:heavy?32:13,c:[red,'#ffbeb1'],speed:7,life:.28,size:.07});
     if(heavy){forks(p,yaw,8,3.5,.3);dust(p,2.1);}
   }

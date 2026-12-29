@@ -254,10 +254,34 @@ function drawDebug() {
       toast(ok ? 'Repulse duck recovered to 100%' : 'Duck still active. Retry when idle.');
     }, 800);
   };
+  // Preview real combat timelines without changing the saved weapon or slots.
+  const preview = (w, steps, id) => {
+    const p = G.player;
+    if (G.mode !== 'play' || p.dead || p.act) return toast('Wait until idle in play mode');
+    const target = aim(p, 14);
+    if (id === 'spiral_drive' && !nearest(p, foesOf(p), 12)) return toast('Move within 12 m of an enemy');
+    if (target) p.yaw = faceTo(p, target.pos);
+    const play = i => {
+      const def = id ? SKILL_DATA[id] : meleeAct(w, steps[i], 1);
+      if (i) p.act.previewWeapon = null; // Keep the preview prop mounted between hits.
+      const act = startAct(p, def, { skill: id, melee: !id, target, previewWeapon: w });
+      if (!i && w !== curWeapon()) p.ch.setWeapon(WEAPON_DATA[w].mesh);
+      if (!id && i + 1 < steps.length) later(def.next, () => {
+        if (p.act === act && !p.dead) play(i + 1);
+      });
+    };
+    play(0);
+  };
+  const previewCards = ['ink_blossom', 'rift_draw', 'absolute_repulse', 'pyre_of_ash', 'parting_blow', 'spiral_drive'];
   H.debug.replaceChildren(h('Combat tests'),
     btn('Sword combo hit 3', () => previewStrike(true)),
     btn('Blackened Oath', () => previewStrike(false)),
     btn('Repulse duck overlap', checkDuck),
+    btn('Sword hits 1-2', () => preview('katana', [0, 1])),
+    btn('Staff combo', () => preview('staff', [0, 1, 2])),
+    btn('Gauntlets combo', () => preview('wraps', [0, 1, 2])),
+    ...previewCards.map(id => btn('Test ' + SKILL_DATA[id].name, () =>
+      preview(Object.keys(WEAPON_DATA).find(w => WEAPON_DATA[w].type === SKILL_DATA[id].type), null, id))),
     h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(usable()))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), ...Object.keys(NEW_CARDS).map(id => btn('Drop ' + SKILL_DATA[id].name, () => near('s:' + id))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card', () => { for (const k of usable()) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
 }
 const near = ref => { const f = fwd(G.player.yaw); dropLoot(v3(G.player.pos.x + f.x * 5, 0, G.player.pos.z + f.z * 5), ref); };

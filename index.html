@@ -2137,7 +2137,7 @@ function prewarm() {
   KEEPERS.visible = true; KEEPERS.position.copy(camera.position); drawFrame(); KEEPERS.visible = false;
 }
 
-// One repeating grain texture shared by the two heavy ink effects.
+// Shared grain texture for pooled ink strikes and skill bursts.
 const inkErosion = (() => {
   const data = new Uint8Array(128 * 128);
   let seed = 73;
@@ -2170,6 +2170,18 @@ const inkStrikeFragment = `
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
+
+// Snapshot the release point once. Subsequent waves can follow a moving area
+// without rotating or dragging any previously released wave.
+function inkWave(style, origin, yaw, radius, life, core, rim, tilt=0) {
+  const center=origin.clone();
+  return CombatFX.ribbon('ring',life,core,rim,(m,u,s)=>{
+    m.position.copy(center);
+    m.rotation.set(tilt,yaw,0,'YXZ');
+    m.scale.setScalar(radius*(.14+.86*(1-(1-u)**3)));
+    s.alpha.value*=.82;
+  },false,style);
+}
 
 /* =====================================================================================
    14b. CUT-PAPER ART for the interface, the dialogue portraits and the cards that lie in the
@@ -2337,10 +2349,29 @@ const impactSamples = (() => {
     oathRise: [['oath-draw', .48, 0], ['oath-tension', .42, 0]],
     blackened_oath: [['oath-impact', .92, 0], ['oath-beam', .74, .016]]
   };
+  // Layer tuple: sample, gain, delay, playback rate, signed cutoff (+lowpass, -highpass).
+  const edge='coil-edge', weight='coil-weight', draw='oath-draw', tension='oath-tension';
+  const beam='oath-beam', impact='oath-impact';
+  const variants = {
+    coil1: [[edge,.52,0,1.32,-1100],[weight,.32,.039,1.45,780]],
+    coil2: [[edge,.59,0,1.14,-730],[draw,.24,.01,1.65,-1450]],
+    gale1: [[draw,.42,0,1.54,-680],[edge,.28,.04,1.23,4400]],
+    gale2: [[edge,.32,0,1.65,-2200],[tension,.28,0,2.1,-175]],
+    gale3: [[beam,.45,0,1.62,-510],[weight,.61,.046,.93,500]],
+    surge1: [[weight,.64,.035,1.66,820],[edge,.24,0,2,-2600]],
+    surge2: [[impact,.42,.04,1.85,1400],[edge,.29,0,1.51,-1700]],
+    surge3: [[impact,.8,.042,1.08,1800],[beam,.36,.05,1.87,-1250]],
+    ink_blossom: [[beam,.32,0,.66,-420],[edge,.4,0,1.45],[edge,.22,.24,1.81]],
+    rift_draw: [[edge,.62,0,1.63,-1250],[tension,.52,0,.77,720]],
+    absolute_repulse: [[impact,.85,0,.81],[beam,.48,.02,1.22,950]],
+    pyre_of_ash: [[beam,.6,0,.73,1750],[draw,.42,.03,.81,-950]],
+    parting_blow: [[edge,.56,0,1.83],[impact,.93,.018,.72],[beam,.45,.04,.82,630]],
+    spiral_drive: [[draw,.54,0,1.1,-570],[beam,.37,0,1.85,-900]]
+  };
   const buffers = new Map();
   return {
     load(audio) {
-      for (const [name] of Object.values(cues).flat()) {
+      for (const name of new Set(Object.values({...cues,...variants}).flat().map(layer => layer[0]))) {
         const path = './assets/sfx/' + name + '.mp3';
         fetch(path).then(r => {
           if (!r.ok) throw Error('HTTP ' + r.status);
@@ -2351,17 +2382,27 @@ const impactSamples = (() => {
       }
     },
     play(audio, id, vol) {
-      const layers = cues[id];
+      const layers = cues[id] || variants[id];
       if (!layers) return false;
       const rise = id === 'oathRise', heavy = id === 'blackened_oath';
-      duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
+      if (variants[id]) {
+        if (id === 'parting_blow' || id === 'absolute_repulse' || id === 'surge3' || id === 'gale3')
+          duckStage(audio.bed, .48, .015, .08, .3);
+      } else duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
       if (!layers.every(([name]) => buffers.has(name))) return false;
       const t = audio.ctx.currentTime + .002;
-      for (const [name, level, delay] of layers) {
+      for (const [name, level, delay, rate = 1, cutoff] of layers) {
         const src = audio.ctx.createBufferSource(), gain = audio.ctx.createGain();
         src.buffer = buffers.get(name);
         gain.gain.value = level * vol;
-        src.connect(gain).connect(audio.fx);
+        src.playbackRate.value = rate;
+        if (cutoff) {
+          const filter = audio.ctx.createBiquadFilter();
+          filter.type = cutoff < 0 ? 'highpass' : 'lowpass';
+          filter.frequency.value = Math.abs(cutoff);
+          src.connect(filter).connect(gain);
+        } else src.connect(gain);
+        gain.connect(audio.fx);
         src.start(t + delay);
       }
       return true;
@@ -2454,13 +2495,13 @@ const CombatFX = (() => {
       draw(m,u,s,e,dt);
     });
   }
-  function ring(p,r,c,b,life=.35,vertical=false,yaw=0) {
+  function ring(p,r,c,b,life=.35,vertical=false,yaw=0,style=null) {
     const pos=p.clone();
     return ribbon('ring',life,c,b,(m,u)=>{
       m.position.copy(pos); if (!vertical) m.position.y=.025;
       m.rotation.set(vertical?Math.PI/2:0,yaw,0,'YXZ');
       m.scale.setScalar(r*(1-(1-u)**3));
-    });
+    },false,style);
   }
   function forks(p,yaw,n,r,life,back=false,pull=false,c=red) {
     const pos=p.clone();
@@ -2471,7 +2512,7 @@ const CombatFX = (() => {
         m.position.copy(pos); m.rotation.set(tilt,a,i+u*3,'YXZ');
         if(j) { m.translateZ(.45*l); m.rotateY(.64); }
         m.scale.set(j ? .56 : 1,1,l*(j ? .36 : 1)); s.alpha.value*=.84;
-      });
+      },false,c===red ? 'surge' : 'cut');
     }
   }
   function socket(m,a,side,arm) {
@@ -2496,7 +2537,7 @@ const CombatFX = (() => {
     const list=[];
     function add(kind,c,b,draw) {
       const e=ribbon(kind,life,c,b,(m,u,s,e,dt)=>{
-        if(a.dead || curWeapon()!==w) { e.dead=true; return; }
+        if(a.dead || (curWeapon()!==w && a.act?.previewWeapon!==w)) { e.dead=true; return; }
         draw(m,u,s,e,dt); s.alpha.value*=.76+.17*Math.sin(22*u);
       });
       e.heavy=i===2; list.push(e);
@@ -2524,25 +2565,43 @@ const CombatFX = (() => {
     if(w==='wraps'){
       a.ch.bones[i===1?'hL':'hR'].getWorldPosition(p);
       forks(p,yaw,4,1.4,heavy?.3:.18,true);
+      flashLight(p,red,heavy ? 6 : 3,.13,3);
+      const d=fwd(yaw);
+      for(let j=0;j<3;j++) ribbon('ring',heavy ? .3 : .18,ink,red,(m,u,s)=>{
+        const t=clamp(u*1.35-j*.15);
+        m.position.copy(p).addScaledVector(d,1.5*t);
+        m.rotation.set(Math.PI/2,yaw,0,'YXZ');
+        m.scale.setScalar((heavy ? 1.1 : .62)*t);
+        s.alpha.value*=.84;
+      },false,'surge');
       return;
     }
     const c=staff?mint:'#8f2eff', b=staff?white:heavy?'#ffffff':'#f7f3ff';
     const life=staff?(heavy?.32:.24):(heavy?.34:.22), roll=(staff?[3,-46,85]:[32,-43,16])[i];
-    const fixed=heavy && !staff;
+    const style=staff ? 'gale' : heavy ? 'coil' : 'cut';
+    if(staff) flashLight(a.pos,mint,heavy ? 6 : 3,.2,4);
     ribbon('slash',life,b,c,(m,u,s)=>{
-      m.position.copy(p); m.rotation.set(0,fixed ? yaw : yaw+(i===1?-1:1)*(u-.5)*1.2,roll*DEG,'YXZ');
+      m.position.copy(p); m.rotation.set(0,yaw,roll*DEG,'YXZ');
       m.scale.setScalar((staff?3.15:heavy?3:2.65)*(.8+.2*smooth(0,.42,u))); s.alpha.value*=.78;
-    },!staff,fixed ? 'coil' : null);
+    },!staff,style);
     burst(p,{n:heavy?22:12,c:[c,b],speed:4,size:.075,life:.42,up:2,grav:-3});
     if(staff && i!==1) {
       const d=fwd(yaw);
       ribbon('wave',heavy?.34:.24,b,c,(m,u,s)=>{
         m.position.copy(p).addScaledVector(d,u*(heavy?7:4.5)); m.rotation.set(0,yaw,heavy?.85:0,'YXZ');
         m.scale.setScalar(1.65); s.alpha.value*=.71;
-      });
-      if(heavy) dust(a.pos,2);
+      },false,'gale');
+      if(heavy) {
+        dust(a.pos,2);
+        ring(a.pos,3,mint,white,.32,false,yaw,'gale');
+      }
     } else if(staff) {
-      for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{socket(m,a);m.rotateZ(j*Math.PI+u*13);m.scale.x=m.scale.y=1.7;});
+      const start=a.ch.tip(false,v3()), finish=a.ch.tip(true,v3());
+      const along=finish.sub(start), len=along.length();
+      const rotation=new THREE.Quaternion().setFromUnitVectors(axis,along.normalize());
+      for(let j=0;j<2;j++) ribbon('helix',.32,b,c,(m,u)=>{
+        m.position.copy(start);m.quaternion.copy(rotation);m.rotateZ(j*Math.PI+u*13);m.scale.set(1.7,1.7,len);
+      },false,'gale');
     } else if(heavy) {
       for(let j=0;j<2;j++) ribbon('coil',.45,j?b:violet,violet,(m,u,s)=>{
         m.position.copy(p); m.rotation.set(0,yaw,.26,'YXZ'); m.scale.setScalar(j?1:1.065); s.alpha.value*=j?.95:.6;
@@ -2565,9 +2624,9 @@ const CombatFX = (() => {
     G.attackKick={x:Math.sin(yaw)*strength,z:Math.cos(yaw)*strength,t:.13};
   }
   function punch(p,yaw,i) {
-    kick(yaw,i===2?.07:.028);
+    if(i===2) kick(yaw,.07);
     const heavy=i===2;
-    ring(p,heavy?2:1.2,ink,red,heavy?.3:.18,true,yaw);
+    ring(p,heavy?2:1.2,ink,red,heavy?.3:.18,true,yaw,'surge');
     burst(p,{n:heavy?32:13,c:[red,'#ffbeb1'],speed:7,life:.28,size:.07});
     if(heavy){forks(p,yaw,8,3.5,.3);dust(p,2.1);}
   }
@@ -2627,7 +2686,9 @@ function startAct(a, def, o = {}) {
   endAct(a); const ev = []; for (const r of def.timeline) for (let i = 0; i < (r.reps || 1); i++) ev.push({ t: r.t + i * (r.every || 0), r, i }); ev.sort((x, y) => x.t - y.t);
   a.act = { def, ev, k: 0, t: 0, speed: 1, mul: 1, hits: new Set(), fx: [], mark: null, chained: false, ...o }; if (def.clip) a.ch.play(def.clip, a.act.speed); return a.act;
 }
-function endAct(a, broken) { const c = a.act; if (!c) return; a.act = null; a.stance = null; if (broken) { for (const e of c.fx) e.dead = true; a.float = null; a.lunge = null; } if (a.ch.clipName === c.def.clip) a.ch.stop(); }
+function endAct(a, broken) { const c = a.act; if (!c) return;
+  if (c.previewWeapon && c.previewWeapon !== curWeapon()) a.ch.setWeapon(WEAPON_DATA[curWeapon()].mesh);
+  a.act = null; a.stance = null; if (broken) { for (const e of c.fx) e.dead = true; a.float = null; a.lunge = null; } if (a.ch.clipName === c.def.clip) a.ch.stop(); }
 function runAct(a, dt) {
   const c = a.act; c.t += dt * c.speed; while (a.act === c && c.k < c.ev.length && c.ev[c.k].t <= c.t) { const e = c.ev[c.k++]; ACTION_OPS[e.r.op](a, e.r, c, e.i); }
   if (a.act !== c) return; if (!c.glint && a.side === 'e' && PERK.trueSight && c.def.impact < 9 && c.t >= c.def.impact - PERK.trueSight) { c.glint = true; starFx(a.head(), 2.2, '#ff2038', .24); sfx('glint', a.pos); }
@@ -2703,8 +2764,8 @@ const ACTION_OPS = {
   darkSun(a, o, c) {
     const t = aimOf(a, c) || G.player, m = FX.mesh(FXG.ball, 'orb', { uC1: a.def.blood[0], uC2: a.def.blood[1], uHole: 1 }), mark = { x: t.pos.x, z: t.pos.z, yaw: 0 }, top = v3(); let locked = false; popText(a.head(), c.def.name, 'txt');
     const tele = teleFx(mark, { shape: 'circle', r: o.r, dur: o.charge + .2 }, true, TELE_C.foe); c.sun = true;
-    FX.add(m, o.charge + .2, (k, e) => {
-      if (a.dead) { e.dead = tele.dead = true; return; } const g = clamp(e.t / o.charge); if (g < .72) { mark.x = damp(mark.x, t.pos.x, 2.2, 1 / 60); mark.z = damp(mark.z, t.pos.z, 2.2, 1 / 60); tele.obj.position.set(mark.x, .04, mark.z); } else if (!locked) { locked = true; sfx('glint', mark); }
+    FX.add(m, o.charge + .2, (k, e, dt) => {
+      if (a.dead) { e.dead = tele.dead = true; return; } const g = clamp(e.t / o.charge); if (g < .72) { mark.x = damp(mark.x, t.pos.x, 2.2, dt); mark.z = damp(mark.z, t.pos.z, 2.2, dt); tele.obj.position.set(mark.x, .04, mark.z); } else if (!locked) { locked = true; sfx('glint', mark); }
       top.copy(a.pos).setY(a.pos.y + 4.2); const f = clamp((e.t - o.charge) / .2); m.position.lerpVectors(top, v3(mark.x, .5, mark.z), f * f); m.scale.setScalar(.2 + 2.2 * smooth(0, 1, g)); if (Math.random() < .6) { const y = rand(TAU); burst(v3(top.x + Math.cos(y) * 3, top.y + rand(-1, 1), top.z + Math.sin(y) * 3), { n: 1, c: a.def.blood, speed: 1, size: .2, life: .5, up: 0, grav: 0, dir: v3(-Math.cos(y), 0, -Math.sin(y)), spread: .1 }); }
     }, { foe: true, end: () => {
       if (a.dead || G.mode !== 'play') return; const p = v3(mark.x, 0, mark.z); sfx('slam', p); impactFrame(1); G.shake = 1.4; flashLight(p, a.def.blood[0], 90, .6); ringFx(p, o.r * 1.2, a.def.blood[0], .6, true); burst(v3(p.x, .5, p.z), { n: 90, c: [a.def.blood[0], '#ff8a90'], speed: 16, size: .2, life: 1.2, up: 9, grav: -14, ink: 1 }); spikesFx(Array.from({ length: 26 }, (_, i) => { const y = i / 26 * TAU, d = rand(2, o.r * .9); return { x: p.x + Math.sin(y) * d, z: p.z + Math.cos(y) * d, h: rand(1.2, 3.4), w: rand(.25, .5), yaw: y, lean: .5, delay: d * .02 }; }), 'blood', 1.2, true); strike(a, { shape: 'circle', r: o.r, m: o.m, kb: 13, shake: 1 }, { hits: new Set(), mul: 1 }, p, 0);
@@ -2876,7 +2937,7 @@ function heal(p, frac) { const n = Math.round(Math.min(p.max * frac, p.max - p.h
 const wake = a => { a.awake = true; a.cool = rand(.5, 1.4); };
 function chooseTarget(a) { if (a.side === 'a') return (G.lock && !G.lock.dead && Math.random() < .5 ? G.lock : null) || nearest(a, foesOf(a).filter(e => e.awake && dist2D(e.pos, G.player.pos) < 24), 30); const L = foesOf(a), w = L.map(x => (x.side === 'p' ? 2.2 : (x.def.aggro || .4)) / (3 + dist2D(a.pos, x.pos))); let r = rand(w.reduce((s, x) => s + x, 0)); for (let i = 0; i < L.length; i++) if ((r -= w[i]) <= 0) return L[i]; return L[0]; }
 function think(a, dt) {
-  const D = a.def; if (a.st > 0) return null; if ((a.retarget -= dt) <= 0 || !a.target || a.target.dead) { a.retarget = rand(2.2, 4); a.target = chooseTarget(a); } const t = a.target; if (!t || (a.side === 'a' && !a.act && dist2D(a.pos, G.player.pos) > 22)) return a.side === 'a' ? followPlayer(a) : null;
+  const D = a.def; if (a.st > 0) return null; if ((a.retarget -= dt) <= 0 || !a.target || a.target.dead) { a.retarget = rand(2.2, 4); a.target = chooseTarget(a); } const t = a.target; if (!t || (a.side === 'a' && !a.act && dist2D(a.pos, G.player.pos) > 22)) return a.side === 'a' ? followPlayer(a, dt) : null;
   const d = dist2D(a.pos, t.pos), want = faceTo(a, t.pos), c = a.act; if (c) { if (!c.locked && c.t < (c.def.impact < 9 ? c.def.impact : 1) - .1) a.yaw = dampAng(a.yaw, want, 7, dt); return null; }
   if (a.side === 'e' && !a.awake) { if (d < 9) wake(a); else return roam(a, dt); } if (a.side === 'e' && a.home && d > 26) { a.awake = false; return roam(a, dt); }
   a.yaw = dampAng(a.yaw, want, 9, dt); a.cool -= dt * (a.phase > 1 ? 1.35 : 1); const busy = a.side === 'e' && !a.boss && G.enemies.filter(e => e.act && !e.boss && !e.dead).length >= hardness().crowd;
@@ -2885,7 +2946,7 @@ function think(a, dt) {
   const m = { x: (f.x * k + f.z * s) * sp, z: (f.z * k - f.x * s) * sp }; for (const o of a.side === 'e' ? G.enemies : G.allies) if (o !== a && !o.dead) { const x = a.pos.x - o.pos.x, z = a.pos.z - o.pos.z, q = Math.hypot(x, z); if (q < 1.5 && q > .01) { m.x += x / q * (1.5 - q) * 4; m.z += z / q * (1.5 - q) * 4; } } return m;
 }
 function roam(a, dt) { if (!a.home) return null; a.wT = (a.wT ?? rand(3)) - dt; if (a.wT <= 0) { a.wT = rand(2, 5); a.wY = Math.random() < .5 ? null : Math.hypot(a.pos.x - a.home[0], a.pos.z - a.home[1]) > 5 ? Math.atan2(a.home[0] - a.pos.x, a.home[1] - a.pos.z) : rand(TAU); } if (a.wY == null) return null; a.yaw = dampAng(a.yaw, a.wY, 4, dt); const f = fwd(a.yaw); return { x: f.x * 1.1, z: f.z * 1.1 }; }
-function followPlayer(a) { const p = G.player, d = dist2D(a.pos, p.pos), i = G.allies.indexOf(a), y = p.yaw + Math.PI + (i ? 1.15 : -1.15), gx = p.pos.x + Math.sin(y) * 2.4, gz = p.pos.z + Math.cos(y) * 2.4, dx = gx - a.pos.x, dz = gz - a.pos.z, q = Math.hypot(dx, dz); if (d > 24) { a.pos.set(p.pos.x, 0, p.pos.z); return null; } if (q < 1) return null; a.yaw = dampAng(a.yaw, Math.atan2(dx, dz), 10, 1 / 60); const v = Math.min(Math.max(8, p.speedNow * 1.1), q * 2.2); return { x: dx / q * v, z: dz / q * v }; }
+function followPlayer(a, dt) { const p = G.player, d = dist2D(a.pos, p.pos), i = G.allies.indexOf(a), y = p.yaw + Math.PI + (i ? 1.15 : -1.15), gx = p.pos.x + Math.sin(y) * 2.4, gz = p.pos.z + Math.cos(y) * 2.4, dx = gx - a.pos.x, dz = gz - a.pos.z, q = Math.hypot(dx, dz); if (d > 24) { a.pos.set(p.pos.x, 0, p.pos.z); return null; } if (q < 1) return null; a.yaw = dampAng(a.yaw, Math.atan2(dx, dz), 10, dt); const v = Math.min(Math.max(8, p.speedNow * 1.1), q * 2.2); return { x: dx / q * v, z: dz / q * v }; }
 function stepAlly(a, dt) {
   const g = a.def.guard, p = G.player; if (g && !p.dead && p.hp < p.max * g.below && !(a.cds.guard > 0) && G.enemies.some(e => e.awake && !e.dead)) { a.cds.guard = g.cd; p.shield = p.max * g.shield; sfx('shield'); heal(p, g.heal); bark(a, pick(g.lines)); const m = FX.mesh(FXG.ball, 'orb', { uC1: '#ffd0d6', uC2: '#ff3a55' }); m.scale.setScalar(1.25); if (p.ward) p.ward.e.dead = true; p.ward = { t: g.dur, e: FX.add(m, g.dur + 1, () => { m.position.copy(p.pos).y += 1; m.material.uniforms.uA.value = .75; }) }; a.ch.play('cast'); later(.8, () => { if (!a.act) a.ch.stop(); }); }
   if (G.enemies.some(e => e.awake && !e.dead) && (a.barkT -= dt) <= 0) { a.barkT = rand(9, 16); bark(a, pick(a.def.barks)); } a.step(dt, think(a, dt));
@@ -2990,17 +3051,18 @@ function stepCombat(dt) {
         });
   }
   function vortex(a,c,life,target) {
+    const contact=target?.chest();
     const track=(m,u,e)=>{
       if(!target && a.act!==c) {e.dead=true;return;}
       a.ch.bones.hR.getWorldPosition(m.position);
-      if(target) target.chest(m.position);
+      if(target) m.position.copy(contact);
       else { m.position.x+=Math.sin(a.yaw)*.24; m.position.z+=Math.cos(a.yaw)*.24; }
       m.rotation.set(1.2,u*16,.45);
     };
     const list=[sphere(null,.48,life,'#32cbe8',track)];
     for(let j=0;j<3;j++) list.push(ribbon('ring',life,'#ecfff9','#32cbe8',(m,u,s,e)=>{
       track(m,u,e);m.rotateX(j*1.04);m.rotateZ(u*8);m.scale.set(.52,1,.43);
-    }));
+    },false,'spin'));
     return list;
   }
   ACTION_OPS.primeCard=(a,o,c)=>{
@@ -3025,19 +3087,30 @@ function stepCombat(dt) {
   };
   function storm(a,c) {
     const obj=new THREE.Object3D();
+    flashLight(a.pos,fire,5,.23,6);
     lease('petals',()=>{
       const g=new THREE.OctahedronGeometry(1);
       const mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,
-        vertexShader:`varying float edge;
-        void main(){edge=abs(position.x);gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-        fragmentShader:`varying float edge;
-        void main(){gl_FragColor=vec4(mix(vec3(.009,.008,.011),vec3(.72,.042,.06),step(.59,edge)),1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
+        uniforms:{grain:{value:inkErosion},age:{value:0}},
+        vertexShader:`varying vec2 st;
+        void main(){
+          st=position.zx*.5+.5;
+          gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+        }`,
+        fragmentShader:`varying vec2 st; uniform sampler2D grain; uniform float age;
+        void main(){
+          float n=texture2D(grain,st*.24+vec2(age*.2,0.)).r;
+          if(n+.08<smoothstep(.85,1.,age)*1.1) discard;
+          float edge=abs(st.y-.5)*2.+abs(st.x-.5)*1.3;
+          vec3 band=mix(vec3(.009,.008,.011),vec3(.22,.012,.022),step(.52,edge));
+          gl_FragColor=vec4(mix(band,vec3(.72,.042,.06),step(.74,edge)),1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
         }`});
       const m=new THREE.InstancedMesh(g,mat,240);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);return m;
     },3,(m,u,e)=>{
       if(a.dead){e.dead=true;return;}
+      m.material.uniforms.age.value=u;
       m.position.copy(a.pos);
       const envelope=Math.min(1,u*13,(1-u)*12);
       for(let i=0;i<240;i++){
@@ -3051,6 +3124,7 @@ function stepCombat(dt) {
     for(let i=1;i<=12;i++) later(i*.25,()=>{
       if(a.dead)return;
       // Each third wave may use the ordinary chain resolver once, regardless of enemy count.
+      if(i%3===0) inkWave('bloom',a.chest(),a.yaw,7,.45,ash,fire,i%2 ? .15 : -.15);
       const wave={...c,chained:i%3!==0,hits:new Set()};
       if(strike(a,{shape:'circle',r:7,m:.36,poise:8,kb:.35,fx:'cut'},wave,a.pos,a.yaw)) sfx('petalTick',a.pos);
     });
@@ -3062,14 +3136,16 @@ function stepCombat(dt) {
       m.rotation.y=j*2.1+u*8;
       m.scale.set(size*(j===2?.52:1),size*(1.68+.42*Math.sin(32*u+j)),1);
       s.alpha.value=1-smooth(.88,1,u);
-    });
+    },false,'pyre');
   }
   function pyre(a,c) {
     const t=aimOf(a,c) || aim(a,14), p=t?t.pos.clone():a.pos.clone().addScaledVector(fwd(a.yaw),6);
     p.y=.02;
+    flashLight(p,'#ff5a28',9,.42,6);
+    inkWave('pyre',p,a.yaw,3.1,.38,ash,'#ffa82e');
     flame(p,1.75,3.5);
     for(let j=0;j<6;j++) flame(p.clone().addScaledVector(fwd(j*TAU/6),1.7),.85,3.5);
-    ribbon('patch',3.5,ash,fire,(m,u,s)=>{m.position.copy(p);m.scale.setScalar(3);s.alpha.value=.68*(1-smooth(.9,1,u));});
+    ribbon('patch',3.5,ash,fire,(m,u,s)=>{m.position.copy(p);m.scale.setScalar(3);s.alpha.value=.68*(1-smooth(.9,1,u));},false,'pyre');
     const burning=new Set();
     function tick(i) {
       if(a.dead)return;
@@ -3087,10 +3163,11 @@ function stepCombat(dt) {
   function cleave(a,c,rift) {
     const p=a.pos.clone(), yaw=a.yaw, d=fwd(yaw), length=rift?15:18, rim=rift?'#8f2eff':'#b8252e';
     p.y=.02;
+    if(rift) flashLight(p,rim,6,.2,5);
     if(rift) for(let j=0;j<2;j++) ribbon('beam',.31,j===0?'#f6f0ff':ash,j===0?'#f6f0ff':rim,(m,u)=>{
       m.position.copy(p).addScaledVector(d,u*15);m.position.y+=1.6;m.rotation.set(0,yaw,0,'YXZ');
       m.rotateX(Math.PI/2);m.translateZ(-1.6);m.scale.set(j===0?1.05:.75,1,3.2);m.translateY(-j*.025);m.renderOrder=7+j;
-    },true);
+    },true,'rift');
     else {
       // All release effects use the same frozen origin and strike frame.
       CombatFX.kick(yaw,.105);
@@ -3111,7 +3188,7 @@ function stepCombat(dt) {
     }
     ribbon('beam',rift?.91:1.5,ash,rim,(m,u)=>{
       m.position.copy(p);m.rotation.y=yaw;m.scale.set(rift?.32:1.28,1,length*(rift?Math.min(1,u*.91/.31):1));
-    },true);
+    },true,rift ? 'rift' : null);
     const hit=(from,to)=>{
       if(a.dead)return;
       for(const x of foesOf(a)){
@@ -3132,13 +3209,14 @@ function stepCombat(dt) {
   function repulse(a,c) {
     const p=a.pos.clone();p.y=.02;
     for(const q of G.proj) if(q.foe && dist2D(q.m.position,p)<=10) q.t=0;
-    sphere(p,10,.48,bone);ring(p,10,bone,slate,.51);
+    flashLight(p,bone,11,.22,9);
+    sphere(p,10,.48,bone);ring(p,10,bone,slate,.51,false,0,'pulse');
     ribbon('ring',1.2,ash,slate,(m,u,s)=>{
       m.position.copy(p);m.scale.setScalar(7.5*smooth(0,.25,u));s.alpha.value*=.68;
-    },true);
+    },true,'pulse');
     for(let j=0;j<18;j++) ribbon('crack',1.2,ash,slate,m=>{
       m.position.copy(p);m.rotation.y=j*2.4;m.scale.set(2,1,5+j%6);
-    });
+    },false,'pulse');
     burst(p,{n:65,c:[bone,slate,'#423e39'],speed:14,up:6,grav:-17,size:.24,life:.87});
     for(const x of foesOf(a)) if(dist2D(x.pos,p)<=10)
       hurt(x,a,{act:c,m:2.4,poise:x.def.tier>=2?110:55,kb:31,from:p,fx:'blunt'});
@@ -3152,19 +3230,23 @@ function stepCombat(dt) {
       if(z>=0 && z<=20 && Math.abs(dx*d.z-dz*d.x)<1.25+z*.29)
         hurt(x,a,{act:c,m:closing?10:6.5,poise:110,kb:42,fx:'blunt',from:p});
     }
+    CombatFX.kick(yaw,.115);
+    flashLight(a.pos,bone,14,.18,7);
     impactFrame(.15/COMBAT.impactFrame);G.shake=Math.max(G.shake,.92);
     for(let i=1;i<=10;i++){
       const center=p.clone().addScaledVector(d,i*2);
       ribbon('ring',.65,bone,slate,(m,u,s)=>{
         m.position.copy(center);m.rotation.set(Math.PI/2,yaw,0,'YXZ');
         const t=clamp((u-i*.032)*2);m.scale.setScalar((1+i*.59)*t);s.alpha.value*=1-t*.54;
-      });
+      },false,'part');
       for(const sign of [-1,1]) burst(center,{n:7,c:[bone,slate],dir:v3(d.z*sign,.08,-d.x*sign),speed:12,life:.52,size:.14});
     }
   }
   function drive(a,c) {
     const x=c.target;
     if(!x || x.dead || dist2D(x.pos,a.pos)>2.7)return;
+    flashLight(x.pos,'#32cbe8',6,.26,4);
+    inkWave('spin',x.chest(),a.yaw,1.45,.32,'#ecfff9','#32cbe8',Math.PI/2);
     vortex(a,c,.35,x);dust(x.pos,1.35);
     function spin(last) {
       if(a.dead || x.dead || dist2D(x.pos,a.pos)>3.3)return;
@@ -3173,7 +3255,7 @@ function stepCombat(dt) {
         endAct(x,true);x.st=Math.max(x.st,.1);x.kb.set(0,0,0);
       }
       burst(x.chest(),{n:8,c:['#32cbe8','#ecfff9'],speed:6,life:.24});
-      if(last){sfx('spinPop',x.pos);ring(x.pos,2,bone,'#32cbe8');}
+      if(last){sfx('spinPop',x.pos);ring(x.pos,2,bone,'#32cbe8',.35,false,0,'spin');}
     }
     spin(false);for(let i=1;i<=7;i++)later(i*.05,()=>spin(i===7));
   }
@@ -3586,10 +3668,34 @@ function drawDebug() {
       toast(ok ? 'Repulse duck recovered to 100%' : 'Duck still active. Retry when idle.');
     }, 800);
   };
+  // Preview real combat timelines without changing the saved weapon or slots.
+  const preview = (w, steps, id) => {
+    const p = G.player;
+    if (G.mode !== 'play' || p.dead || p.act) return toast('Wait until idle in play mode');
+    const target = aim(p, 14);
+    if (id === 'spiral_drive' && !nearest(p, foesOf(p), 12)) return toast('Move within 12 m of an enemy');
+    if (target) p.yaw = faceTo(p, target.pos);
+    const play = i => {
+      const def = id ? SKILL_DATA[id] : meleeAct(w, steps[i], 1);
+      if (i) p.act.previewWeapon = null; // Keep the preview prop mounted between hits.
+      const act = startAct(p, def, { skill: id, melee: !id, target, previewWeapon: w });
+      if (!i && w !== curWeapon()) p.ch.setWeapon(WEAPON_DATA[w].mesh);
+      if (!id && i + 1 < steps.length) later(def.next, () => {
+        if (p.act === act && !p.dead) play(i + 1);
+      });
+    };
+    play(0);
+  };
+  const previewCards = ['ink_blossom', 'rift_draw', 'absolute_repulse', 'pyre_of_ash', 'parting_blow', 'spiral_drive'];
   H.debug.replaceChildren(h('Combat tests'),
     btn('Sword combo hit 3', () => previewStrike(true)),
     btn('Blackened Oath', () => previewStrike(false)),
     btn('Repulse duck overlap', checkDuck),
+    btn('Sword hits 1-2', () => preview('katana', [0, 1])),
+    btn('Staff combo', () => preview('staff', [0, 1, 2])),
+    btn('Gauntlets combo', () => preview('wraps', [0, 1, 2])),
+    ...previewCards.map(id => btn('Test ' + SKILL_DATA[id].name, () =>
+      preview(Object.keys(WEAPON_DATA).find(w => WEAPON_DATA[w].type === SKILL_DATA[id].type), null, id))),
     h('Scenes'), btn('Replay opening cutscene', () => { toggleDebug(); CUT.play(); }), ...STORY_ARC_DATA.map(a => a.steps.find(q => q.type === 'boss').enemy).map(id => btn(`Spawn ${ENEMY_DATA[id].name} with intro`, () => dbgBoss(id))), h('Allies in the plaza'), ally('riku'), ally('akane'), h('Drops'), btn('Random accessory', () => near('a:' + pick(Object.keys(ACCESSORY_DATA)))), btn('Random skill card', () => near('s:' + pick(usable()))), btn('Pale Eclipse', () => near('s:' + Object.keys(SKILL_DATA).find(k => SKILL_DATA[k].mode === 'eclipse'))), ...Object.keys(NEW_CARDS).map(id => btn('Drop ' + SKILL_DATA[id].name, () => near('s:' + id))), h('Weapon and accessory offsets'), offsetTuner(() => G.player.ch, () => { equipVisual(); refreshPerks(); }), h('Art'), btn(INTERIM ? 'Show missing files as diagnostic shapes' : 'Use the interim sample art', () => { localStorage.setItem('fractured-veil-interim', INTERIM ? '0' : '1'); save(); const u = new URL(location); u.searchParams.delete('interim'); location.replace(u); }), h('Travel and progress'), btn('Warp to Kurosawa Ward', () => enterDistrict('kurosawa')), ...STORY_ARC_DATA.slice(1).map((a, i) => btn(`Start arc ${i + 2}, ${DISTRICT_DATA[a.district].name} (Lv ${DISTRICT_DATA[a.district].band[0]})`, () => dbgArc(i + 1))), btn('Gain one level', () => gainXP(COMBAT.xpNext(S.lvl) - S.xp)), btn('Unlock every card', () => { for (const k of usable()) if (!S.cards[k]) gainItem('s:' + k, true); toast('Everything unlocked. Open gear with I'); }), btn('Clear current objective', () => { if (G.fight) { for (const e of G.enemies) if (!e.dead) hurt(e, G.player, { m: 1e4 }); } else advance(); }), btn('Erase save and restart', () => { localStorage.removeItem(SAVE_KEY); location.reload(); }));
 }
 const near = ref => { const f = fwd(G.player.yaw); dropLoot(v3(G.player.pos.x + f.x * 5, 0, G.player.pos.z + f.z * 5), ref); };

@@ -43,10 +43,29 @@ const impactSamples = (() => {
     oathRise: [['oath-draw', .48, 0], ['oath-tension', .42, 0]],
     blackened_oath: [['oath-impact', .92, 0], ['oath-beam', .74, .016]]
   };
+  // Layer tuple: sample, gain, delay, playback rate, signed cutoff (+lowpass, -highpass).
+  const edge='coil-edge', weight='coil-weight', draw='oath-draw', tension='oath-tension';
+  const beam='oath-beam', impact='oath-impact';
+  const variants = {
+    coil1: [[edge,.52,0,1.32,-1100],[weight,.32,.039,1.45,780]],
+    coil2: [[edge,.59,0,1.14,-730],[draw,.24,.01,1.65,-1450]],
+    gale1: [[draw,.42,0,1.54,-680],[edge,.28,.04,1.23,4400]],
+    gale2: [[edge,.32,0,1.65,-2200],[tension,.28,0,2.1,-175]],
+    gale3: [[beam,.45,0,1.62,-510],[weight,.61,.046,.93,500]],
+    surge1: [[weight,.64,.035,1.66,820],[edge,.24,0,2,-2600]],
+    surge2: [[impact,.42,.04,1.85,1400],[edge,.29,0,1.51,-1700]],
+    surge3: [[impact,.8,.042,1.08,1800],[beam,.36,.05,1.87,-1250]],
+    ink_blossom: [[beam,.32,0,.66,-420],[edge,.4,0,1.45],[edge,.22,.24,1.81]],
+    rift_draw: [[edge,.62,0,1.63,-1250],[tension,.52,0,.77,720]],
+    absolute_repulse: [[impact,.85,0,.81],[beam,.48,.02,1.22,950]],
+    pyre_of_ash: [[beam,.6,0,.73,1750],[draw,.42,.03,.81,-950]],
+    parting_blow: [[edge,.56,0,1.83],[impact,.93,.018,.72],[beam,.45,.04,.82,630]],
+    spiral_drive: [[draw,.54,0,1.1,-570],[beam,.37,0,1.85,-900]]
+  };
   const buffers = new Map();
   return {
     load(audio) {
-      for (const [name] of Object.values(cues).flat()) {
+      for (const name of new Set(Object.values({...cues,...variants}).flat().map(layer => layer[0]))) {
         const path = './assets/sfx/' + name + '.mp3';
         fetch(path).then(r => {
           if (!r.ok) throw Error('HTTP ' + r.status);
@@ -57,17 +76,27 @@ const impactSamples = (() => {
       }
     },
     play(audio, id, vol) {
-      const layers = cues[id];
+      const layers = cues[id] || variants[id];
       if (!layers) return false;
       const rise = id === 'oathRise', heavy = id === 'blackened_oath';
-      duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
+      if (variants[id]) {
+        if (id === 'parting_blow' || id === 'absolute_repulse' || id === 'surge3' || id === 'gale3')
+          duckStage(audio.bed, .48, .015, .08, .3);
+      } else duckStage(audio.bed, rise ? .64 : heavy ? .22 : .42, .018, rise ? .26 : .09, heavy ? .51 : .32);
       if (!layers.every(([name]) => buffers.has(name))) return false;
       const t = audio.ctx.currentTime + .002;
-      for (const [name, level, delay] of layers) {
+      for (const [name, level, delay, rate = 1, cutoff] of layers) {
         const src = audio.ctx.createBufferSource(), gain = audio.ctx.createGain();
         src.buffer = buffers.get(name);
         gain.gain.value = level * vol;
-        src.connect(gain).connect(audio.fx);
+        src.playbackRate.value = rate;
+        if (cutoff) {
+          const filter = audio.ctx.createBiquadFilter();
+          filter.type = cutoff < 0 ? 'highpass' : 'lowpass';
+          filter.frequency.value = Math.abs(cutoff);
+          src.connect(filter).connect(gain);
+        } else src.connect(gain);
+        gain.connect(audio.fx);
         src.start(t + delay);
       }
       return true;

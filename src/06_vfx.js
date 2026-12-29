@@ -160,7 +160,7 @@ function prewarm() {
   KEEPERS.visible = true; KEEPERS.position.copy(camera.position); drawFrame(); KEEPERS.visible = false;
 }
 
-// One repeating grain texture shared by the two heavy ink effects.
+// Shared grain texture for pooled ink strikes and skill bursts.
 const inkErosion = (() => {
   const data = new Uint8Array(128 * 128);
   let seed = 73;
@@ -193,3 +193,15 @@ const inkStrikeFragment = `
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
+
+// Snapshot the release point once. Subsequent waves can follow a moving area
+// without rotating or dragging any previously released wave.
+function inkWave(style, origin, yaw, radius, life, core, rim, tilt=0) {
+  const center=origin.clone();
+  return CombatFX.ribbon('ring',life,core,rim,(m,u,s)=>{
+    m.position.copy(center);
+    m.rotation.set(tilt,yaw,0,'YXZ');
+    m.scale.setScalar(radius*(.14+.86*(1-(1-u)**3)));
+    s.alpha.value*=.82;
+  },false,style);
+}
