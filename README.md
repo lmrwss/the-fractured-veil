@@ -23,6 +23,10 @@ Edit the files in `src/` or `data/assets.json`, then run `node tools/build.mjs`.
 - [assets/README.md](assets/README.md): how to add your own models
 - `art/`: Blender sources and build scripts for the districts and the katana
 
+## Contributors
+
+Development of The Fractured Veil included AI assistance from **Claude**, **Codex**, and **Antigravity**.
+
 ## Credits
 
 The characters are recoloured VRoid Studio sample models that stand in for final art. Sources and terms are in [assets/models/CREDITS.md](assets/models/CREDITS.md). Libraries: [Three.js](https://threejs.org) and [three-vrm](https://github.com/pixiv/three-vrm).
