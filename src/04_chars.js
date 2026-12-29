@@ -97,6 +97,7 @@ const CLIPS = {
   counter: { keys: [[.02, { ch: [-16, 0, 0], aR: [-196, 0, -8], fR: [-30, 0, 0], hR: [60, 0, 0] }], [.34, { ch: [-20, -10, 0] }], [.44, { hip: [12, 0, 0], ch: [42, 0, 0], hd: [-30, 0, 0], aR: [-40, 0, 4], fR: [0, 0, 0], hR: [80, 0, 0], tL: [-64, 0, 0], sL: [64, 0, 0], tR: [34, 0, 0], sR: [30, 0, 0], hy: -.22 }, 'o'], [1, {}]] },
   stagger: { keys: [[.07, { sp: [-20, 0, 0], ch: [-26, 14, 0], hd: [-22, 0, 0], aL: [-40, 0, 50], fL: [-40, 0, 0], aR: [-34, 0, -50], fR: [-44, 0, 0], tL: [-30, 0, 0], sL: [36, 0, 0], tR: [14, 0, 0], sR: [30, 0, 0], hy: -.08 }, 'o'], [.5, { sp: [6, 0, 0], ch: [8, 0, 0], hd: [10, 0, 0], hy: -.12 }]] },
   dead: { keys: [[.3, { sp: [30, 0, 0], ch: [30, 0, 0], hd: [30, 0, 0], tL: [-50, 0, 0], sL: [110, 0, 0], tR: [-20, 0, 0], sR: [100, 0, 0], hy: -.42 }], [1.4, { sp: [50, 0, 0], ch: [40, 0, 0], hy: -.52 }]] },
+  jump: { keys: [[.1, { sp: [8, 0, 0], ch: [6, 0, 0], hd: [-8, 0, 0], aL: [-46, 0, 26], fL: [-50, 0, 0], aR: [-30, 0, -34], fR: [-46, 0, 0], tL: [-74, 0, 4], sL: [88, 0, 0], oL: [24, 0, 0], tR: [-14, 0, -3], sR: [46, 0, 0], oR: [30, 0, 0] }, 'o'], [.5, { sp: [12, 0, 0], ch: [8, 0, 0], hd: [-6, 0, 0], aL: [-24, 0, 44], fL: [-34, 0, 0], aR: [-16, 0, -46], fR: [-34, 0, 0], tL: [-40, 0, 4], sL: [44, 0, 0], oL: [14, 0, 0], tR: [-20, 0, -3], sR: [34, 0, 0], oR: [16, 0, 0] }]] },
   dash: { keys: [[.04, { sp: [24, 0, 0], ch: [18, 0, 0], hd: [-30, 0, 0], aL: [50, 0, 18], fL: [-20, 0, 0], aR: [56, 0, -18], fR: [-16, 0, 0], tL: [-66, 0, 0], sL: [60, 0, 0], tR: [40, 0, 0], sR: [40, 0, 0], hy: -.2 }, 'o'], [.3, {}]] },
   aura: { keys: [[.8, { sp: [6, 0, 0], ch: [8, 0, 0], hd: [20, 0, 0], aL: [6, 0, 14], aR: [6, 0, -14] }], [1.5, { sp: [-6, 0, 0], ch: [-14, 0, 0], hd: [-12, 0, 0], aL: [14, 0, 40], fL: [-20, 0, 0], aR: [-20, -20, -56], fR: [-6, 0, 0], hR: [70, 0, 0] }, 'o'], [4, {}]] },
   grab: { keys: [[.5, { sp: [40, 0, 0], ch: [34, 0, 0], hd: [-10, 0, 0], aR: [-60, 0, 0], fR: [-10, 0, 0], tL: [-80, 0, 0], sL: [110, 0, 0], tR: [-30, 0, 0], sR: [110, 0, 0], hy: -.4 }], [1.4, { hy: -.4 }], [1.9, { sp: [0, 0, 0], ch: [0, 0, 0], hd: [0, 0, 0], tL: [0, 0, 0], sL: [0, 0, 0], tR: [0, 0, 0], sR: [0, 0, 0], aR: [-70, 0, 0], fR: [-60, 0, 0], hy: 0 }]] },
@@ -139,6 +140,8 @@ class Character {
     this.phase = rand(TAU); this.clip = null; this.clipName = null; this.ct = 0; this.cspeed = 1; this.pose = {}; this.idle = cfg.idle || 'idleStand'; this.runStyle = cfg.run || 'pump'; this.blinkT = rand(1, 4); this.lastPos = v3(NaN);
     this.sockets = {}; this.worn = []; this.wornIds = ''; this.grip(false); if (cfg.weapon) this.setWeapon(cfg.weapon);
     this.update(1, 0); vrm?.springBoneManager?.reset();
+    // after that first update only materials with moving textures need another one
+    if (vrm?.materials) vrm.materials = vrm.materials.filter(m => m.uvAnimationScrollXSpeedFactor || m.uvAnimationScrollYSpeedFactor || m.uvAnimationRotationSpeedFactor);
   }
   attachVRM(vrm) {
     this.model = vrm.scene; VRMUtils.rotateVRM0(vrm); this.mats = new Set();
@@ -220,7 +223,7 @@ class Character {
     this.hy = lerp(this.hy ?? 0, P.hy || 0, f); this.pushPose();
     // a jump in position is a teleport: settle hair and cloth instead of whipping them across the map
     const jumped = !(this.lastPos.distanceToSquared(this.root.position) <= 6); if (!jumped && this.air) { this.air.position.addScaledVector(_p.subVectors(this.root.position, this.lastPos), .65); this.air.updateMatrixWorld(); } this.lastPos.copy(this.root.position);
-    this.flash = Math.max(0, this.flash - dt * 9); this.fx.uFlash.value = Math.min(1, this.flash); for (const m of this.mats) if (m.isShaderMaterial) m.uniformsNeedUpdate = true;
+    this.flash = Math.max(0, this.flash - dt * 9); this.fx.uFlash.value = Math.min(1, this.flash);
     if (!this.vrm) { stepProps([...this.weapons, ...this.worn], Math.min(dt, .05), jumped); return; }
     this.blinkT -= dt; if (this.blinkT < -.13) this.blinkT = rand(1.6, 5); this.vrm.expressionManager?.setValue('blink', this.blinkT < 0 ? 1 : this.lids);
     if (jumped) { this.root.updateWorldMatrix(true, true); this.vrm.springBoneManager?.reset(); }

@@ -21,7 +21,7 @@ import { VRMLoaderPlugin, VRMUtils, VRMHumanoid, VRMSpringBoneManager, VRMSpring
    ===================================================================================== */
 const COMBAT = {
   chainWindow: 4, chainBonus: 1.25, critMul: 1.75, critBase: 0.08, impactFrame: 0.15,
-  spRegen: 5, dashTime: 0.26, dashDist: 5.2, dashRecharge: 1.1, dashCharges: 3, perfectWindow: 0.24,
+  spRegen: 5, runSpeed: 6.6, sprintSpeed: 10, jumpSpeed: 7, dashTime: 0.26, dashDist: 5.2, dashRecharge: 1.1, dashCharges: 3, perfectWindow: 0.24,
   maxLevel: 60, xpNext: l => Math.round(70 + l * 46),
   playerHP: l => 240 + l * 26, playerATK: l => 18 + l * 3.6, enemyScale: l => 1 + (l - 1) * 0.17, enemyAtkScale: l => 1 + (l - 1) * 0.1,
 };
@@ -170,7 +170,7 @@ const ENEMY_DATA = {
       { id: 'wave', name: 'Writ', w: 1, min: 4, max: 13, cd: 5, clip: 's1slow', dur: 1.2, impact: .56, timeline: [ { t: .15, op: 'tele', shape: 'line', at: 'self', len: 13, w: 1.6, dur: .4 }, { t: .56, op: 'proj', kind: 'crescent', speed: 22, life: .6, r: 1.1, m: 1, pierce: true, c1: '#ffffff', c2: '#d9a632', roll: 70, sfx: 'crescent' } ] },
       { id: 'verdict', name: 'Executioner’s Verdict', w: 2, min: 0, max: 5, cd: 10, clip: 'stance', dur: 1.75, impact: 9, timeline: [ { t: .05, op: 'stance', dur: 1.5, counter: { m: 1.9, r: 3.4, a: 140 } } ] },
       { id: 'mirror', name: 'Mirror Step', w: 2, min: 3, max: 12, cd: 9, clip: 'stance', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'mirror', n: 3, r: 6, wind: .75, m: .85 } ] } ] },
-  kagero: { name: 'Kagero', epithet: 'The Pale Arbiter', kanji: '裁', tier: 4, boss: true, look: 'kagero', hp: 4300, atk: 29, speed: 4.4, poise: 190, xp: 1150, yen: [1200, 1200], drop: 1, redrop: .2, relic: 'relic', keep: 3, cool: [.7, 1.5], blood: ['#ff2038', '#1a0208'], aura: ['#ff2038', '#0a0005'],
+  kagero: { name: 'Kagero', epithet: 'The Pale Arbiter', kanji: '裁', tier: 4, boss: true, look: 'kagero', hp: 3200, atk: 29, speed: 4.4, poise: 190, xp: 1150, yen: [1200, 1200], drop: 1, redrop: .2, relic: 'relic', keep: 3, cool: [.7, 1.5], blood: ['#ff2038', '#1a0208'], aura: ['#ff2038', '#0a0005'],
     phase: { at: .5, sky: 'blood', name: 'False Horizon', force: 'skysplit', cool: .7 },
     skills: [
       { id: 'cut', name: 'Arbiter’s Cut', w: 3, min: 0, max: 4.4, cd: 1.6, clip: 'boss3', dur: 1.75, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 2, dur: .1 }, { t: .5, op: 'slash', r: 3.8, w: .55, arc: 200, roll: 16, dir: 1, c1: '#ffe2e2', c2: '#d8102c', life: .28, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 3.9, a: 160, m: .9, kb: 3, sfx: 'swingHeavy' }, { t: .86, op: 'lunge', d: 1.8, dur: .1 }, { t: .94, op: 'slash', r: 3.8, w: .55, arc: 200, roll: -20, dir: -1, c1: '#ffe2e2', c2: '#d8102c', life: .28, ink: 1 }, { t: .94, op: 'strike', shape: 'cone', r: 3.9, a: 160, m: .9, kb: 6, sfx: 'swingHeavy' } ] },
@@ -178,7 +178,7 @@ const ENEMY_DATA = {
       { id: 'step', name: 'Hollow Step', w: 2, min: 4, max: 20, cd: 5, clip: 'heavySlam', dur: 1.45, impact: .78, timeline: [ { t: .12, op: 'blink', d: 2.4 }, { t: .2, op: 'tele', shape: 'circle', at: 'self', r: 4, dur: .58 }, { t: .78, op: 'strike', shape: 'circle', at: 'mark', r: 4, m: 1.3, kb: 8, shake: .8, sfx: 'thud' }, { t: .78, op: 'spikes', kind: 'obsidian', pattern: 'ring', at: 'mark', n: 12, h: 2.2, rr: 3.3, life: .8 } ] },
       { id: 'gravebloom', name: 'Grave Bloom', w: 2, min: 0, max: 20, cd: 8, clip: 'groundCast', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'tele', every: .22, reps: 3, shape: 'circle', at: 'target', r: 2.3, dur: .75, boom: { m: 1.05, spikes: 4, h: 3 } } ] },
       { id: 'skysplit', name: 'Sky-Split Reckoning', w: 1, min: 0, max: 40, cd: 17, phase: 2, armor: true, clip: 'levitate', dur: 4.3, impact: 2.95, timeline: [ { t: 0, op: 'sfx', id: 'darkSun' }, { t: 0, op: 'float', y: 3.4, dur: 3.1 }, { t: .15, op: 'darkSun', charge: 2.6, r: 7.5, m: 2.4, hazards: 5, hr: 2.3, hdur: 7 } ] } ] },
-  soryu: { name: 'Soryu', epithet: 'The Iron Banner', kanji: '旗', tier: 4, boss: true, look: 'soryu', hp: 5400, atk: 32, speed: 3.9, poise: 240, xp: 2400, yen: [2400, 2400], drop: 1, redrop: .25, keep: 3.6, cool: [.6, 1.4], blood: ['#8fc7ff', '#0a1626'], aura: ['#8fc7ff', '#050d1a'],
+  soryu: { name: 'Soryu', epithet: 'The Iron Banner', kanji: '旗', tier: 4, boss: true, look: 'soryu', hp: 4200, atk: 32, speed: 3.9, poise: 240, xp: 2400, yen: [2400, 2400], drop: 1, redrop: .25, keep: 3.6, cool: [.6, 1.4], blood: ['#8fc7ff', '#0a1626'], aura: ['#8fc7ff', '#050d1a'],
     phase: { at: .5, sky: 'blood', name: 'Raised Standard', force: 'bannerfall', cool: .6 },
     skills: [
       { id: 'thrust', name: 'Banner Thrust', w: 3, min: 0, max: 7.5, cd: 2, clip: 'thrust', dur: 1.3, impact: .56, timeline: [ { t: .08, op: 'tele', shape: 'line', at: 'self', len: 8, w: 1.7, dur: .46 }, { t: .54, op: 'lunge', d: 4, dur: .12 }, { t: .56, op: 'strike', shape: 'line', at: 'mark', len: 8.5, w: 1.8, m: 1.2, kb: 7, shake: .4, sfx: 'swingHeavy' }, { t: .56, op: 'ring', off: 3, r: 2.2, c: '#a9d4ff', life: .3 } ] },
@@ -219,62 +219,62 @@ const DISTRICT_DATA = {
 };
 
 /* One connected quest per arc. type: talk (npc, lines) | slay (enemies wait at `at`; say = words before
-   the fight, after = words once it is over) | boss | warp. with: friends who walk with you during that
-   step. flag: set when the step is done; an npc with `needs` appears once that flag is set. */
+   the fight, after = words once it is over) | boss | warp. Every step is played alone:
+   friends give quests, advice and charms, and never fight in one. flag: set when the step is done; an npc with `needs` appears once that flag is set. */
 const STORY_ARC_DATA = [
   { id: 1, title: 'Awakening', quest: 'The Missing Rider', district: 'kurosawa', levels: 'Lv 1–10', playable: true, boss: 'Kagero, The Pale Arbiter',
-    text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail with Riku and Akane, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
+    text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail alone, on tips from the people who live there, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
     unlocks: 'Second tier of the Skill Tree, and the gate to Shirono Sanctum.',
     steps: [
       { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['w:wraps', 's:piston'], lines: [
         ['riku', 'There he is. First night with your eyes open and you’re still standing. Respect.'], ['renji', 'You said you needed a hand.'],
-        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'Take my spare wraps. If something ate that kid’s shift, I want to hit it twice.'] ] },
-      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], with: ['riku'], text: 'Search the cross street with Riku', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
-        say: [['riku', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it.'], ['riku', 'Then let’s not disappoint them.']],
-        after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['riku', 'So nobody got lost on the way out. Somebody took them on the way home.'], ['renji', 'The Stall Keeper wrote this tag. Let’s ask who was watching.']] },
-      { type: 'talk', npc: 'vendor', with: ['riku'], text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
+        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take my spare wraps. If something ate that kid’s shift, hit it twice for me.'] ] },
+      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
+        say: [['renji', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it. Fine. Here I am.']],
+        after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['renji', 'So nobody got lost on the way out. Somebody took them on the way home. The Stall Keeper wrote this tag. I’ll start there.']] },
+      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
         ['vendor', 'That’s my handwriting. Where did you find it?'], ['renji', 'By the bike. Did anybody ask about your rider tonight?'],
         ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It burns to the touch.'] ] },
-      { type: 'talk', npc: 'akane', with: ['riku'], text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
+      { type: 'talk', npc: 'akane', text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
         ['akane', 'You showed that mark to people? Do you want it on your own door next?'], ['renji', 'You know what it is.'],
-        ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I’m coming with you. Somebody has to carry the charms.'] ] },
-      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], with: ['riku', 'akane'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
-        say: [['akane', 'Four of them already, standing on it like it’s a bus stop.'], ['riku', 'You open, I crack their guard, Akane covers. Go!']],
-        after: [['akane', 'The mark is dead. But look at the chalk. Bone dust and card shavings. You can’t buy that in a shop.'], ['riku', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions.'], ['renji', 'Then we’ll ask some.']] },
-      { type: 'talk', npc: 'broker', with: ['riku', 'akane'], text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
-        ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['akane', 'That was the rider’s money.'],
+        ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I have a whole row of doors to ward before it spreads, so the mark is yours. Take the charms. All of them.'] ] },
+      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
+        say: [['renji', 'Four of them already, standing on it like it’s a bus stop.'], ['renji', 'Last stop. Everybody off.']],
+        after: [['renji', 'The mark is dead. But this chalk is bone dust and card shavings. You can’t buy that in a shop.'], ['renji', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions. I will.']] },
+      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
+        ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['renji', 'That was the rider’s money.'],
         ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the staff off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
-      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], with: ['riku', 'akane'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
-        say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You three were not on tonight’s page.'], ['riku', 'Write us in, then.']],
-        after: [['akane', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['riku', 'I’ll get them back to the stall. You heard the name he dropped?'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He knows.']] },
-      { type: 'talk', npc: 'kuroda', with: ['akane'], text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
+      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
+        say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You were not on tonight’s page.'], ['renji', 'Write me in, then.']],
+        after: [['renji', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['rider', '...Did the last order get there?'], ['renji', 'Every bowl. Come on, lean on me. I’ll get you back to the stall.'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He’ll know that name.']] },
+      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
         ['kuroda', 'You brought somebody back. In nine years I have seen that happen twice. Then you’re worth ten minutes of a tired man’s night.'], ['renji', 'Who is Kagero?'],
         ['kuroda', 'The one your collector reports to. That one is not Hollowed, kid. That is management. Counts heads in the plaza, and tonight the count came up one short.'], ['renji', 'What are these cards? They moved my hands for me.'],
-        ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['akane', 'Riku and I will close the streets around the plaza. When Kagero stops looking at us, we come in.'] ] },
-      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], allies: ['riku', 'akane'], alliesAt: .5, xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
-        after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your names... already in the margin.'], ['akane', 'The gate just opened by itself. Riku and I will go through first. Don’t you dare be late.']] },
-      { type: 'warp', to: 'shirono', text: 'Follow your friends through the gate north of the plaza', at: [0, -56] } ] },
+        ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['kuroda', 'Your two friends will keep people out of the plaza. What happens inside it is yours alone. Halfway through, Kagero stops counting. Do not slow down when that happens.'] ] },
+      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
+        after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your name... already in the margin.'], ['renji', 'It just opened by itself. Then I’ll go and read it.']] },
+      { type: 'warp', to: 'shirono', text: 'Go through the gate north of the plaza', at: [0, -56] } ] },
   { id: 2, title: 'The Hidden Order', quest: 'Names in the Ledger', district: 'shirono', levels: 'Lv 11–22', playable: true, boss: 'Soryu, The Iron Banner',
     text: 'Behind the gate stands a chalk-white citadel where the ledger is kept. Its White-Coat Captains are not monsters. They are disciplined people who keep the harvest on schedule, and one of them is tired of it.',
     unlocks: 'Legendary, Mythic, Unreal and Secret drops.',
     steps: [
-      { type: 'talk', npc: 'riku', text: 'Regroup with Riku inside the Sanctum', xp: 200, lines: [
-        ['riku', 'White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
-        ['renji', 'Then we take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat. After you, my guy.'] ] },
-      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], with: ['riku', 'akane'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
-        say: [['captain', 'Renji Sato. Riku Takahashi. Akane Shimizu. You are early. Your entries are dated for tomorrow.'], ['akane', 'You wrote down a date for us?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
-        after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['riku', 'That one never drew. The whole fight, just stood by the wall.'], ['renji', 'Then we talk.']] },
-      { type: 'talk', npc: 'isori', with: ['riku', 'akane'], text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
+      { type: 'talk', npc: 'riku', text: 'Find Riku inside the Sanctum', xp: 200, lines: [
+        ['riku', 'We slipped in behind you. White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
+        ['renji', 'Then I take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat, all yours. We hold this door, or nobody’s walking home.'] ] },
+      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
+        say: [['captain', 'Renji Sato. You are early. Your entry is dated for tomorrow.'], ['renji', 'You wrote down a date for me?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
+        after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['renji', 'You never drew. The whole fight, you just stood by the wall.'], ['isori', 'I was hoping you would win.'], ['renji', 'Then we talk.']] },
+      { type: 'talk', npc: 'isori', text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
         ['isori', 'Isori, third captain. I copied the page with your ramen stall on it. I read the rider’s name out loud, and I could not write it.'], ['renji', 'You could have stopped it.'],
         ['isori', 'Yes. I will carry that. Carry this instead: Soryu keeps the ledger behind the banner, and will not come out while the court captains stand.'], ['isori', 'Two of them, in the outer court. Beat them where he can see it, and he has to answer.'] ] },
-      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], with: ['riku', 'akane'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
+      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
         say: [['captain', 'Isori let you through. Then Isori’s name goes in the book beneath yours.'], ['renji', 'You’re going to run out of pages.']],
-        after: [['akane', 'The banner is moving. There’s no wind in here.'], ['riku', 'He’s calling you out by yourself. Classic. We’ll be right behind the pillars.'], ['renji', 'Half a fight. That’s all I need to hold.']] },
-      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:ninefold', 's:overclock'], points: 3,
-        after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['akane', 'He’s right. It goes on past the ward, past the city...'], ['renji', 'Kuroda needs to see this. Let’s go home.']] },
-      { type: 'talk', npc: 'kuroda', with: ['riku', 'akane'], text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
+        after: [['renji', 'The banner is moving. There’s no wind in here.'], ['renji', 'He’s calling me out by myself. Good. That’s how I came.']] },
+      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['s:ninefold', 's:overclock'], points: 3,
+        after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['renji', 'It goes on past the ward. Past the city...'], ['renji', 'Kuroda needs to see this.']] },
+      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
         ['kuroda', 'So the white coats bleed. And one of them can still read a name out loud. That’s worth more than the book.'], ['renji', 'Your name is in here, Kuroda. Nine years ago. Crossed out.'],
-        ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['riku', 'They’ll come for the three of us now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
+        ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['kuroda', 'They will come for the three of you now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
         ['kuroda', 'Past the citadel there is a desert where they throw what is left of us. Take this. It belonged to somebody who made it that far.'] ] } ] },
 ];
 
@@ -313,7 +313,7 @@ const DIALOGUE_DATA = {
     { lines: [['kuroda', 'Riku swings first. Akane worries first. You look first. Between the three of you there is one decent fighter.']] } ],
   vendor: [ { lines: [['vendor', 'Sit, eat. The rider’s bowl is always on the house now.']] } ],
   rider: [
-    { lines: [['rider', 'I remember locking my bike. Then a red mask. Then your friend with the gloves carrying me like a bag of rice.'], ['renji', 'Take a night off.'], ['rider', 'On what this place pays? I’m on again tomorrow.']] },
+    { lines: [['rider', 'I remember locking my bike. Then a red mask. Then you, carrying me like a bag of rice.'], ['renji', 'Take a night off.'], ['rider', 'On what this place pays? I’m on again tomorrow.']] },
     { lines: [['rider', 'I can’t see whatever it is you see. But I walk home by the lanterns now.']] } ],
   isori: [ { lines: [['isori', 'I am copying the ledger. Only the names this time, so that somebody can go and find the families.']] } ],
   broker: [ { lines: [['broker', 'Dead men’s trinkets, fair prices. I do not ask where your yen comes from.']] } ],
@@ -327,7 +327,7 @@ const LORE_DATA = [
   ['Who carries cards', 'Hollowed never do. A Warden sometimes has one in a pocket, a White-Coat Captain a little more often, and an Arc Boss always does the first time. Most nights you go home with yen and nothing else.'],
   ['Renji Sato', 'Twenty-one, finishing a degree he pays for with closing shifts. He is not trying to be a hero. He just refuses to let the people around him get picked off in the dark.'],
   ['Akane Shimizu', 'Twenty-one. Awakened before Renji and never told him. Fights with Crimson Tactical Wards, keeps buying exactly one healing charm too many.'],
-  ['Riku Takahashi', 'Twenty-two. Awakened months ago and enjoying it more than he should. Cyan Kinetic Surge, no brakes. He will always take the hit meant for you.'],
+  ['Riku Takahashi', 'Twenty-two. Awakened months ago and enjoying it more than he should. Cyan Kinetic Surge, no brakes. Checks the south side every night, and says he is only out for a walk.'],
   ['Kuroda', 'The man muttering at the Moss Shrine is a retired Awakened who lost his weapon years ago. He teaches because the alternative is burying students.'],
 ];
 /* name, colour, and the model for the portrait when it is not the same id */

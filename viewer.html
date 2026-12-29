@@ -240,7 +240,6 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);fo
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}#hud.off{opacity:0}#hud.off button{pointer-events:none}
 #obj{--face:var(--bone);--back:var(--ink);color:var(--ink)}#boss .nm h3{font-size:inherit}
-#hint{position:absolute;left:1.9rem;top:13.2rem;display:grid;grid-template-columns:auto 1fr;gap:.34rem .6rem;align-items:center;font-weight:700;font-size:.95rem;padding:.7rem 1.7rem .8rem 0;isolation:isolate}#hint::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -1.9rem;background:var(--ink);opacity:.82;clip-path:polygon(0 0,100% 0,calc(100% - 1rem) 100%,0 100%)}#hint kbd{justify-self:end}
 #modes{display:grid;gap:.35rem;margin:0 0 .7rem .2rem;width:15rem}#modes div{position:relative;padding:.2rem .8rem .34rem;font-weight:900;background:var(--ink);clip-path:var(--slant);font-size:1.02rem}#modes div i{position:absolute;left:0;bottom:0;height:.2rem;width:100%;transform-origin:0 0;background:var(--flare)}
 #wep svg{width:7rem;height:2.1rem}#lv div{position:relative}#lv span{display:block}
 .slot.ready .im{animation:rdy .3s cubic-bezier(.16,1,.3,1)}@keyframes rdy{from{transform:translateY(-.7rem)}}
@@ -254,7 +253,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #toast div{--back:var(--crimson)}body.scene #toast{top:1rem}
 #hurt{position:absolute;inset:0;opacity:0}#hurt svg{width:100%;height:100%}
 /* a new card: lands at the side, never stops the fight */
-#reveal{position:fixed;right:2.4rem;top:12.4rem;pointer-events:none;z-index:4}body.scene #reveal{visibility:hidden}body.scene #reveal *{animation-play-state:paused}
+#reveal{position:fixed;right:2.4rem;top:14.4rem;pointer-events:none;z-index:4}body.scene #reveal{visibility:hidden}body.scene #reveal *{animation-play-state:paused}
 #reveal .pz{display:grid;justify-items:end;animation:prize 3.1s both}#reveal .pz.q{animation-duration:2s}#reveal .card{--w:9.6rem;animation:flip .55s .08s cubic-bezier(.3,.9,.2,1) both}#reveal .card .bk{display:block;background:var(--ink)}
 #reveal .rb{margin:.55rem -2.4rem 0 0;padding:.4rem 2.6rem .55rem 2rem;text-align:right;z-index:2;--face:var(--crimson);--back:var(--ink);--cut:polygon(1.2rem 0,100% 0,100% 100%,0 100%);font-weight:900;font-size:1.35rem;letter-spacing:-.03em;line-height:1.1}#reveal .rb small{display:block;font-size:.92rem;font-weight:700;letter-spacing:0}
 @keyframes flip{from{transform:rotateY(-92deg) rotate(-7deg)}}@keyframes prize{0%{transform:translateX(120%)}9%,88%{transform:none}100%{transform:translateX(120%)}}
@@ -288,13 +287,13 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 
 }
 @media (max-width:980px){
-  #hint{display:none}.chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
+  .chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
   #boss{width:min(27rem,34vw)}#obj{width:17rem}#vit{width:20rem}
 }
 @media (max-width:760px){
   #hud{padding:0}#obj{left:.8rem;top:.8rem;width:min(16rem,60vw)}#obj p{font-size:1.1rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
   #vit{left:.8rem;right:.8rem;bottom:10.6rem;width:auto}#pals{margin-bottom:.5rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
-  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}
+  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}#reveal{top:38%}
   #dlg .bu{left:1rem;bottom:11rem;height:15rem}#dlg.me .bu{right:1rem}#dlg .strip,#dlg.me .strip{left:0;right:0;min-height:10.4rem;padding:1.7rem 1.4rem 2.6rem;--cut:polygon(0 4%,100% 0,100% 97%,0 100%);bottom:1rem}#dlg .strip p{font-size:1.2rem}#dlg .who,#dlg.me .who{left:1rem}#dlg .nx{right:1.4rem;bottom:.8rem}
   #title h1{font-size:19vw}#title .go{flex-wrap:wrap}#title .ring{opacity:.22}
 }
@@ -311,9 +310,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
   <div id="way" class="hide"><i></i><span></span></div>
   <div id="lock" class="hide"><svg viewBox="0 0 48 48"><g fill="#eadfc9" stroke="#0e0c0f" stroke-width="1.5"><path d="M24 0l5 11h-10zM24 48l5-11h-10zM0 24l11-5v10zM48 24l-11-5v10z"/></g></svg></div>
   <div id="obj" class="slab"><em></em><p></p><small></small><div class="ticks"></div></div>
-  <div id="hint" class="hide"></div>
   <div id="purse" class="slab"></div>
-  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button></nav>
+  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button><button class="slab" data-open="pause">Menu<kbd>Esc</kbd></button></nav>
   <div id="vit"><div id="modes"></div><div id="pals"></div>
     <div id="life" class="slab"><div id="lv"><svg viewBox="0 0 100 100"><path fill="#b08a45" d="M50 0L100 50 50 100 0 50Z"/><path fill="#eadfc9" d="M50 6L94 50 50 94 6 50Z"/><path fill="none" stroke="#0e0c0f" stroke-width="1.5" d="M50 12L88 50 50 88 12 50Z"/></svg><div><small>Level</small><span>1</span></div></div>
       <div class="n"><b></b><span></span><em></em></div><div class="bar" id="hp"><b></b><i></i></div><div class="bar" id="sp"><i></i></div>
@@ -359,7 +357,7 @@ import { VRMLoaderPlugin, VRMUtils, VRMHumanoid, VRMSpringBoneManager, VRMSpring
    ===================================================================================== */
 const COMBAT = {
   chainWindow: 4, chainBonus: 1.25, critMul: 1.75, critBase: 0.08, impactFrame: 0.15,
-  spRegen: 5, dashTime: 0.26, dashDist: 5.2, dashRecharge: 1.1, dashCharges: 3, perfectWindow: 0.24,
+  spRegen: 5, runSpeed: 6.6, sprintSpeed: 10, jumpSpeed: 7, dashTime: 0.26, dashDist: 5.2, dashRecharge: 1.1, dashCharges: 3, perfectWindow: 0.24,
   maxLevel: 60, xpNext: l => Math.round(70 + l * 46),
   playerHP: l => 240 + l * 26, playerATK: l => 18 + l * 3.6, enemyScale: l => 1 + (l - 1) * 0.17, enemyAtkScale: l => 1 + (l - 1) * 0.1,
 };
@@ -508,7 +506,7 @@ const ENEMY_DATA = {
       { id: 'wave', name: 'Writ', w: 1, min: 4, max: 13, cd: 5, clip: 's1slow', dur: 1.2, impact: .56, timeline: [ { t: .15, op: 'tele', shape: 'line', at: 'self', len: 13, w: 1.6, dur: .4 }, { t: .56, op: 'proj', kind: 'crescent', speed: 22, life: .6, r: 1.1, m: 1, pierce: true, c1: '#ffffff', c2: '#d9a632', roll: 70, sfx: 'crescent' } ] },
       { id: 'verdict', name: 'Executioner’s Verdict', w: 2, min: 0, max: 5, cd: 10, clip: 'stance', dur: 1.75, impact: 9, timeline: [ { t: .05, op: 'stance', dur: 1.5, counter: { m: 1.9, r: 3.4, a: 140 } } ] },
       { id: 'mirror', name: 'Mirror Step', w: 2, min: 3, max: 12, cd: 9, clip: 'stance', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'mirror', n: 3, r: 6, wind: .75, m: .85 } ] } ] },
-  kagero: { name: 'Kagero', epithet: 'The Pale Arbiter', kanji: '裁', tier: 4, boss: true, look: 'kagero', hp: 4300, atk: 29, speed: 4.4, poise: 190, xp: 1150, yen: [1200, 1200], drop: 1, redrop: .2, relic: 'relic', keep: 3, cool: [.7, 1.5], blood: ['#ff2038', '#1a0208'], aura: ['#ff2038', '#0a0005'],
+  kagero: { name: 'Kagero', epithet: 'The Pale Arbiter', kanji: '裁', tier: 4, boss: true, look: 'kagero', hp: 3200, atk: 29, speed: 4.4, poise: 190, xp: 1150, yen: [1200, 1200], drop: 1, redrop: .2, relic: 'relic', keep: 3, cool: [.7, 1.5], blood: ['#ff2038', '#1a0208'], aura: ['#ff2038', '#0a0005'],
     phase: { at: .5, sky: 'blood', name: 'False Horizon', force: 'skysplit', cool: .7 },
     skills: [
       { id: 'cut', name: 'Arbiter’s Cut', w: 3, min: 0, max: 4.4, cd: 1.6, clip: 'boss3', dur: 1.75, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 2, dur: .1 }, { t: .5, op: 'slash', r: 3.8, w: .55, arc: 200, roll: 16, dir: 1, c1: '#ffe2e2', c2: '#d8102c', life: .28, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 3.9, a: 160, m: .9, kb: 3, sfx: 'swingHeavy' }, { t: .86, op: 'lunge', d: 1.8, dur: .1 }, { t: .94, op: 'slash', r: 3.8, w: .55, arc: 200, roll: -20, dir: -1, c1: '#ffe2e2', c2: '#d8102c', life: .28, ink: 1 }, { t: .94, op: 'strike', shape: 'cone', r: 3.9, a: 160, m: .9, kb: 6, sfx: 'swingHeavy' } ] },
@@ -516,7 +514,7 @@ const ENEMY_DATA = {
       { id: 'step', name: 'Hollow Step', w: 2, min: 4, max: 20, cd: 5, clip: 'heavySlam', dur: 1.45, impact: .78, timeline: [ { t: .12, op: 'blink', d: 2.4 }, { t: .2, op: 'tele', shape: 'circle', at: 'self', r: 4, dur: .58 }, { t: .78, op: 'strike', shape: 'circle', at: 'mark', r: 4, m: 1.3, kb: 8, shake: .8, sfx: 'thud' }, { t: .78, op: 'spikes', kind: 'obsidian', pattern: 'ring', at: 'mark', n: 12, h: 2.2, rr: 3.3, life: .8 } ] },
       { id: 'gravebloom', name: 'Grave Bloom', w: 2, min: 0, max: 20, cd: 8, clip: 'groundCast', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'tele', every: .22, reps: 3, shape: 'circle', at: 'target', r: 2.3, dur: .75, boom: { m: 1.05, spikes: 4, h: 3 } } ] },
       { id: 'skysplit', name: 'Sky-Split Reckoning', w: 1, min: 0, max: 40, cd: 17, phase: 2, armor: true, clip: 'levitate', dur: 4.3, impact: 2.95, timeline: [ { t: 0, op: 'sfx', id: 'darkSun' }, { t: 0, op: 'float', y: 3.4, dur: 3.1 }, { t: .15, op: 'darkSun', charge: 2.6, r: 7.5, m: 2.4, hazards: 5, hr: 2.3, hdur: 7 } ] } ] },
-  soryu: { name: 'Soryu', epithet: 'The Iron Banner', kanji: '旗', tier: 4, boss: true, look: 'soryu', hp: 5400, atk: 32, speed: 3.9, poise: 240, xp: 2400, yen: [2400, 2400], drop: 1, redrop: .25, keep: 3.6, cool: [.6, 1.4], blood: ['#8fc7ff', '#0a1626'], aura: ['#8fc7ff', '#050d1a'],
+  soryu: { name: 'Soryu', epithet: 'The Iron Banner', kanji: '旗', tier: 4, boss: true, look: 'soryu', hp: 4200, atk: 32, speed: 3.9, poise: 240, xp: 2400, yen: [2400, 2400], drop: 1, redrop: .25, keep: 3.6, cool: [.6, 1.4], blood: ['#8fc7ff', '#0a1626'], aura: ['#8fc7ff', '#050d1a'],
     phase: { at: .5, sky: 'blood', name: 'Raised Standard', force: 'bannerfall', cool: .6 },
     skills: [
       { id: 'thrust', name: 'Banner Thrust', w: 3, min: 0, max: 7.5, cd: 2, clip: 'thrust', dur: 1.3, impact: .56, timeline: [ { t: .08, op: 'tele', shape: 'line', at: 'self', len: 8, w: 1.7, dur: .46 }, { t: .54, op: 'lunge', d: 4, dur: .12 }, { t: .56, op: 'strike', shape: 'line', at: 'mark', len: 8.5, w: 1.8, m: 1.2, kb: 7, shake: .4, sfx: 'swingHeavy' }, { t: .56, op: 'ring', off: 3, r: 2.2, c: '#a9d4ff', life: .3 } ] },
@@ -557,62 +555,62 @@ const DISTRICT_DATA = {
 };
 
 /* One connected quest per arc. type: talk (npc, lines) | slay (enemies wait at `at`; say = words before
-   the fight, after = words once it is over) | boss | warp. with: friends who walk with you during that
-   step. flag: set when the step is done; an npc with `needs` appears once that flag is set. */
+   the fight, after = words once it is over) | boss | warp. Every step is played alone:
+   friends give quests, advice and charms, and never fight in one. flag: set when the step is done; an npc with `needs` appears once that flag is set. */
 const STORY_ARC_DATA = [
   { id: 1, title: 'Awakening', quest: 'The Missing Rider', district: 'kurosawa', levels: 'Lv 1–10', playable: true, boss: 'Kagero, The Pale Arbiter',
-    text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail with Riku and Akane, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
+    text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail alone, on tips from the people who live there, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
     unlocks: 'Second tier of the Skill Tree, and the gate to Shirono Sanctum.',
     steps: [
       { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['w:wraps', 's:piston'], lines: [
         ['riku', 'There he is. First night with your eyes open and you’re still standing. Respect.'], ['renji', 'You said you needed a hand.'],
-        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'Take my spare wraps. If something ate that kid’s shift, I want to hit it twice.'] ] },
-      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], with: ['riku'], text: 'Search the cross street with Riku', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
-        say: [['riku', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it.'], ['riku', 'Then let’s not disappoint them.']],
-        after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['riku', 'So nobody got lost on the way out. Somebody took them on the way home.'], ['renji', 'The Stall Keeper wrote this tag. Let’s ask who was watching.']] },
-      { type: 'talk', npc: 'vendor', with: ['riku'], text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
+        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take my spare wraps. If something ate that kid’s shift, hit it twice for me.'] ] },
+      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
+        say: [['renji', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it. Fine. Here I am.']],
+        after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['renji', 'So nobody got lost on the way out. Somebody took them on the way home. The Stall Keeper wrote this tag. I’ll start there.']] },
+      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
         ['vendor', 'That’s my handwriting. Where did you find it?'], ['renji', 'By the bike. Did anybody ask about your rider tonight?'],
         ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It burns to the touch.'] ] },
-      { type: 'talk', npc: 'akane', with: ['riku'], text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
+      { type: 'talk', npc: 'akane', text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
         ['akane', 'You showed that mark to people? Do you want it on your own door next?'], ['renji', 'You know what it is.'],
-        ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I’m coming with you. Somebody has to carry the charms.'] ] },
-      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], with: ['riku', 'akane'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
-        say: [['akane', 'Four of them already, standing on it like it’s a bus stop.'], ['riku', 'You open, I crack their guard, Akane covers. Go!']],
-        after: [['akane', 'The mark is dead. But look at the chalk. Bone dust and card shavings. You can’t buy that in a shop.'], ['riku', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions.'], ['renji', 'Then we’ll ask some.']] },
-      { type: 'talk', npc: 'broker', with: ['riku', 'akane'], text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
-        ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['akane', 'That was the rider’s money.'],
+        ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I have a whole row of doors to ward before it spreads, so the mark is yours. Take the charms. All of them.'] ] },
+      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
+        say: [['renji', 'Four of them already, standing on it like it’s a bus stop.'], ['renji', 'Last stop. Everybody off.']],
+        after: [['renji', 'The mark is dead. But this chalk is bone dust and card shavings. You can’t buy that in a shop.'], ['renji', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions. I will.']] },
+      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
+        ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['renji', 'That was the rider’s money.'],
         ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the staff off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
-      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], with: ['riku', 'akane'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
-        say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You three were not on tonight’s page.'], ['riku', 'Write us in, then.']],
-        after: [['akane', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['riku', 'I’ll get them back to the stall. You heard the name he dropped?'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He knows.']] },
-      { type: 'talk', npc: 'kuroda', with: ['akane'], text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
+      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
+        say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You were not on tonight’s page.'], ['renji', 'Write me in, then.']],
+        after: [['renji', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['rider', '...Did the last order get there?'], ['renji', 'Every bowl. Come on, lean on me. I’ll get you back to the stall.'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He’ll know that name.']] },
+      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
         ['kuroda', 'You brought somebody back. In nine years I have seen that happen twice. Then you’re worth ten minutes of a tired man’s night.'], ['renji', 'Who is Kagero?'],
         ['kuroda', 'The one your collector reports to. That one is not Hollowed, kid. That is management. Counts heads in the plaza, and tonight the count came up one short.'], ['renji', 'What are these cards? They moved my hands for me.'],
-        ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['akane', 'Riku and I will close the streets around the plaza. When Kagero stops looking at us, we come in.'] ] },
-      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], allies: ['riku', 'akane'], alliesAt: .5, xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
-        after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your names... already in the margin.'], ['akane', 'The gate just opened by itself. Riku and I will go through first. Don’t you dare be late.']] },
-      { type: 'warp', to: 'shirono', text: 'Follow your friends through the gate north of the plaza', at: [0, -56] } ] },
+        ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['kuroda', 'Your two friends will keep people out of the plaza. What happens inside it is yours alone. Halfway through, Kagero stops counting. Do not slow down when that happens.'] ] },
+      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
+        after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your name... already in the margin.'], ['renji', 'It just opened by itself. Then I’ll go and read it.']] },
+      { type: 'warp', to: 'shirono', text: 'Go through the gate north of the plaza', at: [0, -56] } ] },
   { id: 2, title: 'The Hidden Order', quest: 'Names in the Ledger', district: 'shirono', levels: 'Lv 11–22', playable: true, boss: 'Soryu, The Iron Banner',
     text: 'Behind the gate stands a chalk-white citadel where the ledger is kept. Its White-Coat Captains are not monsters. They are disciplined people who keep the harvest on schedule, and one of them is tired of it.',
     unlocks: 'Legendary, Mythic, Unreal and Secret drops.',
     steps: [
-      { type: 'talk', npc: 'riku', text: 'Regroup with Riku inside the Sanctum', xp: 200, lines: [
-        ['riku', 'White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
-        ['renji', 'Then we take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat. After you, my guy.'] ] },
-      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], with: ['riku', 'akane'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
-        say: [['captain', 'Renji Sato. Riku Takahashi. Akane Shimizu. You are early. Your entries are dated for tomorrow.'], ['akane', 'You wrote down a date for us?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
-        after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['riku', 'That one never drew. The whole fight, just stood by the wall.'], ['renji', 'Then we talk.']] },
-      { type: 'talk', npc: 'isori', with: ['riku', 'akane'], text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
+      { type: 'talk', npc: 'riku', text: 'Find Riku inside the Sanctum', xp: 200, lines: [
+        ['riku', 'We slipped in behind you. White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
+        ['renji', 'Then I take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat, all yours. We hold this door, or nobody’s walking home.'] ] },
+      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
+        say: [['captain', 'Renji Sato. You are early. Your entry is dated for tomorrow.'], ['renji', 'You wrote down a date for me?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
+        after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['renji', 'You never drew. The whole fight, you just stood by the wall.'], ['isori', 'I was hoping you would win.'], ['renji', 'Then we talk.']] },
+      { type: 'talk', npc: 'isori', text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
         ['isori', 'Isori, third captain. I copied the page with your ramen stall on it. I read the rider’s name out loud, and I could not write it.'], ['renji', 'You could have stopped it.'],
         ['isori', 'Yes. I will carry that. Carry this instead: Soryu keeps the ledger behind the banner, and will not come out while the court captains stand.'], ['isori', 'Two of them, in the outer court. Beat them where he can see it, and he has to answer.'] ] },
-      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], with: ['riku', 'akane'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
+      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
         say: [['captain', 'Isori let you through. Then Isori’s name goes in the book beneath yours.'], ['renji', 'You’re going to run out of pages.']],
-        after: [['akane', 'The banner is moving. There’s no wind in here.'], ['riku', 'He’s calling you out by yourself. Classic. We’ll be right behind the pillars.'], ['renji', 'Half a fight. That’s all I need to hold.']] },
-      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:ninefold', 's:overclock'], points: 3,
-        after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['akane', 'He’s right. It goes on past the ward, past the city...'], ['renji', 'Kuroda needs to see this. Let’s go home.']] },
-      { type: 'talk', npc: 'kuroda', with: ['riku', 'akane'], text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
+        after: [['renji', 'The banner is moving. There’s no wind in here.'], ['renji', 'He’s calling me out by myself. Good. That’s how I came.']] },
+      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['s:ninefold', 's:overclock'], points: 3,
+        after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['renji', 'It goes on past the ward. Past the city...'], ['renji', 'Kuroda needs to see this.']] },
+      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
         ['kuroda', 'So the white coats bleed. And one of them can still read a name out loud. That’s worth more than the book.'], ['renji', 'Your name is in here, Kuroda. Nine years ago. Crossed out.'],
-        ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['riku', 'They’ll come for the three of us now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
+        ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['kuroda', 'They will come for the three of you now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
         ['kuroda', 'Past the citadel there is a desert where they throw what is left of us. Take this. It belonged to somebody who made it that far.'] ] } ] },
 ];
 
@@ -651,7 +649,7 @@ const DIALOGUE_DATA = {
     { lines: [['kuroda', 'Riku swings first. Akane worries first. You look first. Between the three of you there is one decent fighter.']] } ],
   vendor: [ { lines: [['vendor', 'Sit, eat. The rider’s bowl is always on the house now.']] } ],
   rider: [
-    { lines: [['rider', 'I remember locking my bike. Then a red mask. Then your friend with the gloves carrying me like a bag of rice.'], ['renji', 'Take a night off.'], ['rider', 'On what this place pays? I’m on again tomorrow.']] },
+    { lines: [['rider', 'I remember locking my bike. Then a red mask. Then you, carrying me like a bag of rice.'], ['renji', 'Take a night off.'], ['rider', 'On what this place pays? I’m on again tomorrow.']] },
     { lines: [['rider', 'I can’t see whatever it is you see. But I walk home by the lanterns now.']] } ],
   isori: [ { lines: [['isori', 'I am copying the ledger. Only the names this time, so that somebody can go and find the families.']] } ],
   broker: [ { lines: [['broker', 'Dead men’s trinkets, fair prices. I do not ask where your yen comes from.']] } ],
@@ -665,7 +663,7 @@ const LORE_DATA = [
   ['Who carries cards', 'Hollowed never do. A Warden sometimes has one in a pocket, a White-Coat Captain a little more often, and an Arc Boss always does the first time. Most nights you go home with yen and nothing else.'],
   ['Renji Sato', 'Twenty-one, finishing a degree he pays for with closing shifts. He is not trying to be a hero. He just refuses to let the people around him get picked off in the dark.'],
   ['Akane Shimizu', 'Twenty-one. Awakened before Renji and never told him. Fights with Crimson Tactical Wards, keeps buying exactly one healing charm too many.'],
-  ['Riku Takahashi', 'Twenty-two. Awakened months ago and enjoying it more than he should. Cyan Kinetic Surge, no brakes. He will always take the hit meant for you.'],
+  ['Riku Takahashi', 'Twenty-two. Awakened months ago and enjoying it more than he should. Cyan Kinetic Surge, no brakes. Checks the south side every night, and says he is only out for a walk.'],
   ['Kuroda', 'The man muttering at the Moss Shrine is a retired Awakened who lost his weapon years ago. He teaches because the alternative is burying students.'],
 ];
 /* name, colour, and the model for the portrait when it is not the same id */
@@ -772,7 +770,7 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
         { id: 'copy', name: 'Carbon Copy', w: 2, min: 3, max: 13, cd: 9, clip: 'stance', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'mirror', n: 4, r: 6.5, wind: .75, m: .8 } ] },
         { id: 'verdict', name: 'Objection', w: 1, min: 0, max: 5, cd: 12, clip: 'stance', dur: 1.7, impact: 9, timeline: [ { t: .05, op: 'stance', dur: 1.4, counter: { m: 1.8, r: 3.4, a: 140 } } ] } ] },
 
-    vespera: { name: 'Vespera', epithet: 'The Hollow Crown', kanji: '冠', tier: 4, boss: true, look: 'vespera', hp: 5600, atk: 32, speed: 4.6, poise: 230, xp: 700, yen: [4200, 4200], drop: 1, redrop: .3, relic: 'crown', keep: 5, cool: [.6, 1.4], blood: ['#a278ff', '#120a20'], aura: ['#c7adff', '#0c0716'],
+    vespera: { name: 'Vespera', epithet: 'The Hollow Crown', kanji: '冠', tier: 4, boss: true, look: 'vespera', hp: 3500, atk: 32, speed: 4.6, poise: 230, xp: 700, yen: [4200, 4200], drop: 1, redrop: .3, relic: 'crown', keep: 5, cool: [.6, 1.4], blood: ['#a278ff', '#120a20'], aura: ['#c7adff', '#0c0716'],
       phase: { at: .5, sky: 'blood', name: 'Every Name I Kept', force: 'choir', cool: .6 },
       skills: [
         { id: 'reap', name: 'Pale Harvest', w: 3, min: 0, max: 4.8, cd: 1.8, clip: 'boss3', dur: 1.7, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 2.2, dur: .1 }, { t: .5, op: 'slash', r: 4.2, w: .6, arc: 230, roll: 8, dir: 1, c1: '#ffffff', c2: '#7a4cff', life: .3, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 4.2, a: 190, m: .9, kb: 3, sfx: 'swingHeavy' }, { t: .94, op: 'slash', r: 4.6, w: .6, arc: 330, roll: -6, dir: -1, c1: '#ffffff', c2: '#7a4cff', life: .32, ink: 1 }, { t: .94, op: 'strike', shape: 'circle', r: 4.5, m: .95, kb: 6, sfx: 'swingHeavy' } ] },
@@ -781,7 +779,7 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
         { id: 'veil', name: 'Behind the Veil', w: 2, min: 3, max: 20, cd: 6, clip: 'heavySlam', dur: 1.5, impact: .8, timeline: [ { t: .12, op: 'blink', d: 2.6 }, { t: .2, op: 'tele', shape: 'circle', at: 'self', r: 4.2, dur: .6 }, { t: .8, op: 'strike', shape: 'circle', at: 'mark', r: 4.2, m: 1.25, kb: 8, shake: .8, sfx: 'thud' }, { t: .8, op: 'spikes', kind: 'obsidian', pattern: 'ring', at: 'mark', n: 14, h: 2.6, rr: 3.5, life: .8 } ] },
         { id: 'choir', name: 'The Choir', w: 2, min: 0, max: 40, cd: 15, phase: 2, armor: true, clip: 'levitate', dur: 4, impact: 1, timeline: [ { t: 0, op: 'sfx', id: 'darkSun' }, { t: 0, op: 'float', y: 3, dur: 3.2 }, { t: .1, op: 'portals', n: 7, life: 3.4, c1: '#f1e8ff', c2: '#6a3cff' }, { t: .7, op: 'proj', every: .17, reps: 12, kind: 'needle', speed: 20, life: 1.3, r: .6, m: .42, homing: 1.2, alt: 2.2, y: 1.4, c1: '#ffffff', c2: '#a278ff', sfx: 'spear' }, { t: .5, op: 'tele', every: .3, reps: 8, shape: 'circle', at: 'target', scatter: 2.6, r: 2.1, dur: .85, boom: { m: 1, spikes: 3, h: 3.2 } } ] } ] },
 
-    raizen: { name: 'Raizen', epithet: 'The Severed King', kanji: '雷', tier: 4, boss: true, look: 'raizen', hp: 6400, atk: 34, speed: 4.8, poise: 280, xp: 800, yen: [6800, 6800], drop: 1, redrop: .3, relic: 'coil', keep: 3, cool: [.5, 1.2], blood: ['#4fc4ff', '#04101c'], aura: ['#9fe4ff', '#030b14'],
+    raizen: { name: 'Raizen', epithet: 'The Severed King', kanji: '雷', tier: 4, boss: true, look: 'raizen', hp: 5300, atk: 34, speed: 4.8, poise: 280, xp: 800, yen: [6800, 6800], drop: 1, redrop: .3, relic: 'coil', keep: 3, cool: [.5, 1.2], blood: ['#4fc4ff', '#04101c'], aura: ['#9fe4ff', '#030b14'],
       phase: { at: .5, sky: 'blood', name: 'Off the Grid', force: 'overload', cool: .5 },
       skills: [
         { id: 'fists', name: 'Three-Phase', w: 3, min: 0, max: 5, cd: 1.8, clip: 'boss3', dur: 1.7, impact: .5, timeline: [ { t: .4, op: 'lunge', d: 2.6, dur: .1 }, { t: .5, op: 'strike', shape: 'cone', r: 3.4, a: 120, m: .85, kb: 3, fx: 'volt', sfx: 'punchHeavy' }, { t: .5, op: 'boltStar', n: 6, r: 3, c1: '#ffffff', c2: '#38b8ff', life: .25 }, { t: .84, op: 'lunge', d: 2.6, dur: .1 }, { t: .94, op: 'strike', shape: 'cone', r: 3.6, a: 140, m: 1.05, kb: 7, shake: .5, fx: 'volt', sfx: 'thunder' }, { t: .94, op: 'boltStar', n: 11, r: 4.4, c1: '#ffffff', c2: '#38b8ff', life: .35 } ] },
@@ -790,7 +788,7 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
         { id: 'earth', name: 'Earth Fault', w: 2, min: 0, max: 6, cd: 5, clip: 'stomp', dur: 1.5, impact: .72, timeline: [ { t: .08, op: 'tele', shape: 'circle', at: 'self', r: 5, dur: .62 }, { t: .7, op: 'strike', shape: 'circle', at: 'mark', r: 5, m: 1.3, kb: 10, shake: .8, fx: 'volt', sfx: 'thunder' }, { t: .7, op: 'boltStar', n: 14, r: 5.6, c1: '#ffffff', c2: '#38b8ff', life: .4 }, { t: .7, op: 'ring', at: 'mark', r: 5.6, c: '#7ce9ff', life: .4 } ] },
         { id: 'overload', name: 'Overload', w: 2, min: 0, max: 40, cd: 15, phase: 2, armor: true, clip: 'levitate', dur: 3.9, impact: .9, timeline: [ { t: 0, op: 'sfx', id: 'voltCharge' }, { t: 0, op: 'float', y: 2.4, dur: 3.1 }, { t: .12, op: 'tele', every: .18, reps: 14, shape: 'circle', at: 'target', scatter: 4, r: 2.1, dur: .78, boom: { m: 1, spikes: 2, h: 5 } }, { t: .5, op: 'boltStar', every: .4, reps: 6, n: 9, r: 5, c1: '#ffffff', c2: '#38b8ff', life: .3 } ] } ] },
 
-    architect: { name: 'The Nameless Architect', epithet: 'Author of the Veil', kanji: '白', tier: 4, boss: true, look: 'architect', hp: 7600, atk: 35, speed: 4.4, poise: 320, xp: 850, yen: [9999, 9999], drop: 1, redrop: .35, relic: 'quill', keep: 5, cool: [.5, 1.1], blood: ['#ff2a3c', '#050506'], aura: ['#ffffff', '#050506'],
+    architect: { name: 'The Nameless Architect', epithet: 'Author of the Veil', kanji: '白', tier: 4, boss: true, look: 'architect', hp: 5100, atk: 35, speed: 4.4, poise: 320, xp: 850, yen: [9999, 9999], drop: 1, redrop: .35, relic: 'quill', keep: 5, cool: [.5, 1.1], blood: ['#ff2a3c', '#050506'], aura: ['#ffffff', '#050506'],
       phase: { at: .5, sky: 'blood', name: 'Second Draft', force: 'blackout', cool: .45 },
       skills: [
         { id: 'line', name: 'Ruled Line', w: 3, min: 0, max: 9, cd: 2, clip: 's1slow', dur: 1.35, impact: .54, timeline: [ { t: .06, op: 'tele', shape: 'line', at: 'self', len: 10, w: 2, dur: .46 }, { t: .52, op: 'lunge', d: 5, dur: .1 }, { t: .54, op: 'slash', r: 4.2, w: .5, arc: 210, roll: 0, dir: 1, c1: '#ffffff', c2: '#c2202e', life: .28, ink: 1 }, { t: .54, op: 'strike', shape: 'line', at: 'mark', len: 10.5, w: 2.1, m: 1.15, kb: 6, shake: .4, sfx: 'swingHeavy' } ] },
@@ -828,22 +826,22 @@ STORY_ARC_DATA.push(
     steps: [
       { type: 'talk', in: 'shirono', npc: 'isori', text: 'Ask Isori about the gate behind the court', xp: 1100, flag: 'ashway', lines: [
         ['isori', 'The gate past the court is for the carts. They go out full and come back empty. Captains are not told what is in them.'], ['renji', 'And you never asked.'],
-        ['isori', 'I asked once. Soryu told me it was ash.'], ['isori', 'I have found the entry that replaced your teacher’s. Nine years ago, same hand, same ink. The name is Vespera. The place is the dunes.'], ['renji', 'Then that’s where we’re going. Open it.'] ] },
+        ['isori', 'I asked once. Soryu told me it was ash.'], ['isori', 'I have found the entry that replaced your teacher’s. Nine years ago, same hand, same ink. The name is Vespera. The place is the dunes.'], ['renji', 'Then that’s where I’m going. Open it.'] ] },
       { type: 'talk', npc: 'akane', text: 'Find Akane at the salvagers’ camp in the Ash Dunes', xp: 1250, lines: [
         ['akane', 'Look at it. Every one of those was in somebody’s hand.'], ['renji', 'How many?'], ['akane', 'I stopped at four hundred. That was the first hill.'],
-        ['akane', 'The people camping here dig for cards. They say something started digging back. Come on, before they lose another one.'] ] },
-      { type: 'slay', at: [0, 23], enemies: ['gleaner', 'gleaner', 'gleaner', 'gleaner'], with: ['riku', 'akane'], text: 'Drive the gleaners off the salvagers’ dig', fight: 'Clear the dig', xp: 1550,
-        say: [['riku', 'They’re not eating anybody. They’re sorting. Swords there, spears there.'], ['akane', 'They’re picking out the cards that still glow.'], ['renji', 'Not tonight.']],
-        after: [['riku', 'Hey. This card just... said something. Tell me you heard that.'], ['akane', 'I heard it.'], ['renji', 'Somebody at that camp knows why. The one who never looks up.']] },
+        ['akane', 'The people camping here dig for cards. They say something started digging back. I’m staying with the hurt ones. Go, before they lose another.'] ] },
+      { type: 'slay', at: [0, 23], enemies: ['gleaner', 'gleaner', 'gleaner', 'gleaner'], text: 'Drive the gleaners off the salvagers’ dig', fight: 'Clear the dig', xp: 1550,
+        say: [['renji', 'They’re not eating anybody. They’re sorting. Swords there, spears there.'], ['renji', 'And picking out the cards that still glow. Not tonight.']],
+        after: [['renji', 'This card just... said something.'], ['renji', 'There’s nobody else out here. Somebody at that camp knows why. The one who never looks up.']] },
       { type: 'talk', npc: 'sumire', text: 'Ask the salvager who listens to cards', xp: 1550, reward: ['a:scarf'], lines: [
         ['sumire', 'Sumire. I dig. I used to sell what I dug. Then one of them asked me what day it was.'], ['renji', 'The cards are alive?'],
         ['sumire', 'The bright ones are people. All of them that would fit, pressed flat. Yours too. Go on, listen to it. It likes you, if that helps.'], ['renji', '...It knows my name.'],
         ['sumire', 'A girl walked in here nine years ago with somebody else’s number on her sleeve. She was supposed to be pressed like the rest. She sat down with them instead, and she never got up. The Hollow Crown, they call her now.'], ['renji', 'Vespera.'], ['sumire', 'She keeps the carts away from them. She will think you are a cart.'] ] },
-      { type: 'slay', at: [0, 4], enemies: ['crownguard', 'crownguard', 'gleaner', 'gleaner'], with: ['riku', 'akane'], text: 'Get past the guard before the ring', fight: 'Break the guard', xp: 1700,
-        say: [['crownguard', 'No more carts. The crown has said it. Nothing else leaves the sand.'], ['renji', 'We’re not here to take them. We’re here about Kuroda.'], ['crownguard', 'Then you are here to take her.']],
-        after: [['akane', 'There was nobody in the armour. Just a card, tucked in where the heart goes.'], ['riku', 'They volunteered. She didn’t make them.'], ['renji', 'Put them back in the sand. Standing up.']] },
-      { type: 'boss', enemy: 'vespera', text: 'Reach the Hollow Crown in the ring of columns', at: [0, -20], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:requiem'], points: 3, xp: 2000, flag: 'crownfell',
-        after: [['vespera', 'You put my guard back in the sand. Standing up. Carts do not do that.'], ['renji', 'Kuroda’s been sitting at a shrine for nine years. Waiting for the page to turn back.'], ['vespera', 'He was meant to forget me. That was the entire point.'], ['akane', 'He never even told us you existed. He just gets quiet and says “students”.'], ['vespera', '...Is he here?']] },
+      { type: 'slay', at: [0, 4], enemies: ['crownguard', 'crownguard', 'gleaner', 'gleaner'], text: 'Get past the guard before the ring', fight: 'Break the guard', xp: 1700,
+        say: [['crownguard', 'No more carts. The crown has said it. Nothing else leaves the sand.'], ['renji', 'I’m not here to take them. I’m here about Kuroda.'], ['crownguard', 'Then you are here to take her.']],
+        after: [['renji', 'There was nobody in the armour. Just a card, tucked in where the heart goes.'], ['renji', 'They volunteered. She didn’t make them.'], ['renji', 'Back in the sand, then. Standing up.']] },
+      { type: 'boss', enemy: 'vespera', text: 'Reach the Hollow Crown in the ring of columns', at: [0, -20], reward: ['s:requiem'], points: 3, xp: 2000, flag: 'crownfell',
+        after: [['vespera', 'You put my guard back in the sand. Standing up. Carts do not do that.'], ['renji', 'Kuroda’s been sitting at a shrine for nine years. Waiting for the page to turn back.'], ['vespera', 'He was meant to forget me. That was the entire point.'], ['renji', 'He never even told me you existed. He just gets quiet and says “students”.'], ['vespera', '...Is he here?']] },
       { type: 'talk', npc: 'kuroda', text: 'Bring Kuroda and Vespera together', xp: 2150, flag: 'spireway', points: 2, lines: [
         ['kuroda', 'You got tall.'], ['vespera', 'You got old. I told you not to wait.'], ['kuroda', 'You told me a great many things. You were twenty. I was supposed to be the one who went.'],
         ['vespera', 'Then listen now, teacher. The carts do not stop here. They take the brightest ones up the iron road, to the Spire, and burn them to keep the lights on.'], ['renji', 'What lights?'], ['vespera', 'All of them. Every lamp in your city.'],
@@ -853,22 +851,22 @@ STORY_ARC_DATA.push(
     steps: [
       { type: 'talk', npc: 'riku', text: 'Take the ash road and meet Riku in Kurogane Spire', xp: 1950, lines: [
         ['riku', 'My hair’s standing up. That’s not a mood, that’s the floor.'], ['renji', 'Where are we?'], ['riku', 'Under the city. Or over it. I can see the ward from that window, and it’s upside down in the rain.'],
-        ['akane', 'Every flash, a cart empties into the big coil. I counted eleven since we got here.'], ['riku', 'So we go break the big coil. Simple night, for once.'] ] },
-      { type: 'slay', at: [0, 23], enemies: ['livewire', 'livewire', 'livewire', 'livewire'], with: ['riku', 'akane'], text: 'Cut through the loose current on the lower deck', fight: 'Ground the livewires', xp: 2200,
-        say: [['akane', 'Those were cards an hour ago. It burns them, and this is what drips off.'], ['riku', 'Then let’s not leave them like this.']],
-        after: [['riku', 'Somebody’s whistling. Up here. In this.'], ['renji', 'Under the tarp. Human. He’s got a lunchbox.']] },
+        ['akane', 'Every flash, a cart empties into the big coil. I counted eleven since we got here.'], ['riku', 'So go break the big coil. My wraps short out in here, so it has to be you. Simple night, for once.'] ] },
+      { type: 'slay', at: [0, 23], enemies: ['livewire', 'livewire', 'livewire', 'livewire'], text: 'Cut through the loose current on the lower deck', fight: 'Ground the livewires', xp: 2200,
+        say: [['renji', 'These were cards an hour ago. It burns them, and this is what drips off.'], ['renji', 'I’m not leaving them like this.']],
+        after: [['renji', 'Somebody’s whistling. Up here. In this.'], ['renji', 'Under the tarp. Human. He’s got a lunchbox.']] },
       { type: 'talk', npc: 'genzo', text: 'Talk to the man with the lunchbox', xp: 2200, reward: ['a:mask'], lines: [
         ['genzo', 'Genzo, maintenance. Thirty-one years. Don’t touch the blue lines. Don’t touch the copper either.'], ['renji', 'You keep this thing running?'],
         ['genzo', 'I keep it from exploding. There’s a difference, and the difference is about nine million people.'], ['genzo', 'It pulls the nightmares off the city every night, so nobody dreams the same dream at once. If they ever did, something would hear them. That’s what the king says.'],
-        ['akane', 'And it runs on people.'], ['genzo', 'It used to run on lightning. Then the storm got tired. He never told us what went in the carts. I knew, though. You know a thing like that.'], ['renji', 'Show me where to cut it.'] ] },
-      { type: 'slay', at: [0, 4], enemies: ['foreman', 'foreman', 'livewire', 'livewire'], with: ['riku', 'akane'], text: 'Break the relay crew feeding the coil', fight: 'Stop the relay crew', xp: 2400, flag: 'recalled',
+        ['renji', 'And it runs on people.'], ['genzo', 'It used to run on lightning. Then the storm got tired. He never told us what went in the carts. I knew, though. You know a thing like that.'], ['renji', 'Show me where to cut it.'] ] },
+      { type: 'slay', at: [0, 4], enemies: ['foreman', 'foreman', 'livewire', 'livewire'], text: 'Break the relay crew feeding the coil', fight: 'Stop the relay crew', xp: 2400, flag: 'recalled',
         say: [['foreman', 'Shift isn’t over. Put your hands on the rail, or get off my floor.'], ['renji', 'Your cart’s talking. Can’t you hear it?'], ['foreman', 'You learn not to.']],
-        after: [['akane', 'White coats on the stair. A lot of them.'], ['riku', 'I’ve got maybe one more fight in me before I need a sandwich.'], ['renji', 'Wait. That’s Isori in front.']] },
-      { type: 'talk', npc: 'isori', with: ['riku', 'akane'], text: 'Hear what Isori brought up the stair', xp: 2400, reward: ['s:eclipse'], lines: [
-        ['isori', 'The order was to bring every captain and stop you. I brought every captain.'], ['riku', 'Isori, my guy, I need you to finish that sentence quickly.'],
+        after: [['renji', 'White coats on the stair. A lot of them. I’ve got maybe one more fight in me.'], ['renji', 'Wait. That’s Isori in front.']] },
+      { type: 'talk', npc: 'isori', text: 'Hear what Isori brought up the stair', xp: 2400, reward: ['s:eclipse'], lines: [
+        ['isori', 'The order was to bring every captain and stop you. I brought every captain.'], ['renji', 'Isori. Finish that sentence quickly.'],
         ['isori', 'I read them the names first. All the way up. Four hundred steps. By the two hundredth, they were reading with me.'], ['isori', 'They are taking the carts back down. Nobody else is burned tonight. That leaves the king with one floor of lightning and no fuel.'], ['renji', 'Thank you.'], ['isori', 'Do not thank me. Go and be quick. When it starves, it will take from him.'] ] },
-      { type: 'boss', enemy: 'raizen', text: 'Face the king at the great coil', at: [0, -20], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:kingbolt'], points: 3, xp: 2650,
-        after: [['raizen', 'Eleven years. I cut my own name off so that it could not call me down. Do you know what you have switched off?'], ['renji', 'A furnace full of people.'], ['raizen', 'Yes. And a lullaby. Look up.'], ['akane', 'Renji... the sky’s got a crease in it.'], ['raizen', 'They are all dreaming at once now. It has heard them. Somebody will have to go and answer.']] },
+      { type: 'boss', enemy: 'raizen', text: 'Face the king at the great coil', at: [0, -20], reward: ['s:kingbolt'], points: 3, xp: 2650,
+        after: [['raizen', 'Eleven years. I cut my own name off so that it could not call me down. Do you know what you have switched off?'], ['renji', 'A furnace full of people.'], ['raizen', 'Yes. And a lullaby. Look up.'], ['renji', '...The sky’s got a crease in it.'], ['raizen', 'They are all dreaming at once now. It has heard them. Somebody will have to go and answer.']] },
       { type: 'talk', npc: 'genzo', text: 'Ask Genzo what is happening to the coil', xp: 2650, flag: 'dreamway', points: 2, lines: [
         ['genzo', 'She’s off. First quiet I’ve heard since I was twenty-eight. Listen to that. That’s just rain.'], ['renji', 'And the crack?'],
         ['genzo', 'Not mine. Doesn’t show on any drawing I’ve got. But there’s a red line running into it, look, and it starts at your sleeve.'], ['renji', 'The nightmare. Same one, every week since I was a kid. White city, black windows.'],
@@ -878,22 +876,22 @@ STORY_ARC_DATA.push(
     steps: [
       { type: 'talk', npc: 'akane', text: 'Step into the crack and find the others', xp: 2450, lines: [
         ['akane', 'You’re in colour. We all are. Nothing else is.'], ['renji', 'This is it. This is the one I always wake up from.'], ['akane', 'You used to call me after. At four in the morning. You’d say it was about homework.'],
-        ['renji', '...It was never about homework.'], ['akane', 'I know. I did your homework anyway. Follow the red thread, and don’t let go of my sleeve.'] ] },
-      { type: 'slay', at: [0, 23], enemies: ['blot', 'blot', 'blot', 'blot'], with: ['riku', 'akane'], text: 'Follow the red thread through the ink', fight: 'Wipe the street clean', xp: 2650,
-        say: [['riku', 'The puddles have eyes. I’d like that noted.'], ['renji', 'They come out when you look at them. So look at them.']],
-        after: [['akane', 'There are people in the windows. Walking. They’re all asleep.'], ['riku', 'That one’s got a bike helmet on. Renji. That’s our guy.']] },
+        ['renji', '...It was never about homework.'], ['akane', 'I know. I did your homework anyway. Follow the red thread. It’s tied to your sleeve, so it has to be you. I’ll hold this end.'] ] },
+      { type: 'slay', at: [0, 23], enemies: ['blot', 'blot', 'blot', 'blot'], text: 'Follow the red thread through the ink', fight: 'Wipe the street clean', xp: 2650,
+        say: [['renji', 'The puddles have eyes.'], ['renji', 'They come out when you look at them. So look at them.']],
+        after: [['renji', 'There are people in the windows. Walking. They’re all asleep.'], ['renji', 'That one’s got a bike helmet on. I know that helmet.']] },
       { type: 'talk', npc: 'rider', text: 'Talk to the sleeper with the helmet', xp: 2650, lines: [
         ['rider', 'Oh, hey. Bowl’s on the house, remember? Funny place for a delivery.'], ['renji', 'You’re dreaming. You know that?'], ['rider', 'Figured. My street doesn’t go up like that.'],
-        ['rider', 'Everyone I pass is having the same one. There’s somebody at the end of the road, drawing us. When they don’t like one, they cross it out, and that person goes and stands with the cards.'], ['renji', 'Go back to bed. We’ll handle the end of the road.'], ['rider', 'Can’t. I’m on shift tomorrow. So make it quick, okay?'] ] },
-      { type: 'slay', at: [0, -1], enemies: ['redactor', 'redactor', 'blot', 'blot'], with: ['riku', 'akane'], text: 'Stop the Redactors crossing people out', fight: 'Stop the Redactors', xp: 2900, flag: 'crossed',
+        ['rider', 'Everyone I pass is having the same one. There’s somebody at the end of the road, drawing us. When they don’t like one, they cross it out, and that person goes and stands with the cards.'], ['renji', 'Go back to bed. I’ll handle the end of the road.'], ['rider', 'Can’t. I’m on shift tomorrow. So make it quick, okay?'] ] },
+      { type: 'slay', at: [0, -1], enemies: ['redactor', 'redactor', 'blot', 'blot'], text: 'Stop the Redactors crossing people out', fight: 'Stop the Redactors', xp: 2900, flag: 'crossed',
         say: [['redactor', 'Sato, Renji. Listed as a dreamer. Listed as a mistake. Hold still.'], ['renji', 'You’ve got the wrong list.']],
-        after: [['riku', 'Those coats had nobody in them at all. Not even a card.'], ['akane', 'Somebody’s standing by the clock. No, two of them. Is that... Kuroda?']] },
+        after: [['renji', 'Those coats had nobody in them at all. Not even a card.'], ['renji', 'Somebody’s standing by the clock. No, two of them. Is that... Kuroda?']] },
       { type: 'talk', npc: 'kuroda', text: 'Meet the ones who came after you', xp: 2900, reward: ['s:eclipse'], points: 2, lines: [
         ['kuroda', 'Nine years I would not leave that shrine. Then somebody tells me there is a door open upstairs.'], ['vespera', 'Every card in the dunes is awake. They are holding the sleepers still, so that nobody else can be crossed out. They cannot do it for long.'],
         ['kuroda', 'It will talk to you. It is very reasonable. It drew the veil so that people would not have to see, and it has never once asked them.'], ['renji', 'Then I’ll ask.'], ['kuroda', 'You look first. I always said so.'] ] },
-      { type: 'boss', enemy: 'architect', text: 'Answer the Architect at the centre of the clock', at: [0, -20], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:lastpage'], points: 3, xp: 3600,
+      { type: 'boss', enemy: 'architect', text: 'Answer the Architect at the centre of the clock', at: [0, -20], reward: ['s:lastpage'], points: 3, xp: 3600,
         after: [['architect', 'Correct. Again. I drew you to stop there, and you did not stop.'], ['renji', 'You could have shown them. All of it. From the start.'], ['architect', 'I did, once. They stopped going outside. So I drew a veil, and somebody had to stand behind it, and somebody had to be spent. It balanced.'],
-          ['akane', 'It balanced for you.'], ['architect', 'The pen is on the floor. Tear the page, and they will see everything, with nobody to tell them how. Or pick it up, and draw it better than I did. It needs a hand either way. It cannot be mine.']] },
+          ['renji', 'It balanced for you.'], ['architect', 'The pen is on the floor. Tear the page, and they will see everything, with nobody to tell them how. Or pick it up, and draw it better than I did. It needs a hand either way. It cannot be mine.']] },
       { type: 'choice', at: [0, -20], text: 'Decide what happens to the Veil', points: 0 } ] },
 );
 
@@ -1017,6 +1015,7 @@ const SFX_DATA = {
   blackflash: [['o', 'sawtooth', 210, 24, .75, .5, 0], ['o', 'sine', 130, 26, .85, 1.3, 0], ['n', 'highpass', 7600, 1300, .06, .95, 0, 1], ['m', 3700, .14, .14, 0]],
   overclock: [['o', 'sine', 74, 38, .2, 1.4, 0], ['o', 'sine', 66, 34, .28, 1.4, .24], ['n', 'highpass', 5400, 2100, .85, .4, .32, 1]],
   eclipse: [['m', 940, .06, .4, 0], ['m', 720, .08, .34, .36], ['o', 'sawtooth', 58, 55, 2.3, .22, .4], ['o', 'sawtooth', 58.8, 56, 2.3, .22, .4], ['n', 'bandpass', 330, 250, 2.1, .16, .4, 9]],
+  jump: [['n', 'bandpass', 420, 1300, .14, .24, 0, 1.1]], land: [['n', 'lowpass', 520, 120, .12, .34, 0, 1]],
   dash: [['n', 'bandpass', 520, 2700, .17, .42, 0, 1.2]], perfect: [['m', 2637, .75, .16, 0], ['m', 3951, .5, .08, .05], ['n', 'highpass', 6000, 1500, .3, .2, 0, 1]],
   hurt: [['o', 'sawtooth', 170, 58, .2, .32, 0], ['n', 'lowpass', 1300, 200, .2, .6, 0, 1]], claw: [['n', 'bandpass', 1400, 360, .18, .5, 0, 2]], rift: [['n', 'lowpass', 1900, 100, .36, .85, 0, 2], ['o', 'sawtooth', 84, 40, .3, .35, 0]], bite: [['n', 'bandpass', 700, 230, .16, .7, 0, 3], ['o', 'square', 100, 46, .15, .16, 0]],
   thud: [['o', 'sine', 105, 34, .4, 1, 0], ['n', 'lowpass', 1100, 110, .28, .8, 0, 1]], chains: [['r', ['m', 820, .13, .09, 0], 14, .055], ['r', ['m', 1430, .1, .06, .02], 12, .061]], gaze: [['o', 'sine', 880, 830, .8, .22, 0], ['o', 'sine', 932, 890, .8, .22, 0]], glint: [['m', 3520, .22, .16, 0]],
@@ -1162,13 +1161,18 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .4
 bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace('gl_FragColor = mix( outputColor, texel, alpha );', 'gl_FragColor = mix( outputColor, min( texel, vec4( 4. ) ), alpha );');
 composer.addPass(new OutputPass());
 const grade = new ShaderPass(GradeShader); composer.addPass(grade); const GU = grade.uniforms; GU.uAsp.value = innerWidth / innerHeight;
-/* Picture quality steps down by itself when the frame rate stays low, so the game keeps moving on
-   slower graphics cards: first the street's mirror goes, then the picture is drawn a little smaller. */
+/* Picture quality aims for 60 frames a second. When the game stays below that for four seconds, first
+   the street's mirror goes, then the picture is drawn a little smaller. If even the last step gains
+   nothing, the graphics card was never the problem and full quality comes back. */
 const GFX = {
-  mode: localStorage.getItem('fractured-veil-gfx') || 'auto', level: 0, t: 0, n: 0, base: renderer.getPixelRatio(), scale: [1, 1, .85, .7],
-  set(l) { this.level = l; this.t = this.n = 0; const r = this.base * this.scale[l]; if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); } },
-  pick(m) { this.mode = m; localStorage.setItem('fractured-veil-gfx', m); this.set(m === 'light' ? 2 : 0); },
-  frame(dt) { if (this.mode !== 'auto' || this.level > 2 || dt > .25 || document.hidden) return; this.t += dt; this.n++; if (this.t < 2) return; const ms = this.t / this.n * 1000; if (ms > 24) this.set(this.level + 1); else this.t = this.n = 0; },
+  mode: localStorage.getItem('fractured-veil-gfx') || 'auto', level: 0, t: 0, n: 0, slow: 0, from: 0, done: false, base: renderer.getPixelRatio(), scale: [1, 1, .85, .7],
+  set(l) { this.level = l; this.t = this.n = this.slow = 0; const r = this.base * this.scale[l]; if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); } },
+  pick(m) { this.mode = m; this.from = 0; this.done = false; localStorage.setItem('fractured-veil-gfx', m); this.set(m === 'light' ? 2 : 0); },
+  frame(dt) {
+    if (this.mode !== 'auto' || this.done || dt > .25 || document.hidden) return; this.t += dt; this.n++; if (this.t < 2) return; const ms = this.t / this.n * 1000; this.t = this.n = 0;
+    if (ms < 18.2) { this.slow = 0; return; } if (++this.slow < 2) return; this.from ||= ms;
+    if (this.level < 3) this.set(this.level + 1); else { this.done = true; if (ms > this.from * .9) this.set(0); }
+  },
 }; if (GFX.mode === 'light') GFX.set(2);
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); GU.uAsp.value = camera.aspect; });
 
@@ -1337,6 +1341,7 @@ const CLIPS = {
   counter: { keys: [[.02, { ch: [-16, 0, 0], aR: [-196, 0, -8], fR: [-30, 0, 0], hR: [60, 0, 0] }], [.34, { ch: [-20, -10, 0] }], [.44, { hip: [12, 0, 0], ch: [42, 0, 0], hd: [-30, 0, 0], aR: [-40, 0, 4], fR: [0, 0, 0], hR: [80, 0, 0], tL: [-64, 0, 0], sL: [64, 0, 0], tR: [34, 0, 0], sR: [30, 0, 0], hy: -.22 }, 'o'], [1, {}]] },
   stagger: { keys: [[.07, { sp: [-20, 0, 0], ch: [-26, 14, 0], hd: [-22, 0, 0], aL: [-40, 0, 50], fL: [-40, 0, 0], aR: [-34, 0, -50], fR: [-44, 0, 0], tL: [-30, 0, 0], sL: [36, 0, 0], tR: [14, 0, 0], sR: [30, 0, 0], hy: -.08 }, 'o'], [.5, { sp: [6, 0, 0], ch: [8, 0, 0], hd: [10, 0, 0], hy: -.12 }]] },
   dead: { keys: [[.3, { sp: [30, 0, 0], ch: [30, 0, 0], hd: [30, 0, 0], tL: [-50, 0, 0], sL: [110, 0, 0], tR: [-20, 0, 0], sR: [100, 0, 0], hy: -.42 }], [1.4, { sp: [50, 0, 0], ch: [40, 0, 0], hy: -.52 }]] },
+  jump: { keys: [[.1, { sp: [8, 0, 0], ch: [6, 0, 0], hd: [-8, 0, 0], aL: [-46, 0, 26], fL: [-50, 0, 0], aR: [-30, 0, -34], fR: [-46, 0, 0], tL: [-74, 0, 4], sL: [88, 0, 0], oL: [24, 0, 0], tR: [-14, 0, -3], sR: [46, 0, 0], oR: [30, 0, 0] }, 'o'], [.5, { sp: [12, 0, 0], ch: [8, 0, 0], hd: [-6, 0, 0], aL: [-24, 0, 44], fL: [-34, 0, 0], aR: [-16, 0, -46], fR: [-34, 0, 0], tL: [-40, 0, 4], sL: [44, 0, 0], oL: [14, 0, 0], tR: [-20, 0, -3], sR: [34, 0, 0], oR: [16, 0, 0] }]] },
   dash: { keys: [[.04, { sp: [24, 0, 0], ch: [18, 0, 0], hd: [-30, 0, 0], aL: [50, 0, 18], fL: [-20, 0, 0], aR: [56, 0, -18], fR: [-16, 0, 0], tL: [-66, 0, 0], sL: [60, 0, 0], tR: [40, 0, 0], sR: [40, 0, 0], hy: -.2 }, 'o'], [.3, {}]] },
   aura: { keys: [[.8, { sp: [6, 0, 0], ch: [8, 0, 0], hd: [20, 0, 0], aL: [6, 0, 14], aR: [6, 0, -14] }], [1.5, { sp: [-6, 0, 0], ch: [-14, 0, 0], hd: [-12, 0, 0], aL: [14, 0, 40], fL: [-20, 0, 0], aR: [-20, -20, -56], fR: [-6, 0, 0], hR: [70, 0, 0] }, 'o'], [4, {}]] },
   grab: { keys: [[.5, { sp: [40, 0, 0], ch: [34, 0, 0], hd: [-10, 0, 0], aR: [-60, 0, 0], fR: [-10, 0, 0], tL: [-80, 0, 0], sL: [110, 0, 0], tR: [-30, 0, 0], sR: [110, 0, 0], hy: -.4 }], [1.4, { hy: -.4 }], [1.9, { sp: [0, 0, 0], ch: [0, 0, 0], hd: [0, 0, 0], tL: [0, 0, 0], sL: [0, 0, 0], tR: [0, 0, 0], sR: [0, 0, 0], aR: [-70, 0, 0], fR: [-60, 0, 0], hy: 0 }]] },
@@ -1379,6 +1384,8 @@ class Character {
     this.phase = rand(TAU); this.clip = null; this.clipName = null; this.ct = 0; this.cspeed = 1; this.pose = {}; this.idle = cfg.idle || 'idleStand'; this.runStyle = cfg.run || 'pump'; this.blinkT = rand(1, 4); this.lastPos = v3(NaN);
     this.sockets = {}; this.worn = []; this.wornIds = ''; this.grip(false); if (cfg.weapon) this.setWeapon(cfg.weapon);
     this.update(1, 0); vrm?.springBoneManager?.reset();
+    // after that first update only materials with moving textures need another one
+    if (vrm?.materials) vrm.materials = vrm.materials.filter(m => m.uvAnimationScrollXSpeedFactor || m.uvAnimationScrollYSpeedFactor || m.uvAnimationRotationSpeedFactor);
   }
   attachVRM(vrm) {
     this.model = vrm.scene; VRMUtils.rotateVRM0(vrm); this.mats = new Set();
@@ -1460,7 +1467,7 @@ class Character {
     this.hy = lerp(this.hy ?? 0, P.hy || 0, f); this.pushPose();
     // a jump in position is a teleport: settle hair and cloth instead of whipping them across the map
     const jumped = !(this.lastPos.distanceToSquared(this.root.position) <= 6); if (!jumped && this.air) { this.air.position.addScaledVector(_p.subVectors(this.root.position, this.lastPos), .65); this.air.updateMatrixWorld(); } this.lastPos.copy(this.root.position);
-    this.flash = Math.max(0, this.flash - dt * 9); this.fx.uFlash.value = Math.min(1, this.flash); for (const m of this.mats) if (m.isShaderMaterial) m.uniformsNeedUpdate = true;
+    this.flash = Math.max(0, this.flash - dt * 9); this.fx.uFlash.value = Math.min(1, this.flash);
     if (!this.vrm) { stepProps([...this.weapons, ...this.worn], Math.min(dt, .05), jumped); return; }
     this.blinkT -= dt; if (this.blinkT < -.13) this.blinkT = rand(1.6, 5); this.vrm.expressionManager?.setValue('blink', this.blinkT < 0 ? 1 : this.lids);
     if (jumped) { this.root.updateWorldMatrix(true, true); this.vrm.springBoneManager?.reset(); }
@@ -1824,7 +1831,7 @@ function arenaFloor(bounds, film = 0) {
         float f=1.-exp(-uFogD*uFogD*dist*dist);gl_FragColor=vec4(mix(c*uDim,uFog,f),1.);}` } });
   Object.assign(m.material.uniforms, { uTime: SH.uTime, uDim: SH.uDim, uFog: { value: scene.fog.color } }); m.material.uniforms.uB.value.set(...bounds); m.onBeforeRender = (f => function (...a) { m.material.uniforms.uFogD.value = scene.fog.density; f.apply(this, a); })(m.onBeforeRender);
   m.getReflectionCamera(camera).layers.set(MIRROR);
-  if (film) { Object.assign(m.material, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.material.defines = { FILM: film.toFixed(2) }; m.renderOrder = -1; g.add(m); g.rotation.x = -Math.PI / 2; g.position.set(cx, .012, cz); return g; }
+  if (film) { m.mirror = m.onBeforeRender; m.onBeforeRender = () => {}; g.userData.mirror = m; Object.assign(m.material, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.material.defines = { FILM: film.toFixed(2) }; m.renderOrder = -1; g.add(m); g.rotation.x = -Math.PI / 2; g.position.set(cx, .012, cz); return g; }
   const sh = new THREE.Mesh(m.geometry, new THREE.ShadowMaterial({ opacity: .5, depthWrite: false })); sh.receiveShadow = true; sh.position.y = .004; g.add(m, sh); g.rotation.x = -Math.PI / 2; g.position.set(cx, 0, cz); sh.position.set(0, 0, .004); return g;
 }
 
@@ -1894,6 +1901,14 @@ async function showDistrict(id) {
   if (G.world) G.world.root.visible = false; w.root.visible = true; G.D = D; G.district = id; G.world = w;
   scene.fog.color.set(L.fog[0]); scene.fog.density = L.fog[1]; scene.environment = w.sky?.environment || null; scene.background = w.sky?.background || scene.fog.color; G.sunOff = v3(...L.sun[2]);
   G.skyWant = null; skyW.blood = skyW.ink = 0; weather.set(w.missing ? 'rain' : D.weather); return w;
+}
+/* Draws one picture. The street's mirror is drawn before the picture and not in the middle of it, which
+   would make three.js set up every material twice. Mirror and shadows take turns, one each per frame. */
+let drawTurn = 0;
+function drawFrame() {
+  for (const o of scene.children) if (o.visible) o.updateMatrixWorld(); camera.updateMatrixWorld(); drawTurn ^= 1; const w = G.world, m = w?.root.visible && w.film?.visible ? w.film.userData.mirror : null, sm = renderer.shadowMap;
+  scene.matrixWorldAutoUpdate = false; sm.autoUpdate = false; if (m && drawTurn) m.mirror(renderer, scene, camera); else if (!GFX.level || drawTurn) sm.needsUpdate = true;
+  try { composer.render(); } finally { scene.matrixWorldAutoUpdate = sm.autoUpdate = true; }
 }
 /* the wet street mirrors the player and the two nearest people; everyone else would cost more than they show */
 let mirrorT = 0;

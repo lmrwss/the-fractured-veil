@@ -240,7 +240,6 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);fo
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}#hud.off{opacity:0}#hud.off button{pointer-events:none}
 #obj{--face:var(--bone);--back:var(--ink);color:var(--ink)}#boss .nm h3{font-size:inherit}
-#hint{position:absolute;left:1.9rem;top:13.2rem;display:grid;grid-template-columns:auto 1fr;gap:.34rem .6rem;align-items:center;font-weight:700;font-size:.95rem;padding:.7rem 1.7rem .8rem 0;isolation:isolate}#hint::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -1.9rem;background:var(--ink);opacity:.82;clip-path:polygon(0 0,100% 0,calc(100% - 1rem) 100%,0 100%)}#hint kbd{justify-self:end}
 #modes{display:grid;gap:.35rem;margin:0 0 .7rem .2rem;width:15rem}#modes div{position:relative;padding:.2rem .8rem .34rem;font-weight:900;background:var(--ink);clip-path:var(--slant);font-size:1.02rem}#modes div i{position:absolute;left:0;bottom:0;height:.2rem;width:100%;transform-origin:0 0;background:var(--flare)}
 #wep svg{width:7rem;height:2.1rem}#lv div{position:relative}#lv span{display:block}
 .slot.ready .im{animation:rdy .3s cubic-bezier(.16,1,.3,1)}@keyframes rdy{from{transform:translateY(-.7rem)}}
@@ -254,7 +253,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #toast div{--back:var(--crimson)}body.scene #toast{top:1rem}
 #hurt{position:absolute;inset:0;opacity:0}#hurt svg{width:100%;height:100%}
 /* a new card: lands at the side, never stops the fight */
-#reveal{position:fixed;right:2.4rem;top:12.4rem;pointer-events:none;z-index:4}body.scene #reveal{visibility:hidden}body.scene #reveal *{animation-play-state:paused}
+#reveal{position:fixed;right:2.4rem;top:14.4rem;pointer-events:none;z-index:4}body.scene #reveal{visibility:hidden}body.scene #reveal *{animation-play-state:paused}
 #reveal .pz{display:grid;justify-items:end;animation:prize 3.1s both}#reveal .pz.q{animation-duration:2s}#reveal .card{--w:9.6rem;animation:flip .55s .08s cubic-bezier(.3,.9,.2,1) both}#reveal .card .bk{display:block;background:var(--ink)}
 #reveal .rb{margin:.55rem -2.4rem 0 0;padding:.4rem 2.6rem .55rem 2rem;text-align:right;z-index:2;--face:var(--crimson);--back:var(--ink);--cut:polygon(1.2rem 0,100% 0,100% 100%,0 100%);font-weight:900;font-size:1.35rem;letter-spacing:-.03em;line-height:1.1}#reveal .rb small{display:block;font-size:.92rem;font-weight:700;letter-spacing:0}
 @keyframes flip{from{transform:rotateY(-92deg) rotate(-7deg)}}@keyframes prize{0%{transform:translateX(120%)}9%,88%{transform:none}100%{transform:translateX(120%)}}
@@ -288,13 +287,13 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 
 }
 @media (max-width:980px){
-  #hint{display:none}.chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
+  .chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
   #boss{width:min(27rem,34vw)}#obj{width:17rem}#vit{width:20rem}
 }
 @media (max-width:760px){
   #hud{padding:0}#obj{left:.8rem;top:.8rem;width:min(16rem,60vw)}#obj p{font-size:1.1rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
   #vit{left:.8rem;right:.8rem;bottom:10.6rem;width:auto}#pals{margin-bottom:.5rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
-  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}
+  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}#reveal{top:38%}
   #dlg .bu{left:1rem;bottom:11rem;height:15rem}#dlg.me .bu{right:1rem}#dlg .strip,#dlg.me .strip{left:0;right:0;min-height:10.4rem;padding:1.7rem 1.4rem 2.6rem;--cut:polygon(0 4%,100% 0,100% 97%,0 100%);bottom:1rem}#dlg .strip p{font-size:1.2rem}#dlg .who,#dlg.me .who{left:1rem}#dlg .nx{right:1.4rem;bottom:.8rem}
   #title h1{font-size:19vw}#title .go{flex-wrap:wrap}#title .ring{opacity:.22}
 }
@@ -311,9 +310,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
   <div id="way" class="hide"><i></i><span></span></div>
   <div id="lock" class="hide"><svg viewBox="0 0 48 48"><g fill="#eadfc9" stroke="#0e0c0f" stroke-width="1.5"><path d="M24 0l5 11h-10zM24 48l5-11h-10zM0 24l11-5v10zM48 24l-11-5v10z"/></g></svg></div>
   <div id="obj" class="slab"><em></em><p></p><small></small><div class="ticks"></div></div>
-  <div id="hint" class="hide"></div>
   <div id="purse" class="slab"></div>
-  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button></nav>
+  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button><button class="slab" data-open="pause">Menu<kbd>Esc</kbd></button></nav>
   <div id="vit"><div id="modes"></div><div id="pals"></div>
     <div id="life" class="slab"><div id="lv"><svg viewBox="0 0 100 100"><path fill="#b08a45" d="M50 0L100 50 50 100 0 50Z"/><path fill="#eadfc9" d="M50 6L94 50 50 94 6 50Z"/><path fill="none" stroke="#0e0c0f" stroke-width="1.5" d="M50 12L88 50 50 88 12 50Z"/></svg><div><small>Level</small><span>1</span></div></div>
       <div class="n"><b></b><span></span><em></em></div><div class="bar" id="hp"><b></b><i></i></div><div class="bar" id="sp"><i></i></div>
@@ -359,7 +357,7 @@ import { VRMLoaderPlugin, VRMUtils, VRMHumanoid, VRMSpringBoneManager, VRMSpring
    ===================================================================================== */
 const COMBAT = {
   chainWindow: 4, chainBonus: 1.25, critMul: 1.75, critBase: 0.08, impactFrame: 0.15,
-  spRegen: 5, dashTime: 0.26, dashDist: 5.2, dashRecharge: 1.1, dashCharges: 3, perfectWindow: 0.24,
+  spRegen: 5, runSpeed: 6.6, sprintSpeed: 10, jumpSpeed: 7, dashTime: 0.26, dashDist: 5.2, dashRecharge: 1.1, dashCharges: 3, perfectWindow: 0.24,
   maxLevel: 60, xpNext: l => Math.round(70 + l * 46),
   playerHP: l => 240 + l * 26, playerATK: l => 18 + l * 3.6, enemyScale: l => 1 + (l - 1) * 0.17, enemyAtkScale: l => 1 + (l - 1) * 0.1,
 };
@@ -508,7 +506,7 @@ const ENEMY_DATA = {
       { id: 'wave', name: 'Writ', w: 1, min: 4, max: 13, cd: 5, clip: 's1slow', dur: 1.2, impact: .56, timeline: [ { t: .15, op: 'tele', shape: 'line', at: 'self', len: 13, w: 1.6, dur: .4 }, { t: .56, op: 'proj', kind: 'crescent', speed: 22, life: .6, r: 1.1, m: 1, pierce: true, c1: '#ffffff', c2: '#d9a632', roll: 70, sfx: 'crescent' } ] },
       { id: 'verdict', name: 'Executioner’s Verdict', w: 2, min: 0, max: 5, cd: 10, clip: 'stance', dur: 1.75, impact: 9, timeline: [ { t: .05, op: 'stance', dur: 1.5, counter: { m: 1.9, r: 3.4, a: 140 } } ] },
       { id: 'mirror', name: 'Mirror Step', w: 2, min: 3, max: 12, cd: 9, clip: 'stance', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'mirror', n: 3, r: 6, wind: .75, m: .85 } ] } ] },
-  kagero: { name: 'Kagero', epithet: 'The Pale Arbiter', kanji: '裁', tier: 4, boss: true, look: 'kagero', hp: 4300, atk: 29, speed: 4.4, poise: 190, xp: 1150, yen: [1200, 1200], drop: 1, redrop: .2, relic: 'relic', keep: 3, cool: [.7, 1.5], blood: ['#ff2038', '#1a0208'], aura: ['#ff2038', '#0a0005'],
+  kagero: { name: 'Kagero', epithet: 'The Pale Arbiter', kanji: '裁', tier: 4, boss: true, look: 'kagero', hp: 3200, atk: 29, speed: 4.4, poise: 190, xp: 1150, yen: [1200, 1200], drop: 1, redrop: .2, relic: 'relic', keep: 3, cool: [.7, 1.5], blood: ['#ff2038', '#1a0208'], aura: ['#ff2038', '#0a0005'],
     phase: { at: .5, sky: 'blood', name: 'False Horizon', force: 'skysplit', cool: .7 },
     skills: [
       { id: 'cut', name: 'Arbiter’s Cut', w: 3, min: 0, max: 4.4, cd: 1.6, clip: 'boss3', dur: 1.75, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 2, dur: .1 }, { t: .5, op: 'slash', r: 3.8, w: .55, arc: 200, roll: 16, dir: 1, c1: '#ffe2e2', c2: '#d8102c', life: .28, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 3.9, a: 160, m: .9, kb: 3, sfx: 'swingHeavy' }, { t: .86, op: 'lunge', d: 1.8, dur: .1 }, { t: .94, op: 'slash', r: 3.8, w: .55, arc: 200, roll: -20, dir: -1, c1: '#ffe2e2', c2: '#d8102c', life: .28, ink: 1 }, { t: .94, op: 'strike', shape: 'cone', r: 3.9, a: 160, m: .9, kb: 6, sfx: 'swingHeavy' } ] },
@@ -516,7 +514,7 @@ const ENEMY_DATA = {
       { id: 'step', name: 'Hollow Step', w: 2, min: 4, max: 20, cd: 5, clip: 'heavySlam', dur: 1.45, impact: .78, timeline: [ { t: .12, op: 'blink', d: 2.4 }, { t: .2, op: 'tele', shape: 'circle', at: 'self', r: 4, dur: .58 }, { t: .78, op: 'strike', shape: 'circle', at: 'mark', r: 4, m: 1.3, kb: 8, shake: .8, sfx: 'thud' }, { t: .78, op: 'spikes', kind: 'obsidian', pattern: 'ring', at: 'mark', n: 12, h: 2.2, rr: 3.3, life: .8 } ] },
       { id: 'gravebloom', name: 'Grave Bloom', w: 2, min: 0, max: 20, cd: 8, clip: 'groundCast', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'tele', every: .22, reps: 3, shape: 'circle', at: 'target', r: 2.3, dur: .75, boom: { m: 1.05, spikes: 4, h: 3 } } ] },
       { id: 'skysplit', name: 'Sky-Split Reckoning', w: 1, min: 0, max: 40, cd: 17, phase: 2, armor: true, clip: 'levitate', dur: 4.3, impact: 2.95, timeline: [ { t: 0, op: 'sfx', id: 'darkSun' }, { t: 0, op: 'float', y: 3.4, dur: 3.1 }, { t: .15, op: 'darkSun', charge: 2.6, r: 7.5, m: 2.4, hazards: 5, hr: 2.3, hdur: 7 } ] } ] },
-  soryu: { name: 'Soryu', epithet: 'The Iron Banner', kanji: '旗', tier: 4, boss: true, look: 'soryu', hp: 5400, atk: 32, speed: 3.9, poise: 240, xp: 2400, yen: [2400, 2400], drop: 1, redrop: .25, keep: 3.6, cool: [.6, 1.4], blood: ['#8fc7ff', '#0a1626'], aura: ['#8fc7ff', '#050d1a'],
+  soryu: { name: 'Soryu', epithet: 'The Iron Banner', kanji: '旗', tier: 4, boss: true, look: 'soryu', hp: 4200, atk: 32, speed: 3.9, poise: 240, xp: 2400, yen: [2400, 2400], drop: 1, redrop: .25, keep: 3.6, cool: [.6, 1.4], blood: ['#8fc7ff', '#0a1626'], aura: ['#8fc7ff', '#050d1a'],
     phase: { at: .5, sky: 'blood', name: 'Raised Standard', force: 'bannerfall', cool: .6 },
     skills: [
       { id: 'thrust', name: 'Banner Thrust', w: 3, min: 0, max: 7.5, cd: 2, clip: 'thrust', dur: 1.3, impact: .56, timeline: [ { t: .08, op: 'tele', shape: 'line', at: 'self', len: 8, w: 1.7, dur: .46 }, { t: .54, op: 'lunge', d: 4, dur: .12 }, { t: .56, op: 'strike', shape: 'line', at: 'mark', len: 8.5, w: 1.8, m: 1.2, kb: 7, shake: .4, sfx: 'swingHeavy' }, { t: .56, op: 'ring', off: 3, r: 2.2, c: '#a9d4ff', life: .3 } ] },
@@ -557,62 +555,62 @@ const DISTRICT_DATA = {
 };
 
 /* One connected quest per arc. type: talk (npc, lines) | slay (enemies wait at `at`; say = words before
-   the fight, after = words once it is over) | boss | warp. with: friends who walk with you during that
-   step. flag: set when the step is done; an npc with `needs` appears once that flag is set. */
+   the fight, after = words once it is over) | boss | warp. Every step is played alone:
+   friends give quests, advice and charms, and never fight in one. flag: set when the step is done; an npc with `needs` appears once that flag is set. */
 const STORY_ARC_DATA = [
   { id: 1, title: 'Awakening', quest: 'The Missing Rider', district: 'kurosawa', levels: 'Lv 1–10', playable: true, boss: 'Kagero, The Pale Arbiter',
-    text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail with Riku and Akane, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
+    text: 'A delivery rider from the ramen stall never came back from the last order. Following the trail alone, on tips from the people who live there, Renji learns that nobody on this street vanishes by accident: Kurosawa Ward is a Syndicate harvesting zone, and somebody is counting.',
     unlocks: 'Second tier of the Skill Tree, and the gate to Shirono Sanctum.',
     steps: [
       { type: 'talk', npc: 'riku', text: 'Find Riku near the plaza steps', xp: 60, reward: ['w:wraps', 's:piston'], lines: [
         ['riku', 'There he is. First night with your eyes open and you’re still standing. Respect.'], ['renji', 'You said you needed a hand.'],
-        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'Take my spare wraps. If something ate that kid’s shift, I want to hit it twice.'] ] },
-      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], with: ['riku'], text: 'Search the cross street with Riku', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
-        say: [['riku', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it.'], ['riku', 'Then let’s not disappoint them.']],
-        after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['riku', 'So nobody got lost on the way out. Somebody took them on the way home.'], ['renji', 'The Stall Keeper wrote this tag. Let’s ask who was watching.']] },
-      { type: 'talk', npc: 'vendor', with: ['riku'], text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
+        ['riku', 'The ramen stall’s rider went out on a delivery three hours ago. Bike’s still on the cross street. Rider isn’t.'], ['riku', 'I’ve got the south side to check, so the bike is yours. Take my spare wraps. If something ate that kid’s shift, hit it twice for me.'] ] },
+      { type: 'slay', at: [-27, 1.5], enemies: ['drifter', 'drifter', 'drifter'], text: 'Search the cross street for the rider', fight: 'Put down the Hollowed', xp: 40, reward: ['s:volt'],
+        say: [['renji', 'There’s the bike. And there’s what’s sniffing around it.'], ['renji', 'They’re waiting for someone to come back for it. Fine. Here I am.']],
+        after: [['renji', 'A delivery tag. Eight orders on it, all ticked off. The rider finished the shift.'], ['renji', 'So nobody got lost on the way out. Somebody took them on the way home. The Stall Keeper wrote this tag. I’ll start there.']] },
+      { type: 'talk', npc: 'vendor', text: 'Show the tag to the Stall Keeper', xp: 60, reward: ['s:solar'], lines: [
         ['vendor', 'That’s my handwriting. Where did you find it?'], ['renji', 'By the bike. Did anybody ask about your rider tonight?'],
         ['vendor', 'A suit in a red mask. Didn’t order. Stood there counting my customers, and chalked something on the counter when I turned around.'], ['vendor', 'The girl in red across the street went pale when she saw it. Ask her. And take this, a customer left it as payment. It burns to the touch.'] ] },
-      { type: 'talk', npc: 'akane', with: ['riku'], text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
+      { type: 'talk', npc: 'akane', text: 'Ask Akane about the chalk mark', xp: 60, gives: 'charm', lines: [
         ['akane', 'You showed that mark to people? Do you want it on your own door next?'], ['renji', 'You know what it is.'],
-        ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I’m coming with you. Somebody has to carry the charms.'] ] },
-      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], with: ['riku', 'akane'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
-        say: [['akane', 'Four of them already, standing on it like it’s a bus stop.'], ['riku', 'You open, I crack their guard, Akane covers. Go!']],
-        after: [['akane', 'The mark is dead. But look at the chalk. Bone dust and card shavings. You can’t buy that in a shop.'], ['riku', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions.'], ['renji', 'Then we’ll ask some.']] },
-      { type: 'talk', npc: 'broker', with: ['riku', 'akane'], text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
-        ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['akane', 'That was the rider’s money.'],
+        ['akane', 'It’s a ward turned inside out. Mine keep Hollowed away. This one calls them. Whoever it’s drawn on gets followed home.'], ['akane', 'There’s a fresh one in the middle of the main street, and it’s already answering. I have a whole row of doors to ward before it spreads, so the mark is yours. Take the charms. All of them.'] ] },
+      { type: 'slay', at: [0, -4], enemies: ['drifter', 'drifter', 'drifter', 'drifter'], text: 'Break the calling mark on the main street', fight: 'Hold the street', xp: 60, reward: ['s:snap'],
+        say: [['renji', 'Four of them already, standing on it like it’s a bus stop.'], ['renji', 'Last stop. Everybody off.']],
+        after: [['renji', 'The mark is dead. But this chalk is bone dust and card shavings. You can’t buy that in a shop.'], ['renji', 'You can buy it from one shop. The Pawnbroker doesn’t ask questions. I will.']] },
+      { type: 'talk', npc: 'broker', text: 'Ask the Pawnbroker who buys card dust', xp: 60, reward: ['w:staff'], lines: [
+        ['broker', 'Card dust? I sell to whoever pays. Tonight that was a man in a red mask, and he paid in delivery money.'], ['renji', 'That was the rider’s money.'],
         ['broker', 'I do not ask where yen comes from. I do notice where it goes. He collects in the west alley, past the lanterns, and he does not work alone.'], ['broker', 'Take the staff off my wall. If he stops coming, my stock is safer. Call it an investment.'] ] },
-      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], with: ['riku', 'akane'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
-        say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You three were not on tonight’s page.'], ['riku', 'Write us in, then.']],
-        after: [['akane', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['riku', 'I’ll get them back to the stall. You heard the name he dropped?'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He knows.']] },
-      { type: 'talk', npc: 'kuroda', with: ['akane'], text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
+      { type: 'slay', at: [-24, 33], enemies: ['warden', 'drifter', 'warden', 'drifter'], text: 'Confront the collector in the west alley', fight: 'Stop the collector', xp: 80, reward: ['s:frost'], flag: 'rider',
+        say: [['warden', 'Stall rider, one. Exhausted, unregistered, no family in the ward. That is a clean entry. Do not smudge it.'], ['renji', 'That’s a person.'], ['warden', 'It is a quota. Kagero sets it, I fill it. You were not on tonight’s page.'], ['renji', 'Write me in, then.']],
+        after: [['renji', 'Behind the crates, breathing. It’s the rider! Cold, but breathing.'], ['rider', '...Did the last order get there?'], ['renji', 'Every bowl. Come on, lean on me. I’ll get you back to the stall.'], ['renji', 'Kagero. The old man at the shrine warned me before any of this started. He’ll know that name.']] },
+      { type: 'talk', npc: 'kuroda', text: 'Ask Kuroda at the Moss Shrine about Kagero', xp: 60, reward: ['s:blackflash'], points: 1, flag: 'tree1', lines: [
         ['kuroda', 'You brought somebody back. In nine years I have seen that happen twice. Then you’re worth ten minutes of a tired man’s night.'], ['renji', 'Who is Kagero?'],
         ['kuroda', 'The one your collector reports to. That one is not Hollowed, kid. That is management. Counts heads in the plaza, and tonight the count came up one short.'], ['renji', 'What are these cards? They moved my hands for me.'],
-        ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['akane', 'Riku and I will close the streets around the plaza. When Kagero stops looking at us, we come in.'] ] },
-      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], allies: ['riku', 'akane'], alliesAt: .5, xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
-        after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your names... already in the margin.'], ['akane', 'The gate just opened by itself. Riku and I will go through first. Don’t you dare be late.']] },
-      { type: 'warp', to: 'shirono', text: 'Follow your friends through the gate north of the plaza', at: [0, -56] } ] },
+        ['kuroda', 'What’s left of people like us. You socket the memory, you borrow the dead. Bring me duplicates and I’ll grind them to Spirit Ink.'], ['kuroda', 'Your two friends will keep people out of the plaza. What happens inside it is yours alone. Halfway through, Kagero stops counting. Do not slow down when that happens.'] ] },
+      { type: 'boss', enemy: 'kagero', text: 'Face Kagero in the Combat Plaza', at: [0, -34], xp: 0, reward: ['s:severing'], points: 2, flag: 'tree2',
+        after: [['kagero', 'One ward. You have emptied one page... of a very long ledger.'], ['renji', 'Where is it kept?'], ['kagero', 'Behind the gate. With your name... already in the margin.'], ['renji', 'It just opened by itself. Then I’ll go and read it.']] },
+      { type: 'warp', to: 'shirono', text: 'Go through the gate north of the plaza', at: [0, -56] } ] },
   { id: 2, title: 'The Hidden Order', quest: 'Names in the Ledger', district: 'shirono', levels: 'Lv 11–22', playable: true, boss: 'Soryu, The Iron Banner',
     text: 'Behind the gate stands a chalk-white citadel where the ledger is kept. Its White-Coat Captains are not monsters. They are disciplined people who keep the harvest on schedule, and one of them is tired of it.',
     unlocks: 'Legendary, Mythic, Unreal and Secret drops.',
     steps: [
-      { type: 'talk', npc: 'riku', text: 'Regroup with Riku inside the Sanctum', xp: 200, lines: [
-        ['riku', 'White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
-        ['renji', 'Then we take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat. After you, my guy.'] ] },
-      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], with: ['riku', 'akane'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
-        say: [['captain', 'Renji Sato. Riku Takahashi. Akane Shimizu. You are early. Your entries are dated for tomorrow.'], ['akane', 'You wrote down a date for us?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
-        after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['riku', 'That one never drew. The whole fight, just stood by the wall.'], ['renji', 'Then we talk.']] },
-      { type: 'talk', npc: 'isori', with: ['riku', 'akane'], text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
+      { type: 'talk', npc: 'riku', text: 'Find Riku inside the Sanctum', xp: 200, lines: [
+        ['riku', 'We slipped in behind you. White walls, white coats, not one bag of trash. I hate it here.'], ['akane', 'The ledger is past the court. Everyone Kagero ever counted is written in it, and so are we.'],
+        ['renji', 'Then I take the page, and the ledger with it.'], ['riku', 'Gatehouse first. Two masks and a white coat, all yours. We hold this door, or nobody’s walking home.'] ] },
+      { type: 'slay', at: [0, 17], enemies: ['captain', 'warden', 'warden'], text: 'Get past the gatehouse guard', fight: 'Take the gatehouse', xp: 300, reward: ['s:starfall'], flag: 'yield',
+        say: [['captain', 'Renji Sato. You are early. Your entry is dated for tomorrow.'], ['renji', 'You wrote down a date for me?'], ['captain', 'Everyone has a date. Yours can be corrected.']],
+        after: [['isori', 'Stop. Please. I put my saber down. Look, it is on the floor.'], ['renji', 'You never drew. The whole fight, you just stood by the wall.'], ['isori', 'I was hoping you would win.'], ['renji', 'Then we talk.']] },
+      { type: 'talk', npc: 'isori', text: 'Hear out the captain who laid down the saber', xp: 200, lines: [
         ['isori', 'Isori, third captain. I copied the page with your ramen stall on it. I read the rider’s name out loud, and I could not write it.'], ['renji', 'You could have stopped it.'],
         ['isori', 'Yes. I will carry that. Carry this instead: Soryu keeps the ledger behind the banner, and will not come out while the court captains stand.'], ['isori', 'Two of them, in the outer court. Beat them where he can see it, and he has to answer.'] ] },
-      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], with: ['riku', 'akane'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
+      { type: 'slay', at: [0, 2], enemies: ['captain', 'captain', 'warden', 'warden'], text: 'Beat the court captains in front of the banner', fight: 'Break the court', xp: 300, reward: ['s:severing'],
         say: [['captain', 'Isori let you through. Then Isori’s name goes in the book beneath yours.'], ['renji', 'You’re going to run out of pages.']],
-        after: [['akane', 'The banner is moving. There’s no wind in here.'], ['riku', 'He’s calling you out by yourself. Classic. We’ll be right behind the pillars.'], ['renji', 'Half a fight. That’s all I need to hold.']] },
-      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:ninefold', 's:overclock'], points: 3,
-        after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['akane', 'He’s right. It goes on past the ward, past the city...'], ['renji', 'Kuroda needs to see this. Let’s go home.']] },
-      { type: 'talk', npc: 'kuroda', with: ['riku', 'akane'], text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
+        after: [['renji', 'The banner is moving. There’s no wind in here.'], ['renji', 'He’s calling me out by myself. Good. That’s how I came.']] },
+      { type: 'boss', enemy: 'soryu', text: 'Defeat Soryu and take the ledger', at: [0, -14], reward: ['s:ninefold', 's:overclock'], points: 3,
+        after: [['soryu', 'Take it. Read it. You will find there is no last page.'], ['renji', 'It goes on past the ward. Past the city...'], ['renji', 'Kuroda needs to see this.']] },
+      { type: 'talk', npc: 'kuroda', text: 'Bring the ledger to Kuroda at the Moss Shrine', at: [22.6, 29.6], xp: 300, reward: ['s:singularity'], points: 1, lines: [
         ['kuroda', 'So the white coats bleed. And one of them can still read a name out loud. That’s worth more than the book.'], ['renji', 'Your name is in here, Kuroda. Nine years ago. Crossed out.'],
-        ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['riku', 'They’ll come for the three of us now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
+        ['kuroda', 'Somebody took my place on that page. I have been sitting at this shrine ever since.'], ['kuroda', 'They will come for the three of you now.'], ['renji', 'Let them. The rider went back to work today. That’s the page I care about.'],
         ['kuroda', 'Past the citadel there is a desert where they throw what is left of us. Take this. It belonged to somebody who made it that far.'] ] } ] },
 ];
 
@@ -651,7 +649,7 @@ const DIALOGUE_DATA = {
     { lines: [['kuroda', 'Riku swings first. Akane worries first. You look first. Between the three of you there is one decent fighter.']] } ],
   vendor: [ { lines: [['vendor', 'Sit, eat. The rider’s bowl is always on the house now.']] } ],
   rider: [
-    { lines: [['rider', 'I remember locking my bike. Then a red mask. Then your friend with the gloves carrying me like a bag of rice.'], ['renji', 'Take a night off.'], ['rider', 'On what this place pays? I’m on again tomorrow.']] },
+    { lines: [['rider', 'I remember locking my bike. Then a red mask. Then you, carrying me like a bag of rice.'], ['renji', 'Take a night off.'], ['rider', 'On what this place pays? I’m on again tomorrow.']] },
     { lines: [['rider', 'I can’t see whatever it is you see. But I walk home by the lanterns now.']] } ],
   isori: [ { lines: [['isori', 'I am copying the ledger. Only the names this time, so that somebody can go and find the families.']] } ],
   broker: [ { lines: [['broker', 'Dead men’s trinkets, fair prices. I do not ask where your yen comes from.']] } ],
@@ -665,7 +663,7 @@ const LORE_DATA = [
   ['Who carries cards', 'Hollowed never do. A Warden sometimes has one in a pocket, a White-Coat Captain a little more often, and an Arc Boss always does the first time. Most nights you go home with yen and nothing else.'],
   ['Renji Sato', 'Twenty-one, finishing a degree he pays for with closing shifts. He is not trying to be a hero. He just refuses to let the people around him get picked off in the dark.'],
   ['Akane Shimizu', 'Twenty-one. Awakened before Renji and never told him. Fights with Crimson Tactical Wards, keeps buying exactly one healing charm too many.'],
-  ['Riku Takahashi', 'Twenty-two. Awakened months ago and enjoying it more than he should. Cyan Kinetic Surge, no brakes. He will always take the hit meant for you.'],
+  ['Riku Takahashi', 'Twenty-two. Awakened months ago and enjoying it more than he should. Cyan Kinetic Surge, no brakes. Checks the south side every night, and says he is only out for a walk.'],
   ['Kuroda', 'The man muttering at the Moss Shrine is a retired Awakened who lost his weapon years ago. He teaches because the alternative is burying students.'],
 ];
 /* name, colour, and the model for the portrait when it is not the same id */
@@ -772,7 +770,7 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
         { id: 'copy', name: 'Carbon Copy', w: 2, min: 3, max: 13, cd: 9, clip: 'stance', dur: 1.9, impact: .85, timeline: [ { t: .1, op: 'mirror', n: 4, r: 6.5, wind: .75, m: .8 } ] },
         { id: 'verdict', name: 'Objection', w: 1, min: 0, max: 5, cd: 12, clip: 'stance', dur: 1.7, impact: 9, timeline: [ { t: .05, op: 'stance', dur: 1.4, counter: { m: 1.8, r: 3.4, a: 140 } } ] } ] },
 
-    vespera: { name: 'Vespera', epithet: 'The Hollow Crown', kanji: '冠', tier: 4, boss: true, look: 'vespera', hp: 5600, atk: 32, speed: 4.6, poise: 230, xp: 700, yen: [4200, 4200], drop: 1, redrop: .3, relic: 'crown', keep: 5, cool: [.6, 1.4], blood: ['#a278ff', '#120a20'], aura: ['#c7adff', '#0c0716'],
+    vespera: { name: 'Vespera', epithet: 'The Hollow Crown', kanji: '冠', tier: 4, boss: true, look: 'vespera', hp: 3500, atk: 32, speed: 4.6, poise: 230, xp: 700, yen: [4200, 4200], drop: 1, redrop: .3, relic: 'crown', keep: 5, cool: [.6, 1.4], blood: ['#a278ff', '#120a20'], aura: ['#c7adff', '#0c0716'],
       phase: { at: .5, sky: 'blood', name: 'Every Name I Kept', force: 'choir', cool: .6 },
       skills: [
         { id: 'reap', name: 'Pale Harvest', w: 3, min: 0, max: 4.8, cd: 1.8, clip: 'boss3', dur: 1.7, impact: .5, timeline: [ { t: .42, op: 'lunge', d: 2.2, dur: .1 }, { t: .5, op: 'slash', r: 4.2, w: .6, arc: 230, roll: 8, dir: 1, c1: '#ffffff', c2: '#7a4cff', life: .3, ink: 1 }, { t: .5, op: 'strike', shape: 'cone', r: 4.2, a: 190, m: .9, kb: 3, sfx: 'swingHeavy' }, { t: .94, op: 'slash', r: 4.6, w: .6, arc: 330, roll: -6, dir: -1, c1: '#ffffff', c2: '#7a4cff', life: .32, ink: 1 }, { t: .94, op: 'strike', shape: 'circle', r: 4.5, m: .95, kb: 6, sfx: 'swingHeavy' } ] },
@@ -781,7 +779,7 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
         { id: 'veil', name: 'Behind the Veil', w: 2, min: 3, max: 20, cd: 6, clip: 'heavySlam', dur: 1.5, impact: .8, timeline: [ { t: .12, op: 'blink', d: 2.6 }, { t: .2, op: 'tele', shape: 'circle', at: 'self', r: 4.2, dur: .6 }, { t: .8, op: 'strike', shape: 'circle', at: 'mark', r: 4.2, m: 1.25, kb: 8, shake: .8, sfx: 'thud' }, { t: .8, op: 'spikes', kind: 'obsidian', pattern: 'ring', at: 'mark', n: 14, h: 2.6, rr: 3.5, life: .8 } ] },
         { id: 'choir', name: 'The Choir', w: 2, min: 0, max: 40, cd: 15, phase: 2, armor: true, clip: 'levitate', dur: 4, impact: 1, timeline: [ { t: 0, op: 'sfx', id: 'darkSun' }, { t: 0, op: 'float', y: 3, dur: 3.2 }, { t: .1, op: 'portals', n: 7, life: 3.4, c1: '#f1e8ff', c2: '#6a3cff' }, { t: .7, op: 'proj', every: .17, reps: 12, kind: 'needle', speed: 20, life: 1.3, r: .6, m: .42, homing: 1.2, alt: 2.2, y: 1.4, c1: '#ffffff', c2: '#a278ff', sfx: 'spear' }, { t: .5, op: 'tele', every: .3, reps: 8, shape: 'circle', at: 'target', scatter: 2.6, r: 2.1, dur: .85, boom: { m: 1, spikes: 3, h: 3.2 } } ] } ] },
 
-    raizen: { name: 'Raizen', epithet: 'The Severed King', kanji: '雷', tier: 4, boss: true, look: 'raizen', hp: 6400, atk: 34, speed: 4.8, poise: 280, xp: 800, yen: [6800, 6800], drop: 1, redrop: .3, relic: 'coil', keep: 3, cool: [.5, 1.2], blood: ['#4fc4ff', '#04101c'], aura: ['#9fe4ff', '#030b14'],
+    raizen: { name: 'Raizen', epithet: 'The Severed King', kanji: '雷', tier: 4, boss: true, look: 'raizen', hp: 5300, atk: 34, speed: 4.8, poise: 280, xp: 800, yen: [6800, 6800], drop: 1, redrop: .3, relic: 'coil', keep: 3, cool: [.5, 1.2], blood: ['#4fc4ff', '#04101c'], aura: ['#9fe4ff', '#030b14'],
       phase: { at: .5, sky: 'blood', name: 'Off the Grid', force: 'overload', cool: .5 },
       skills: [
         { id: 'fists', name: 'Three-Phase', w: 3, min: 0, max: 5, cd: 1.8, clip: 'boss3', dur: 1.7, impact: .5, timeline: [ { t: .4, op: 'lunge', d: 2.6, dur: .1 }, { t: .5, op: 'strike', shape: 'cone', r: 3.4, a: 120, m: .85, kb: 3, fx: 'volt', sfx: 'punchHeavy' }, { t: .5, op: 'boltStar', n: 6, r: 3, c1: '#ffffff', c2: '#38b8ff', life: .25 }, { t: .84, op: 'lunge', d: 2.6, dur: .1 }, { t: .94, op: 'strike', shape: 'cone', r: 3.6, a: 140, m: 1.05, kb: 7, shake: .5, fx: 'volt', sfx: 'thunder' }, { t: .94, op: 'boltStar', n: 11, r: 4.4, c1: '#ffffff', c2: '#38b8ff', life: .35 } ] },
@@ -790,7 +788,7 @@ Object.assign(SPEAKERS, { sumire: ['Sumire', '#d9b8e6', 'salvager'], genzo: ['Ge
         { id: 'earth', name: 'Earth Fault', w: 2, min: 0, max: 6, cd: 5, clip: 'stomp', dur: 1.5, impact: .72, timeline: [ { t: .08, op: 'tele', shape: 'circle', at: 'self', r: 5, dur: .62 }, { t: .7, op: 'strike', shape: 'circle', at: 'mark', r: 5, m: 1.3, kb: 10, shake: .8, fx: 'volt', sfx: 'thunder' }, { t: .7, op: 'boltStar', n: 14, r: 5.6, c1: '#ffffff', c2: '#38b8ff', life: .4 }, { t: .7, op: 'ring', at: 'mark', r: 5.6, c: '#7ce9ff', life: .4 } ] },
         { id: 'overload', name: 'Overload', w: 2, min: 0, max: 40, cd: 15, phase: 2, armor: true, clip: 'levitate', dur: 3.9, impact: .9, timeline: [ { t: 0, op: 'sfx', id: 'voltCharge' }, { t: 0, op: 'float', y: 2.4, dur: 3.1 }, { t: .12, op: 'tele', every: .18, reps: 14, shape: 'circle', at: 'target', scatter: 4, r: 2.1, dur: .78, boom: { m: 1, spikes: 2, h: 5 } }, { t: .5, op: 'boltStar', every: .4, reps: 6, n: 9, r: 5, c1: '#ffffff', c2: '#38b8ff', life: .3 } ] } ] },
 
-    architect: { name: 'The Nameless Architect', epithet: 'Author of the Veil', kanji: '白', tier: 4, boss: true, look: 'architect', hp: 7600, atk: 35, speed: 4.4, poise: 320, xp: 850, yen: [9999, 9999], drop: 1, redrop: .35, relic: 'quill', keep: 5, cool: [.5, 1.1], blood: ['#ff2a3c', '#050506'], aura: ['#ffffff', '#050506'],
+    architect: { name: 'The Nameless Architect', epithet: 'Author of the Veil', kanji: '白', tier: 4, boss: true, look: 'architect', hp: 5100, atk: 35, speed: 4.4, poise: 320, xp: 850, yen: [9999, 9999], drop: 1, redrop: .35, relic: 'quill', keep: 5, cool: [.5, 1.1], blood: ['#ff2a3c', '#050506'], aura: ['#ffffff', '#050506'],
       phase: { at: .5, sky: 'blood', name: 'Second Draft', force: 'blackout', cool: .45 },
       skills: [
         { id: 'line', name: 'Ruled Line', w: 3, min: 0, max: 9, cd: 2, clip: 's1slow', dur: 1.35, impact: .54, timeline: [ { t: .06, op: 'tele', shape: 'line', at: 'self', len: 10, w: 2, dur: .46 }, { t: .52, op: 'lunge', d: 5, dur: .1 }, { t: .54, op: 'slash', r: 4.2, w: .5, arc: 210, roll: 0, dir: 1, c1: '#ffffff', c2: '#c2202e', life: .28, ink: 1 }, { t: .54, op: 'strike', shape: 'line', at: 'mark', len: 10.5, w: 2.1, m: 1.15, kb: 6, shake: .4, sfx: 'swingHeavy' } ] },
@@ -828,22 +826,22 @@ STORY_ARC_DATA.push(
     steps: [
       { type: 'talk', in: 'shirono', npc: 'isori', text: 'Ask Isori about the gate behind the court', xp: 1100, flag: 'ashway', lines: [
         ['isori', 'The gate past the court is for the carts. They go out full and come back empty. Captains are not told what is in them.'], ['renji', 'And you never asked.'],
-        ['isori', 'I asked once. Soryu told me it was ash.'], ['isori', 'I have found the entry that replaced your teacher’s. Nine years ago, same hand, same ink. The name is Vespera. The place is the dunes.'], ['renji', 'Then that’s where we’re going. Open it.'] ] },
+        ['isori', 'I asked once. Soryu told me it was ash.'], ['isori', 'I have found the entry that replaced your teacher’s. Nine years ago, same hand, same ink. The name is Vespera. The place is the dunes.'], ['renji', 'Then that’s where I’m going. Open it.'] ] },
       { type: 'talk', npc: 'akane', text: 'Find Akane at the salvagers’ camp in the Ash Dunes', xp: 1250, lines: [
         ['akane', 'Look at it. Every one of those was in somebody’s hand.'], ['renji', 'How many?'], ['akane', 'I stopped at four hundred. That was the first hill.'],
-        ['akane', 'The people camping here dig for cards. They say something started digging back. Come on, before they lose another one.'] ] },
-      { type: 'slay', at: [0, 23], enemies: ['gleaner', 'gleaner', 'gleaner', 'gleaner'], with: ['riku', 'akane'], text: 'Drive the gleaners off the salvagers’ dig', fight: 'Clear the dig', xp: 1550,
-        say: [['riku', 'They’re not eating anybody. They’re sorting. Swords there, spears there.'], ['akane', 'They’re picking out the cards that still glow.'], ['renji', 'Not tonight.']],
-        after: [['riku', 'Hey. This card just... said something. Tell me you heard that.'], ['akane', 'I heard it.'], ['renji', 'Somebody at that camp knows why. The one who never looks up.']] },
+        ['akane', 'The people camping here dig for cards. They say something started digging back. I’m staying with the hurt ones. Go, before they lose another.'] ] },
+      { type: 'slay', at: [0, 23], enemies: ['gleaner', 'gleaner', 'gleaner', 'gleaner'], text: 'Drive the gleaners off the salvagers’ dig', fight: 'Clear the dig', xp: 1550,
+        say: [['renji', 'They’re not eating anybody. They’re sorting. Swords there, spears there.'], ['renji', 'And picking out the cards that still glow. Not tonight.']],
+        after: [['renji', 'This card just... said something.'], ['renji', 'There’s nobody else out here. Somebody at that camp knows why. The one who never looks up.']] },
       { type: 'talk', npc: 'sumire', text: 'Ask the salvager who listens to cards', xp: 1550, reward: ['a:scarf'], lines: [
         ['sumire', 'Sumire. I dig. I used to sell what I dug. Then one of them asked me what day it was.'], ['renji', 'The cards are alive?'],
         ['sumire', 'The bright ones are people. All of them that would fit, pressed flat. Yours too. Go on, listen to it. It likes you, if that helps.'], ['renji', '...It knows my name.'],
         ['sumire', 'A girl walked in here nine years ago with somebody else’s number on her sleeve. She was supposed to be pressed like the rest. She sat down with them instead, and she never got up. The Hollow Crown, they call her now.'], ['renji', 'Vespera.'], ['sumire', 'She keeps the carts away from them. She will think you are a cart.'] ] },
-      { type: 'slay', at: [0, 4], enemies: ['crownguard', 'crownguard', 'gleaner', 'gleaner'], with: ['riku', 'akane'], text: 'Get past the guard before the ring', fight: 'Break the guard', xp: 1700,
-        say: [['crownguard', 'No more carts. The crown has said it. Nothing else leaves the sand.'], ['renji', 'We’re not here to take them. We’re here about Kuroda.'], ['crownguard', 'Then you are here to take her.']],
-        after: [['akane', 'There was nobody in the armour. Just a card, tucked in where the heart goes.'], ['riku', 'They volunteered. She didn’t make them.'], ['renji', 'Put them back in the sand. Standing up.']] },
-      { type: 'boss', enemy: 'vespera', text: 'Reach the Hollow Crown in the ring of columns', at: [0, -20], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:requiem'], points: 3, xp: 2000, flag: 'crownfell',
-        after: [['vespera', 'You put my guard back in the sand. Standing up. Carts do not do that.'], ['renji', 'Kuroda’s been sitting at a shrine for nine years. Waiting for the page to turn back.'], ['vespera', 'He was meant to forget me. That was the entire point.'], ['akane', 'He never even told us you existed. He just gets quiet and says “students”.'], ['vespera', '...Is he here?']] },
+      { type: 'slay', at: [0, 4], enemies: ['crownguard', 'crownguard', 'gleaner', 'gleaner'], text: 'Get past the guard before the ring', fight: 'Break the guard', xp: 1700,
+        say: [['crownguard', 'No more carts. The crown has said it. Nothing else leaves the sand.'], ['renji', 'I’m not here to take them. I’m here about Kuroda.'], ['crownguard', 'Then you are here to take her.']],
+        after: [['renji', 'There was nobody in the armour. Just a card, tucked in where the heart goes.'], ['renji', 'They volunteered. She didn’t make them.'], ['renji', 'Back in the sand, then. Standing up.']] },
+      { type: 'boss', enemy: 'vespera', text: 'Reach the Hollow Crown in the ring of columns', at: [0, -20], reward: ['s:requiem'], points: 3, xp: 2000, flag: 'crownfell',
+        after: [['vespera', 'You put my guard back in the sand. Standing up. Carts do not do that.'], ['renji', 'Kuroda’s been sitting at a shrine for nine years. Waiting for the page to turn back.'], ['vespera', 'He was meant to forget me. That was the entire point.'], ['renji', 'He never even told me you existed. He just gets quiet and says “students”.'], ['vespera', '...Is he here?']] },
       { type: 'talk', npc: 'kuroda', text: 'Bring Kuroda and Vespera together', xp: 2150, flag: 'spireway', points: 2, lines: [
         ['kuroda', 'You got tall.'], ['vespera', 'You got old. I told you not to wait.'], ['kuroda', 'You told me a great many things. You were twenty. I was supposed to be the one who went.'],
         ['vespera', 'Then listen now, teacher. The carts do not stop here. They take the brightest ones up the iron road, to the Spire, and burn them to keep the lights on.'], ['renji', 'What lights?'], ['vespera', 'All of them. Every lamp in your city.'],
@@ -853,22 +851,22 @@ STORY_ARC_DATA.push(
     steps: [
       { type: 'talk', npc: 'riku', text: 'Take the ash road and meet Riku in Kurogane Spire', xp: 1950, lines: [
         ['riku', 'My hair’s standing up. That’s not a mood, that’s the floor.'], ['renji', 'Where are we?'], ['riku', 'Under the city. Or over it. I can see the ward from that window, and it’s upside down in the rain.'],
-        ['akane', 'Every flash, a cart empties into the big coil. I counted eleven since we got here.'], ['riku', 'So we go break the big coil. Simple night, for once.'] ] },
-      { type: 'slay', at: [0, 23], enemies: ['livewire', 'livewire', 'livewire', 'livewire'], with: ['riku', 'akane'], text: 'Cut through the loose current on the lower deck', fight: 'Ground the livewires', xp: 2200,
-        say: [['akane', 'Those were cards an hour ago. It burns them, and this is what drips off.'], ['riku', 'Then let’s not leave them like this.']],
-        after: [['riku', 'Somebody’s whistling. Up here. In this.'], ['renji', 'Under the tarp. Human. He’s got a lunchbox.']] },
+        ['akane', 'Every flash, a cart empties into the big coil. I counted eleven since we got here.'], ['riku', 'So go break the big coil. My wraps short out in here, so it has to be you. Simple night, for once.'] ] },
+      { type: 'slay', at: [0, 23], enemies: ['livewire', 'livewire', 'livewire', 'livewire'], text: 'Cut through the loose current on the lower deck', fight: 'Ground the livewires', xp: 2200,
+        say: [['renji', 'These were cards an hour ago. It burns them, and this is what drips off.'], ['renji', 'I’m not leaving them like this.']],
+        after: [['renji', 'Somebody’s whistling. Up here. In this.'], ['renji', 'Under the tarp. Human. He’s got a lunchbox.']] },
       { type: 'talk', npc: 'genzo', text: 'Talk to the man with the lunchbox', xp: 2200, reward: ['a:mask'], lines: [
         ['genzo', 'Genzo, maintenance. Thirty-one years. Don’t touch the blue lines. Don’t touch the copper either.'], ['renji', 'You keep this thing running?'],
         ['genzo', 'I keep it from exploding. There’s a difference, and the difference is about nine million people.'], ['genzo', 'It pulls the nightmares off the city every night, so nobody dreams the same dream at once. If they ever did, something would hear them. That’s what the king says.'],
-        ['akane', 'And it runs on people.'], ['genzo', 'It used to run on lightning. Then the storm got tired. He never told us what went in the carts. I knew, though. You know a thing like that.'], ['renji', 'Show me where to cut it.'] ] },
-      { type: 'slay', at: [0, 4], enemies: ['foreman', 'foreman', 'livewire', 'livewire'], with: ['riku', 'akane'], text: 'Break the relay crew feeding the coil', fight: 'Stop the relay crew', xp: 2400, flag: 'recalled',
+        ['renji', 'And it runs on people.'], ['genzo', 'It used to run on lightning. Then the storm got tired. He never told us what went in the carts. I knew, though. You know a thing like that.'], ['renji', 'Show me where to cut it.'] ] },
+      { type: 'slay', at: [0, 4], enemies: ['foreman', 'foreman', 'livewire', 'livewire'], text: 'Break the relay crew feeding the coil', fight: 'Stop the relay crew', xp: 2400, flag: 'recalled',
         say: [['foreman', 'Shift isn’t over. Put your hands on the rail, or get off my floor.'], ['renji', 'Your cart’s talking. Can’t you hear it?'], ['foreman', 'You learn not to.']],
-        after: [['akane', 'White coats on the stair. A lot of them.'], ['riku', 'I’ve got maybe one more fight in me before I need a sandwich.'], ['renji', 'Wait. That’s Isori in front.']] },
-      { type: 'talk', npc: 'isori', with: ['riku', 'akane'], text: 'Hear what Isori brought up the stair', xp: 2400, reward: ['s:eclipse'], lines: [
-        ['isori', 'The order was to bring every captain and stop you. I brought every captain.'], ['riku', 'Isori, my guy, I need you to finish that sentence quickly.'],
+        after: [['renji', 'White coats on the stair. A lot of them. I’ve got maybe one more fight in me.'], ['renji', 'Wait. That’s Isori in front.']] },
+      { type: 'talk', npc: 'isori', text: 'Hear what Isori brought up the stair', xp: 2400, reward: ['s:eclipse'], lines: [
+        ['isori', 'The order was to bring every captain and stop you. I brought every captain.'], ['renji', 'Isori. Finish that sentence quickly.'],
         ['isori', 'I read them the names first. All the way up. Four hundred steps. By the two hundredth, they were reading with me.'], ['isori', 'They are taking the carts back down. Nobody else is burned tonight. That leaves the king with one floor of lightning and no fuel.'], ['renji', 'Thank you.'], ['isori', 'Do not thank me. Go and be quick. When it starves, it will take from him.'] ] },
-      { type: 'boss', enemy: 'raizen', text: 'Face the king at the great coil', at: [0, -20], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:kingbolt'], points: 3, xp: 2650,
-        after: [['raizen', 'Eleven years. I cut my own name off so that it could not call me down. Do you know what you have switched off?'], ['renji', 'A furnace full of people.'], ['raizen', 'Yes. And a lullaby. Look up.'], ['akane', 'Renji... the sky’s got a crease in it.'], ['raizen', 'They are all dreaming at once now. It has heard them. Somebody will have to go and answer.']] },
+      { type: 'boss', enemy: 'raizen', text: 'Face the king at the great coil', at: [0, -20], reward: ['s:kingbolt'], points: 3, xp: 2650,
+        after: [['raizen', 'Eleven years. I cut my own name off so that it could not call me down. Do you know what you have switched off?'], ['renji', 'A furnace full of people.'], ['raizen', 'Yes. And a lullaby. Look up.'], ['renji', '...The sky’s got a crease in it.'], ['raizen', 'They are all dreaming at once now. It has heard them. Somebody will have to go and answer.']] },
       { type: 'talk', npc: 'genzo', text: 'Ask Genzo what is happening to the coil', xp: 2650, flag: 'dreamway', points: 2, lines: [
         ['genzo', 'She’s off. First quiet I’ve heard since I was twenty-eight. Listen to that. That’s just rain.'], ['renji', 'And the crack?'],
         ['genzo', 'Not mine. Doesn’t show on any drawing I’ve got. But there’s a red line running into it, look, and it starts at your sleeve.'], ['renji', 'The nightmare. Same one, every week since I was a kid. White city, black windows.'],
@@ -878,22 +876,22 @@ STORY_ARC_DATA.push(
     steps: [
       { type: 'talk', npc: 'akane', text: 'Step into the crack and find the others', xp: 2450, lines: [
         ['akane', 'You’re in colour. We all are. Nothing else is.'], ['renji', 'This is it. This is the one I always wake up from.'], ['akane', 'You used to call me after. At four in the morning. You’d say it was about homework.'],
-        ['renji', '...It was never about homework.'], ['akane', 'I know. I did your homework anyway. Follow the red thread, and don’t let go of my sleeve.'] ] },
-      { type: 'slay', at: [0, 23], enemies: ['blot', 'blot', 'blot', 'blot'], with: ['riku', 'akane'], text: 'Follow the red thread through the ink', fight: 'Wipe the street clean', xp: 2650,
-        say: [['riku', 'The puddles have eyes. I’d like that noted.'], ['renji', 'They come out when you look at them. So look at them.']],
-        after: [['akane', 'There are people in the windows. Walking. They’re all asleep.'], ['riku', 'That one’s got a bike helmet on. Renji. That’s our guy.']] },
+        ['renji', '...It was never about homework.'], ['akane', 'I know. I did your homework anyway. Follow the red thread. It’s tied to your sleeve, so it has to be you. I’ll hold this end.'] ] },
+      { type: 'slay', at: [0, 23], enemies: ['blot', 'blot', 'blot', 'blot'], text: 'Follow the red thread through the ink', fight: 'Wipe the street clean', xp: 2650,
+        say: [['renji', 'The puddles have eyes.'], ['renji', 'They come out when you look at them. So look at them.']],
+        after: [['renji', 'There are people in the windows. Walking. They’re all asleep.'], ['renji', 'That one’s got a bike helmet on. I know that helmet.']] },
       { type: 'talk', npc: 'rider', text: 'Talk to the sleeper with the helmet', xp: 2650, lines: [
         ['rider', 'Oh, hey. Bowl’s on the house, remember? Funny place for a delivery.'], ['renji', 'You’re dreaming. You know that?'], ['rider', 'Figured. My street doesn’t go up like that.'],
-        ['rider', 'Everyone I pass is having the same one. There’s somebody at the end of the road, drawing us. When they don’t like one, they cross it out, and that person goes and stands with the cards.'], ['renji', 'Go back to bed. We’ll handle the end of the road.'], ['rider', 'Can’t. I’m on shift tomorrow. So make it quick, okay?'] ] },
-      { type: 'slay', at: [0, -1], enemies: ['redactor', 'redactor', 'blot', 'blot'], with: ['riku', 'akane'], text: 'Stop the Redactors crossing people out', fight: 'Stop the Redactors', xp: 2900, flag: 'crossed',
+        ['rider', 'Everyone I pass is having the same one. There’s somebody at the end of the road, drawing us. When they don’t like one, they cross it out, and that person goes and stands with the cards.'], ['renji', 'Go back to bed. I’ll handle the end of the road.'], ['rider', 'Can’t. I’m on shift tomorrow. So make it quick, okay?'] ] },
+      { type: 'slay', at: [0, -1], enemies: ['redactor', 'redactor', 'blot', 'blot'], text: 'Stop the Redactors crossing people out', fight: 'Stop the Redactors', xp: 2900, flag: 'crossed',
         say: [['redactor', 'Sato, Renji. Listed as a dreamer. Listed as a mistake. Hold still.'], ['renji', 'You’ve got the wrong list.']],
-        after: [['riku', 'Those coats had nobody in them at all. Not even a card.'], ['akane', 'Somebody’s standing by the clock. No, two of them. Is that... Kuroda?']] },
+        after: [['renji', 'Those coats had nobody in them at all. Not even a card.'], ['renji', 'Somebody’s standing by the clock. No, two of them. Is that... Kuroda?']] },
       { type: 'talk', npc: 'kuroda', text: 'Meet the ones who came after you', xp: 2900, reward: ['s:eclipse'], points: 2, lines: [
         ['kuroda', 'Nine years I would not leave that shrine. Then somebody tells me there is a door open upstairs.'], ['vespera', 'Every card in the dunes is awake. They are holding the sleepers still, so that nobody else can be crossed out. They cannot do it for long.'],
         ['kuroda', 'It will talk to you. It is very reasonable. It drew the veil so that people would not have to see, and it has never once asked them.'], ['renji', 'Then I’ll ask.'], ['kuroda', 'You look first. I always said so.'] ] },
-      { type: 'boss', enemy: 'architect', text: 'Answer the Architect at the centre of the clock', at: [0, -20], allies: ['riku', 'akane'], alliesAt: .5, reward: ['s:lastpage'], points: 3, xp: 3600,
+      { type: 'boss', enemy: 'architect', text: 'Answer the Architect at the centre of the clock', at: [0, -20], reward: ['s:lastpage'], points: 3, xp: 3600,
         after: [['architect', 'Correct. Again. I drew you to stop there, and you did not stop.'], ['renji', 'You could have shown them. All of it. From the start.'], ['architect', 'I did, once. They stopped going outside. So I drew a veil, and somebody had to stand behind it, and somebody had to be spent. It balanced.'],
-          ['akane', 'It balanced for you.'], ['architect', 'The pen is on the floor. Tear the page, and they will see everything, with nobody to tell them how. Or pick it up, and draw it better than I did. It needs a hand either way. It cannot be mine.']] },
+          ['renji', 'It balanced for you.'], ['architect', 'The pen is on the floor. Tear the page, and they will see everything, with nobody to tell them how. Or pick it up, and draw it better than I did. It needs a hand either way. It cannot be mine.']] },
       { type: 'choice', at: [0, -20], text: 'Decide what happens to the Veil', points: 0 } ] },
 );
 
@@ -1017,6 +1015,7 @@ const SFX_DATA = {
   blackflash: [['o', 'sawtooth', 210, 24, .75, .5, 0], ['o', 'sine', 130, 26, .85, 1.3, 0], ['n', 'highpass', 7600, 1300, .06, .95, 0, 1], ['m', 3700, .14, .14, 0]],
   overclock: [['o', 'sine', 74, 38, .2, 1.4, 0], ['o', 'sine', 66, 34, .28, 1.4, .24], ['n', 'highpass', 5400, 2100, .85, .4, .32, 1]],
   eclipse: [['m', 940, .06, .4, 0], ['m', 720, .08, .34, .36], ['o', 'sawtooth', 58, 55, 2.3, .22, .4], ['o', 'sawtooth', 58.8, 56, 2.3, .22, .4], ['n', 'bandpass', 330, 250, 2.1, .16, .4, 9]],
+  jump: [['n', 'bandpass', 420, 1300, .14, .24, 0, 1.1]], land: [['n', 'lowpass', 520, 120, .12, .34, 0, 1]],
   dash: [['n', 'bandpass', 520, 2700, .17, .42, 0, 1.2]], perfect: [['m', 2637, .75, .16, 0], ['m', 3951, .5, .08, .05], ['n', 'highpass', 6000, 1500, .3, .2, 0, 1]],
   hurt: [['o', 'sawtooth', 170, 58, .2, .32, 0], ['n', 'lowpass', 1300, 200, .2, .6, 0, 1]], claw: [['n', 'bandpass', 1400, 360, .18, .5, 0, 2]], rift: [['n', 'lowpass', 1900, 100, .36, .85, 0, 2], ['o', 'sawtooth', 84, 40, .3, .35, 0]], bite: [['n', 'bandpass', 700, 230, .16, .7, 0, 3], ['o', 'square', 100, 46, .15, .16, 0]],
   thud: [['o', 'sine', 105, 34, .4, 1, 0], ['n', 'lowpass', 1100, 110, .28, .8, 0, 1]], chains: [['r', ['m', 820, .13, .09, 0], 14, .055], ['r', ['m', 1430, .1, .06, .02], 12, .061]], gaze: [['o', 'sine', 880, 830, .8, .22, 0], ['o', 'sine', 932, 890, .8, .22, 0]], glint: [['m', 3520, .22, .16, 0]],
@@ -1162,13 +1161,18 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .4
 bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace('gl_FragColor = mix( outputColor, texel, alpha );', 'gl_FragColor = mix( outputColor, min( texel, vec4( 4. ) ), alpha );');
 composer.addPass(new OutputPass());
 const grade = new ShaderPass(GradeShader); composer.addPass(grade); const GU = grade.uniforms; GU.uAsp.value = innerWidth / innerHeight;
-/* Picture quality steps down by itself when the frame rate stays low, so the game keeps moving on
-   slower graphics cards: first the street's mirror goes, then the picture is drawn a little smaller. */
+/* Picture quality aims for 60 frames a second. When the game stays below that for four seconds, first
+   the street's mirror goes, then the picture is drawn a little smaller. If even the last step gains
+   nothing, the graphics card was never the problem and full quality comes back. */
 const GFX = {
-  mode: localStorage.getItem('fractured-veil-gfx') || 'auto', level: 0, t: 0, n: 0, base: renderer.getPixelRatio(), scale: [1, 1, .85, .7],
-  set(l) { this.level = l; this.t = this.n = 0; const r = this.base * this.scale[l]; if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); } },
-  pick(m) { this.mode = m; localStorage.setItem('fractured-veil-gfx', m); this.set(m === 'light' ? 2 : 0); },
-  frame(dt) { if (this.mode !== 'auto' || this.level > 2 || dt > .25 || document.hidden) return; this.t += dt; this.n++; if (this.t < 2) return; const ms = this.t / this.n * 1000; if (ms > 24) this.set(this.level + 1); else this.t = this.n = 0; },
+  mode: localStorage.getItem('fractured-veil-gfx') || 'auto', level: 0, t: 0, n: 0, slow: 0, from: 0, done: false, base: renderer.getPixelRatio(), scale: [1, 1, .85, .7],
+  set(l) { this.level = l; this.t = this.n = this.slow = 0; const r = this.base * this.scale[l]; if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); } },
+  pick(m) { this.mode = m; this.from = 0; this.done = false; localStorage.setItem('fractured-veil-gfx', m); this.set(m === 'light' ? 2 : 0); },
+  frame(dt) {
+    if (this.mode !== 'auto' || this.done || dt > .25 || document.hidden) return; this.t += dt; this.n++; if (this.t < 2) return; const ms = this.t / this.n * 1000; this.t = this.n = 0;
+    if (ms < 18.2) { this.slow = 0; return; } if (++this.slow < 2) return; this.from ||= ms;
+    if (this.level < 3) this.set(this.level + 1); else { this.done = true; if (ms > this.from * .9) this.set(0); }
+  },
 }; if (GFX.mode === 'light') GFX.set(2);
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); GU.uAsp.value = camera.aspect; });
 
@@ -1337,6 +1341,7 @@ const CLIPS = {
   counter: { keys: [[.02, { ch: [-16, 0, 0], aR: [-196, 0, -8], fR: [-30, 0, 0], hR: [60, 0, 0] }], [.34, { ch: [-20, -10, 0] }], [.44, { hip: [12, 0, 0], ch: [42, 0, 0], hd: [-30, 0, 0], aR: [-40, 0, 4], fR: [0, 0, 0], hR: [80, 0, 0], tL: [-64, 0, 0], sL: [64, 0, 0], tR: [34, 0, 0], sR: [30, 0, 0], hy: -.22 }, 'o'], [1, {}]] },
   stagger: { keys: [[.07, { sp: [-20, 0, 0], ch: [-26, 14, 0], hd: [-22, 0, 0], aL: [-40, 0, 50], fL: [-40, 0, 0], aR: [-34, 0, -50], fR: [-44, 0, 0], tL: [-30, 0, 0], sL: [36, 0, 0], tR: [14, 0, 0], sR: [30, 0, 0], hy: -.08 }, 'o'], [.5, { sp: [6, 0, 0], ch: [8, 0, 0], hd: [10, 0, 0], hy: -.12 }]] },
   dead: { keys: [[.3, { sp: [30, 0, 0], ch: [30, 0, 0], hd: [30, 0, 0], tL: [-50, 0, 0], sL: [110, 0, 0], tR: [-20, 0, 0], sR: [100, 0, 0], hy: -.42 }], [1.4, { sp: [50, 0, 0], ch: [40, 0, 0], hy: -.52 }]] },
+  jump: { keys: [[.1, { sp: [8, 0, 0], ch: [6, 0, 0], hd: [-8, 0, 0], aL: [-46, 0, 26], fL: [-50, 0, 0], aR: [-30, 0, -34], fR: [-46, 0, 0], tL: [-74, 0, 4], sL: [88, 0, 0], oL: [24, 0, 0], tR: [-14, 0, -3], sR: [46, 0, 0], oR: [30, 0, 0] }, 'o'], [.5, { sp: [12, 0, 0], ch: [8, 0, 0], hd: [-6, 0, 0], aL: [-24, 0, 44], fL: [-34, 0, 0], aR: [-16, 0, -46], fR: [-34, 0, 0], tL: [-40, 0, 4], sL: [44, 0, 0], oL: [14, 0, 0], tR: [-20, 0, -3], sR: [34, 0, 0], oR: [16, 0, 0] }]] },
   dash: { keys: [[.04, { sp: [24, 0, 0], ch: [18, 0, 0], hd: [-30, 0, 0], aL: [50, 0, 18], fL: [-20, 0, 0], aR: [56, 0, -18], fR: [-16, 0, 0], tL: [-66, 0, 0], sL: [60, 0, 0], tR: [40, 0, 0], sR: [40, 0, 0], hy: -.2 }, 'o'], [.3, {}]] },
   aura: { keys: [[.8, { sp: [6, 0, 0], ch: [8, 0, 0], hd: [20, 0, 0], aL: [6, 0, 14], aR: [6, 0, -14] }], [1.5, { sp: [-6, 0, 0], ch: [-14, 0, 0], hd: [-12, 0, 0], aL: [14, 0, 40], fL: [-20, 0, 0], aR: [-20, -20, -56], fR: [-6, 0, 0], hR: [70, 0, 0] }, 'o'], [4, {}]] },
   grab: { keys: [[.5, { sp: [40, 0, 0], ch: [34, 0, 0], hd: [-10, 0, 0], aR: [-60, 0, 0], fR: [-10, 0, 0], tL: [-80, 0, 0], sL: [110, 0, 0], tR: [-30, 0, 0], sR: [110, 0, 0], hy: -.4 }], [1.4, { hy: -.4 }], [1.9, { sp: [0, 0, 0], ch: [0, 0, 0], hd: [0, 0, 0], tL: [0, 0, 0], sL: [0, 0, 0], tR: [0, 0, 0], sR: [0, 0, 0], aR: [-70, 0, 0], fR: [-60, 0, 0], hy: 0 }]] },
@@ -1379,6 +1384,8 @@ class Character {
     this.phase = rand(TAU); this.clip = null; this.clipName = null; this.ct = 0; this.cspeed = 1; this.pose = {}; this.idle = cfg.idle || 'idleStand'; this.runStyle = cfg.run || 'pump'; this.blinkT = rand(1, 4); this.lastPos = v3(NaN);
     this.sockets = {}; this.worn = []; this.wornIds = ''; this.grip(false); if (cfg.weapon) this.setWeapon(cfg.weapon);
     this.update(1, 0); vrm?.springBoneManager?.reset();
+    // after that first update only materials with moving textures need another one
+    if (vrm?.materials) vrm.materials = vrm.materials.filter(m => m.uvAnimationScrollXSpeedFactor || m.uvAnimationScrollYSpeedFactor || m.uvAnimationRotationSpeedFactor);
   }
   attachVRM(vrm) {
     this.model = vrm.scene; VRMUtils.rotateVRM0(vrm); this.mats = new Set();
@@ -1460,7 +1467,7 @@ class Character {
     this.hy = lerp(this.hy ?? 0, P.hy || 0, f); this.pushPose();
     // a jump in position is a teleport: settle hair and cloth instead of whipping them across the map
     const jumped = !(this.lastPos.distanceToSquared(this.root.position) <= 6); if (!jumped && this.air) { this.air.position.addScaledVector(_p.subVectors(this.root.position, this.lastPos), .65); this.air.updateMatrixWorld(); } this.lastPos.copy(this.root.position);
-    this.flash = Math.max(0, this.flash - dt * 9); this.fx.uFlash.value = Math.min(1, this.flash); for (const m of this.mats) if (m.isShaderMaterial) m.uniformsNeedUpdate = true;
+    this.flash = Math.max(0, this.flash - dt * 9); this.fx.uFlash.value = Math.min(1, this.flash);
     if (!this.vrm) { stepProps([...this.weapons, ...this.worn], Math.min(dt, .05), jumped); return; }
     this.blinkT -= dt; if (this.blinkT < -.13) this.blinkT = rand(1.6, 5); this.vrm.expressionManager?.setValue('blink', this.blinkT < 0 ? 1 : this.lids);
     if (jumped) { this.root.updateWorldMatrix(true, true); this.vrm.springBoneManager?.reset(); }
@@ -1824,7 +1831,7 @@ function arenaFloor(bounds, film = 0) {
         float f=1.-exp(-uFogD*uFogD*dist*dist);gl_FragColor=vec4(mix(c*uDim,uFog,f),1.);}` } });
   Object.assign(m.material.uniforms, { uTime: SH.uTime, uDim: SH.uDim, uFog: { value: scene.fog.color } }); m.material.uniforms.uB.value.set(...bounds); m.onBeforeRender = (f => function (...a) { m.material.uniforms.uFogD.value = scene.fog.density; f.apply(this, a); })(m.onBeforeRender);
   m.getReflectionCamera(camera).layers.set(MIRROR);
-  if (film) { Object.assign(m.material, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.material.defines = { FILM: film.toFixed(2) }; m.renderOrder = -1; g.add(m); g.rotation.x = -Math.PI / 2; g.position.set(cx, .012, cz); return g; }
+  if (film) { m.mirror = m.onBeforeRender; m.onBeforeRender = () => {}; g.userData.mirror = m; Object.assign(m.material, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.material.defines = { FILM: film.toFixed(2) }; m.renderOrder = -1; g.add(m); g.rotation.x = -Math.PI / 2; g.position.set(cx, .012, cz); return g; }
   const sh = new THREE.Mesh(m.geometry, new THREE.ShadowMaterial({ opacity: .5, depthWrite: false })); sh.receiveShadow = true; sh.position.y = .004; g.add(m, sh); g.rotation.x = -Math.PI / 2; g.position.set(cx, 0, cz); sh.position.set(0, 0, .004); return g;
 }
 
@@ -1894,6 +1901,14 @@ async function showDistrict(id) {
   if (G.world) G.world.root.visible = false; w.root.visible = true; G.D = D; G.district = id; G.world = w;
   scene.fog.color.set(L.fog[0]); scene.fog.density = L.fog[1]; scene.environment = w.sky?.environment || null; scene.background = w.sky?.background || scene.fog.color; G.sunOff = v3(...L.sun[2]);
   G.skyWant = null; skyW.blood = skyW.ink = 0; weather.set(w.missing ? 'rain' : D.weather); return w;
+}
+/* Draws one picture. The street's mirror is drawn before the picture and not in the middle of it, which
+   would make three.js set up every material twice. Mirror and shadows take turns, one each per frame. */
+let drawTurn = 0;
+function drawFrame() {
+  for (const o of scene.children) if (o.visible) o.updateMatrixWorld(); camera.updateMatrixWorld(); drawTurn ^= 1; const w = G.world, m = w?.root.visible && w.film?.visible ? w.film.userData.mirror : null, sm = renderer.shadowMap;
+  scene.matrixWorldAutoUpdate = false; sm.autoUpdate = false; if (m && drawTurn) m.mirror(renderer, scene, camera); else if (!GFX.level || drawTurn) sm.needsUpdate = true;
+  try { composer.render(); } finally { scene.matrixWorldAutoUpdate = sm.autoUpdate = true; }
 }
 /* the wet street mirrors the player and the two nearest people; everyone else would cost more than they show */
 let mirrorT = 0;
@@ -2072,7 +2087,7 @@ const cardTex = new Map(); const cardTexture = ref => cached(cardTex, ref, () =>
 const KEEPERS = new THREE.Group();
 function prewarm() {
   if (!KEEPERS.children.length) { for (const k in FX_SHADERS) { const geo = k === 'bolt' ? (() => { const g = FXG.quad.clone(); g.setAttribute('k', new THREE.Float32BufferAttribute([0, 0, 1, 1], 1)); return g; })() : FXG.quad; KEEPERS.add(new THREE.Mesh(geo, fxMat(k))); } for (const k in SPIKE_LOOK) KEEPERS.add(new THREE.InstancedMesh(FXG.spike, spikeMat(k), 1)); KEEPERS.add(new THREE.Mesh(FXG.quad, portalMat('#ffffff', '#ffb52e'))); KEEPERS.children.forEach(m => { m.frustumCulled = false; m.scale.setScalar(.001); }); scene.add(KEEPERS); }
-  KEEPERS.visible = true; KEEPERS.position.copy(camera.position); composer.render(); KEEPERS.visible = false;
+  KEEPERS.visible = true; KEEPERS.position.copy(camera.position); drawFrame(); KEEPERS.visible = false;
 }
 
 /* =====================================================================================
@@ -2219,7 +2234,7 @@ class Actor {
     this.speedNow = Math.hypot(mx, mz);
     if (this.lunge) { const l = this.lunge, d = Math.min(dt, l.t); mx = mx * .2 + l.x * d / dt; mz = mz * .2 + l.z * d / dt; if ((l.t -= dt) <= 0) this.lunge = null; }
     mx += this.kb.x; mz += this.kb.z; this.kb.multiplyScalar(Math.exp(-dt * 7)); if (mx || mz) moveActor(this, mx * dt, mz * dt, this.boss ? .6 : .45);
-    if (this.float) { this.pos.y = damp(this.pos.y, this.float.y, 9, dt); this.vy = 0; if ((this.float.t -= dt) <= 0) this.float = null; } else if (this.pos.y > 0 || this.vy > 0) { this.vy -= 18 * dt; this.pos.y = Math.max(0, this.pos.y + this.vy * dt); if (!this.pos.y) { this.vy = 0; if (t0 > .3) ringFx(this.pos, 1.4, '#9aa4c4', .25); } }
+    if (this.float) { this.pos.y = damp(this.pos.y, this.float.y, 9, dt); this.vy = 0; if ((this.float.t -= dt) <= 0) this.float = null; } else if (this.pos.y > 0 || this.vy > 0) { this.vy -= 18 * dt; this.pos.y = Math.max(0, this.pos.y + this.vy * dt); if (!this.pos.y) { this.vy = 0; if (t0 > .3 && !this.jumping) ringFx(this.pos, 1.4, '#9aa4c4', .25); } }
     this.anim(dt);
   }
   anim(dt) { this.sync(); this.ch.update(dt, this.lunge && !this.act ? 0 : this.speedNow, { mobile: !this.act || !!this.act.def.mobile }); this.trail?.update(this.ch, !!this.act && this.act.t < this.act.def.dur * .72 && !this.act.def.noTrail, this.trailC, dt); }
@@ -2436,20 +2451,23 @@ function doDash(p, dir) {
   if (p.sta < 1) { sfx('deny'); return; } p.sta -= 1; endAct(p, true); p.ch.stop(); const y = dir ?? p.yaw, f = fwd(y), k = COMBAT.dashDist * modeMul(p, 'dash') / COMBAT.dashTime; p.yaw = y; p.lunge = { x: f.x * k, z: f.z * k, t: COMBAT.dashTime }; p.inv = COMBAT.dashTime + .06; p.dashAge = 0; p.perfected = false; p.dashing = COMBAT.dashTime; p.ghostT = 0; p.ch.play('dash'); sfx('dash'); burst(v3(p.pos.x, .15, p.pos.z), { n: 8, c: ['#aeb8d8'], speed: 3, size: .4, life: .4, up: .5, grav: 0, kind: 'smoke' });
   if (PERK.dashDecoy) { const d = PERK.dashDecoy, at0 = p.pos.clone(); ghostFx(p.ch, '#ff5a6c', d.delay + .1); later(d.delay, () => { sfx('boom', at0, .6); ringFx(at0, d.r, '#ff4b5c', .4); burst(v3(at0.x, 1, at0.z), { n: 30, c: ['#ff8a70', '#d8203a'], speed: 9, size: .13 }); strike(p, { shape: 'circle', r: d.r, m: d.m, kb: 6, fx: 'fire' }, { hits: new Set(), mul: 1 }, at0, 0); }); }
 }
+function doJump(p) { endAct(p, true); p.dashing = 0; p.lunge = null; p.vy = COMBAT.jumpSpeed; p.pos.y = .02; p.jumping = true; p.ch.play('jump'); sfx('jump'); burst(v3(p.pos.x, .12, p.pos.z), { n: 6, c: ['#aeb8d8'], speed: 2.4, size: .34, life: .35, up: .4, grav: 0, kind: 'smoke' }); }
 function stepPlayer(dt) {
   const p = G.player, I = G.input; p.sp = Math.min(maxSP(), p.sp + COMBAT.spRegen * dt); p.sta = Math.min(COMBAT.dashCharges, p.sta + dt / COMBAT.dashRecharge * (PERK.dashCd || 1)); p.freeT = Math.max(0, p.freeT - dt); p.charmCd = Math.max(0, p.charmCd - dt); p.comboT -= dt; if (p.comboT <= 0 && !p.act) p.combo = 0;
   const fx = (I.KeyW ? 1 : 0) - (I.KeyS ? 1 : 0), fz = (I.KeyA ? 1 : 0) - (I.KeyD ? 1 : 0), has = fx || fz, dir = has ? CAM.yaw + Math.PI + Math.atan2(fz, fx) : undefined;
   if (p.buf && (p.buf.t -= dt) <= 0) p.buf = null; const b = p.buf, c = p.act;
   if (b && p.st <= 0 && !p.dead) {
     let used = false; if (b.k === 'dash') { if (!c || c.melee || c.t >= c.def.free || c.t < .08) { doDash(p, dir); used = true; } }
+    else if (b.k === 'jump') { if (p.pos.y <= .01 && !p.float && !(p.dashing > .06) && (!c || c.t >= c.def.free)) { doJump(p); used = true; } }
     else if (b.k === 'skill') { if (!(p.dashing > .1) && (!c || (c.melee ? c.t >= (PERK.cancelMelee ? c.def.hit + .02 : c.def.free) : c.t >= c.def.free))) used = castSkill(p, b.i, dir); }
     else if (b.k === 'atk') { if (!(p.dashing > .08) && (!c || (c.melee ? c.t >= c.def.next : c.t >= c.def.free))) { const w = curWeapon(), n = WEAPON_DATA[w].combo.length, i = p.combo % n; const t = aim(p, 5.5, dir); p.target = t; p.yaw = t ? faceTo(p, t.pos) : dir ?? p.yaw; startAct(p, meleeAct(w, i, modeHas(p, 'meleeArcs')?.meleeArcs || 1), { melee: true, target: t, speed: modeMul(p, 'speed') }); p.combo = i + 1; p.comboT = .9; used = true; } }
     else if (b.k === 'swap') { if (!S.eq.w[1]) { toast('You only have one weapon.'); used = true; } else if (!c || (c.melee ? c.t >= c.def.hit : c.t >= c.def.free * .8)) { endAct(p); S.eq.cur ^= 1; refreshStats(); equipVisual(); hudDirty(); sfx('swap'); p.combo = 0; used = true; } }
     if (used) p.buf = null;
   }
   if (p.dashing > 0) { p.dashing -= dt; if ((p.ghostT -= dt) <= 0) { p.ghostT = .055; ghostFx(p.ch, modeHas(p, 'trail')?.trail[1] || '#7fb4ff', .3); } if (p.dashing <= 0 && !p.act) p.ch.stop(); }
-  let move = null; const a = p.act; if (has && !p.dead && !(p.dashing > 0) && p.st <= 0) { const k = a ? (a.def.mobile || 0) : 1; if (k) { const f = fwd(dir), v = 6.6 * k * (Object.keys(p.modes).length ? 1.08 : 1); move = { x: f.x * v, z: f.z * v }; if (!a) p.yaw = dampAng(p.yaw, dir, 15, dt); } }
-  if (a?.def.mobile && a.target && !a.target.dead) p.yaw = dampAng(p.yaw, faceTo(p, a.target.pos), 14, dt); p.step(dt, move); tickModes(p, dt);
+  p.idleT = has ? 0 : (p.idleT || 0) + dt; if (p.idleT > .25) p.runOn = false; p.sprint = !!(has && (I.ShiftLeft || I.ShiftRight || p.runOn) && !p.act && !p.dead && p.st <= 0);
+  let move = null; const a = p.act; if (has && !p.dead && !(p.dashing > 0) && p.st <= 0) { const k = a ? (a.def.mobile || 0) : 1; if (k) { const f = fwd(dir), v = (p.sprint ? COMBAT.sprintSpeed : COMBAT.runSpeed) * k * (Object.keys(p.modes).length ? 1.08 : 1); move = { x: f.x * v, z: f.z * v }; if (!a) p.yaw = dampAng(p.yaw, dir, 15, dt); } }
+  if (a?.def.mobile && a.target && !a.target.dead) p.yaw = dampAng(p.yaw, faceTo(p, a.target.pos), 14, dt); p.step(dt, move); if (p.jumping && p.pos.y <= 0) { p.jumping = false; if (p.ch.clipName === 'jump') p.ch.stop(); sfx('land'); } tickModes(p, dt);
   if (p.ward) { p.ward.t -= dt; if (p.ward.t <= 0 || p.shield <= 0) { p.shield = 0; p.ward.e.dead = true; p.ward = null; } }
 }
 function useCharm() { const p = G.player; if (p.dead || p.charmCd > 0) return; if (!S.charms) { sfx('deny'); toast('No healing charms left. Akane usually has spares.'); return; } if (p.hp >= p.max) { toast('You are already at full health.'); return; } S.charms--; p.charmCd = 1.2; heal(p, .4); }
@@ -2470,12 +2488,12 @@ function think(a, dt) {
   const m = { x: (f.x * k + f.z * s) * sp, z: (f.z * k - f.x * s) * sp }; for (const o of a.side === 'e' ? G.enemies : G.allies) if (o !== a && !o.dead) { const x = a.pos.x - o.pos.x, z = a.pos.z - o.pos.z, q = Math.hypot(x, z); if (q < 1.5 && q > .01) { m.x += x / q * (1.5 - q) * 4; m.z += z / q * (1.5 - q) * 4; } } return m;
 }
 function roam(a, dt) { if (!a.home) return null; a.wT = (a.wT ?? rand(3)) - dt; if (a.wT <= 0) { a.wT = rand(2, 5); a.wY = Math.random() < .5 ? null : Math.hypot(a.pos.x - a.home[0], a.pos.z - a.home[1]) > 5 ? Math.atan2(a.home[0] - a.pos.x, a.home[1] - a.pos.z) : rand(TAU); } if (a.wY == null) return null; a.yaw = dampAng(a.yaw, a.wY, 4, dt); const f = fwd(a.yaw); return { x: f.x * 1.1, z: f.z * 1.1 }; }
-function followPlayer(a) { const p = G.player, d = dist2D(a.pos, p.pos), i = G.allies.indexOf(a), y = p.yaw + Math.PI + (i ? .7 : -.7), gx = p.pos.x + Math.sin(y) * 2.4, gz = p.pos.z + Math.cos(y) * 2.4, dx = gx - a.pos.x, dz = gz - a.pos.z, q = Math.hypot(dx, dz); if (d > 24) { a.pos.set(p.pos.x, 0, p.pos.z); return null; } if (q < 1) return null; a.yaw = dampAng(a.yaw, Math.atan2(dx, dz), 10, 1 / 60); const v = Math.min(8, q * 2.2); return { x: dx / q * v, z: dz / q * v }; }
+function followPlayer(a) { const p = G.player, d = dist2D(a.pos, p.pos), i = G.allies.indexOf(a), y = p.yaw + Math.PI + (i ? 1.15 : -1.15), gx = p.pos.x + Math.sin(y) * 2.4, gz = p.pos.z + Math.cos(y) * 2.4, dx = gx - a.pos.x, dz = gz - a.pos.z, q = Math.hypot(dx, dz); if (d > 24) { a.pos.set(p.pos.x, 0, p.pos.z); return null; } if (q < 1) return null; a.yaw = dampAng(a.yaw, Math.atan2(dx, dz), 10, 1 / 60); const v = Math.min(Math.max(8, p.speedNow * 1.1), q * 2.2); return { x: dx / q * v, z: dz / q * v }; }
 function stepAlly(a, dt) {
   const g = a.def.guard, p = G.player; if (g && !p.dead && p.hp < p.max * g.below && !(a.cds.guard > 0) && G.enemies.some(e => e.awake && !e.dead)) { a.cds.guard = g.cd; p.shield = p.max * g.shield; sfx('shield'); heal(p, g.heal); bark(a, pick(g.lines)); const m = FX.mesh(FXG.ball, 'orb', { uC1: '#ffd0d6', uC2: '#ff3a55' }); m.scale.setScalar(1.25); if (p.ward) p.ward.e.dead = true; p.ward = { t: g.dur, e: FX.add(m, g.dur + 1, () => { m.position.copy(p.pos).y += 1; m.material.uniforms.uA.value = .75; }) }; a.ch.play('cast'); later(.8, () => { if (!a.act) a.ch.stop(); }); }
   if (G.enemies.some(e => e.awake && !e.dead) && (a.barkT -= dt) <= 0) { a.barkT = rand(9, 16); bark(a, pick(a.def.barks)); } a.step(dt, think(a, dt));
 }
-function bossCheck(b) { const P = b.def.phase; if (P && b.phase === 1 && b.hp <= b.max * P.at && b.hp > 0) { b.phase = 2; b.ch.setPhase(2); b.hp = Math.max(b.hp, 1); b.poise = b.poiseMax; b.st = 0; b.force = P.force; b.cool = .6; endAct(b, true); b.inv = 1.1; G.skyWant = P.sky; sfx('bossAura'); toast(`${b.def.name}: ${P.name}`); impactFrame(1); G.shake = 1.2; ringFx(b.pos, 9, b.def.blood[0], .8, true); boltStarFx(b.chest(), { n: 14, r: 6, c1: b.def.blood[1], c2: b.def.blood[0], life: .6, ink: 1, wide: 1.5 }); b.ch.play('awaken'); later(.9, () => { if (!b.act && !b.dead) b.ch.stop(); }); G.onBossPhase?.(b); } else if (b.alliesAt && b.hp <= b.max * b.alliesAt) G.onBossPhase?.(b); }
+function bossCheck(b) { const P = b.def.phase; if (P && b.phase === 1 && b.hp <= b.max * P.at && b.hp > 0) { b.phase = 2; b.ch.setPhase(2); b.hp = Math.max(b.hp, 1); b.poise = b.poiseMax; b.st = 0; b.force = P.force; b.cool = .6; endAct(b, true); b.inv = 1.1; G.skyWant = P.sky; sfx('bossAura'); toast(`${b.def.name}: ${P.name}`); impactFrame(1); G.shake = 1.2; ringFx(b.pos, 9, b.def.blood[0], .8, true); boltStarFx(b.chest(), { n: 14, r: 6, c1: b.def.blood[1], c2: b.def.blood[0], life: .6, ink: 1, wide: 1.5 }); b.ch.play('awaken'); later(.9, () => { if (!b.act && !b.dead) b.ch.stop(); }); } }
 
 /* spawn / death / loot */
 async function spawnEnemy(id, x, z, o = {}) {
@@ -2505,7 +2523,7 @@ function gainItem(ref, quiet) {
 }
 function autoSlot(card, w) { if (!fits(card, w) || Object.values(S.weapons).some(x => x.slots.includes(card))) return false; const s = slotsOf(w), i = s.indexOf(null); if (i < 0) return false; s[i] = card; return true; }
 
-function clearCombat() { G.run = (G.run || 0) + 1; for (const e of G.enemies) { e.dead = true; e.remove(); release(e.look, e.ch); } for (const a of G.allies) { a.remove(); release(a.look, a.ch); } G.enemies = []; G.allies = []; for (const q of G.proj) { q.m.removeFromParent(); q.m.material.dispose(); } G.proj = []; G.hazards = []; G.timers = []; FX.clear(); G.boss = null; G.lock = null; G.skyWant = null; G.combatT = 0; G.slowT = 0; G.timeScale = 1; G.tsT = 0; G.hitstop = 0; G.dimT = 0; G.chain.stage = 0; if (G.player) { const p = G.player; p.bound = null; p.shield = 0; p.ward = null; p.st = 0; p.lunge = null; p.float = null; p.kb.set(0, 0, 0); p.pos.y = 0; p.vy = 0; p.buf = null; p.dashing = 0; endAct(p); p.ch.stop(); } }
+function clearCombat() { G.run = (G.run || 0) + 1; for (const e of G.enemies) { e.dead = true; e.remove(); release(e.look, e.ch); } for (const a of G.allies) { a.remove(); release(a.look, a.ch); } G.enemies = []; G.allies = []; for (const q of G.proj) { q.m.removeFromParent(); q.m.material.dispose(); } G.proj = []; G.hazards = []; G.timers = []; FX.clear(); G.boss = null; G.lock = null; G.skyWant = null; G.combatT = 0; G.slowT = 0; G.timeScale = 1; G.tsT = 0; G.hitstop = 0; G.dimT = 0; G.chain.stage = 0; if (G.player) { const p = G.player; p.bound = null; p.shield = 0; p.ward = null; p.st = 0; p.lunge = null; p.float = null; p.kb.set(0, 0, 0); p.pos.y = 0; p.vy = 0; p.jumping = p.sprint = false; p.buf = null; p.dashing = 0; endAct(p); p.ch.stop(); } }
 async function addAlly(id) { if (G.allies.some(a => a.id === id)) return; const D = ALLY_DATA[id], run = G.run, p = G.player; G.allyWait ||= new Set(); if (G.allyWait.has(id)) return; G.allyWait.add(id); const ch = await acquire(D.look, { idle: id === 'riku' ? 'idleFist' : 'idleStand' }); G.allyWait.delete(id); if (run !== G.run) { release(D.look, ch); syncParty(); return; } const a = new Actor('a', id, D, ch, S.lvl), y = p.yaw + Math.PI + (id === 'riku' ? .8 : -.8); let x = p.pos.x + Math.sin(y) * 2.4, z = p.pos.z + Math.cos(y) * 2.4; if (!walkable(null, x, z)) { x = p.pos.x; z = p.pos.z; } const n = G.npcs.find(n => n.who === id && dist2D(n.pos, p.pos) < 7); if (n) { x = n.pos.x; z = n.pos.z; } a.place(x, z, p.yaw); G.allies.push(a); syncNpcs(); burst(a.chest(), { n: 24, c: [D.handGlow || '#ff3a55', '#ffffff'], speed: 6, size: .12 }); bark(a, pick(D.barks)); return a; }
 function dropAlly(id) { const i = G.allies.findIndex(a => a.id === id); if (i < 0) return; const a = G.allies[i]; G.allies.splice(i, 1); a.remove(); release(a.look, a.ch); syncNpcs(); }
 function stepCombat(dt) {
@@ -2521,14 +2539,14 @@ function stepCombat(dt) {
    ===================================================================================== */
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 const setTxt = (e, t) => { if (e._t !== t) { e._t = t; e.textContent = t; } }, setX = (e, k) => { k = Math.round(clamp(k) * 1000) / 1000; if (e._x !== k) { e._x = k; e.style.transform = `scaleX(${k})`; } }, show = (e, on) => e.classList.toggle('hide', !on);
-const H = Object.fromEntries(['hud', 'hurt', 'labels', 'dmgs', 'way', 'lock', 'obj', 'modes', 'boss', 'purse', 'prompt', 'wep', 'slots', 'chain', 'toast', 'reveal', 'dlg', 'flash', 'panels', 'debug', 'title', 'titlecard', 'cut', 'skip', 'choice', 'pals', 'hint', 'life'].map(k => [k, $('#' + k)]));
+const H = Object.fromEntries(['hud', 'hurt', 'labels', 'dmgs', 'way', 'lock', 'obj', 'modes', 'boss', 'purse', 'prompt', 'wep', 'slots', 'chain', 'toast', 'reveal', 'dlg', 'flash', 'panels', 'debug', 'title', 'titlecard', 'cut', 'skip', 'choice', 'pals', 'life'].map(k => [k, $('#' + k)]));
 const _sp = v3();
 function project(p, out = {}) { _sp.copy(p).applyMatrix4(camera.matrixWorldInverse); out.front = _sp.z < 0; _sp.applyMatrix4(camera.projectionMatrix); out.x = (_sp.x * .5 + .5) * innerWidth; out.y = (-_sp.y * .5 + .5) * innerHeight; return out; }
 /* `kind` replaces the previous message of the same kind; repeats replace themselves */
 function toast(t, kind = t) { for (const c of [...H.toast.children]) if (c._k === kind) c.remove(); const d = el('div', 'slab', t); d._k = kind; while (H.toast.children.length > 2) H.toast.firstChild.remove(); H.toast.append(d); setTimeout(() => d.remove(), 2800); }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, listOf = a => a.length < 2 ? a[0] || '' : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
-const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge'], ['1 to 4', 'Play a skill card'], ['Q', 'Swap weapon'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
+const KEYS = [['WASD', 'Move'], ['Click', 'Strike, three hits make a combo'], ['Shift', 'Dodge, hold to sprint'], ['Ctrl', 'Sprint: tap to keep going, or hold'], ['Space', 'Jump'], ['1 to 4', 'Play a skill card'], ['Q', 'Swap weapon'], ['Tab', 'Lock on'], ['E', 'Talk, open, pick up'], ['H', 'Use a healing charm']], ALLY_HELP = { riku: 'breaks guard', akane: 'shields you' };
 
 let REM = 16; const setRem = () => { REM = parseFloat(getComputedStyle(document.documentElement).fontSize); }, rem = n => n * REM; setRem(); addEventListener('resize', setRem);
 
@@ -2554,7 +2572,6 @@ function updateHUD(dt) {
   document.querySelectorAll('#sta u i').forEach((e, i) => setX(e, p.sta - i)); G.hurtT = Math.max(0, (G.hurtT || 0) - dt * 2.2); H.hurt.style.opacity = Math.max(G.hurtT * .8, p.hp < p.max * .25 ? .35 + Math.sin(G.t * 5) * .12 : 0);
   const o = objective(); setTxt($('#obj em'), o.head); setTxt($('#obj p'), o.text); setTxt($('#obj small'), o.note || ''); const A = step() ? arc() : null, tk = A ? `${S.arc}.${S.step}` : ''; if (H.obj._k !== tk) { H.obj._k = tk; H.obj.lastElementChild.innerHTML = A ? A.steps.map((_, i) => `<i class="${i < S.step ? 'd' : i === S.step ? 'n' : ''}"></i>`).join('') : ''; }
   // the keys, for as long as they are new
-  const early = S.arc === 0 && S.step < 4; if (H.hint._k !== early) { H.hint._k = early; show(H.hint, early); if (early) H.hint.innerHTML = KEYS.map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join(''); }
   const fk = G.allies.map(a => a.id).join(); if (H.pals._k !== fk) { H.pals._k = fk; H.pals.innerHTML = G.allies.map(a => `<div class="pal"><div class="face">${PAPER.bust(a.id)}</div><div><b>${a.name || a.def.name}</b>${ALLY_HELP[a.id] || ''}</div></div>`).join(''); } const pk = `${S.yen}|${S.ink}|${S.charms}`; if (H.purse._k !== pk) { H.purse._k = pk; H.purse.innerHTML = `<b>¥${S.yen.toLocaleString('en')}</b><span>${S.ink} Spirit Ink</span><span>${plural(S.charms, 'charm')} <kbd>H</kbd></span>`; }
   const mk = Object.keys(p.modes).join(); if (H.modes._k !== mk) { H.modes._k = mk; H.modes.replaceChildren(...Object.keys(p.modes).map(id => { const d = el('div', '', MODE_DATA[id].name); d.append(el('i')); d.dataset.id = id; return d; })); } for (const d of H.modes.children) setX(d.lastChild, p.modes[d.dataset.id] / MODE_DATA[d.dataset.id].dur);
   const need = [null, 'Breaker', 'Finisher'][G.chain.stage]; for (const u of slotUI) { if (!u.s) continue; const c = p.cds[u.id] || 0; const pr = Math.ceil(c / u.s.cd * 100) / 100; if (u._p !== pr) { u._p = pr; u.cv.style.transform = `scaleY(${Math.min(1, pr)})`; } setTxt(u.n, c > 0 ? (c < 1 ? c.toFixed(1) : String(Math.ceil(c))) : ''); if (u.was > 0 && c <= 0) { u.e.classList.remove('ready'); void u.e.offsetWidth; u.e.classList.add('ready'); } u.was = c; u.e.classList.toggle('poor', p.sp < spCost(u.s) && p.freeT <= 0); u.e.classList.toggle('next', !!need && u.s.tag === need && c <= 0); }
@@ -2678,7 +2695,7 @@ function playCamera(dt) {
   const want = CAM.dist + (G.boss ? 1.3 : 0) + (L ? .5 : 0), t = _camT.set(p.pos.x, p.pos.y * .7 + 1.38, p.pos.z); if (L) t.lerp(_camV.set(L.pos.x, 1.2, L.pos.z), clamp(1.6 / (dist2D(p.pos, L.pos) + 1), 0, .3)); if (CAM.snap) CAM.look.copy(t); else CAM.look.lerp(t, 1 - Math.exp(-dt * 13));
   const cp = Math.cos(CAM.pitch), dx = Math.sin(CAM.yaw) * cp, dy = Math.sin(CAM.pitch), dz = Math.cos(CAM.yaw) * cp; let free = want; for (let d = .5; d <= want; d += .22) if (wallAt(CAM.look.x + dx * d, CAM.look.y + dy * d, CAM.look.z + dz * d)) { free = Math.max(.7, d - .3); break; }
   CAM.cur = CAM.snap || free < CAM.cur ? free : damp(CAM.cur, free, 5, dt); CAM.snap = false; camera.position.set(CAM.look.x + dx * CAM.cur, Math.max(.22, CAM.look.y + dy * CAM.cur), CAM.look.z + dz * CAM.cur); camera.lookAt(CAM.look);
-  const s = G.shake * G.shake * .22; if (s > .0005) { camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.rotateZ(rand(-s, s) * .25); } CAM.fov = damp(CAM.fov, 56 + (p.dashing > 0 ? 7 : 0) + (Object.keys(p.modes).length ? 3 : 0), 9, dt); setFov(CAM.fov);
+  const s = G.shake * G.shake * .22; if (s > .0005) { camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.rotateZ(rand(-s, s) * .25); } CAM.fov = damp(CAM.fov, 56 + (p.dashing > 0 ? 7 : p.sprint ? 5 : 0) + (Object.keys(p.modes).length ? 3 : 0), 9, dt); setFov(CAM.fov);
 }
 const _camT = v3(), _camV = v3(), setFov = f => { if (Math.abs(camera.fov - f) > .02) { camera.fov = f; camera.updateProjectionMatrix(); } };
 G.input = {}; const cv0 = renderer.domElement; let dragging = false;
@@ -2691,13 +2708,19 @@ addEventListener('wheel', e => { if (G.mode === 'play') CAM.dist = clamp(CAM.dis
 document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement && ['choice', 'panel', 'pause', 'talk'].includes(G.mode)) { G.noPause = true; document.exitPointerLock(); return; } // a capture asked for just before a screen opened
   document.documentElement.classList.toggle('locked', !!document.pointerLockElement); if (!document.pointerLockElement && G.mode === 'play' && document.hasFocus() && !G.noPause) openPanel('pause'); G.noPause = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play' && G.player && !G.player.dead) save(); });
-addEventListener('blur', () => { G.input = {}; dragging = false; });
+addEventListener('blur', () => { G.input = {}; dragging = false; ctrlDown = false; if (G.player) G.player.runOn = false; });
 const lockOn = () => { if (G.lock) { G.lock = null; return; } const p = G.player; let b = null, s = 1e9; for (const e of foesOf(p)) { const d = dist2D(p.pos, e.pos); if (d > 20) continue; const q = d + Math.abs(angDiff(CAM.yaw + Math.PI, faceTo(p, e.pos))) * 6; if (q < s) { s = q; b = e; } } if (b) { G.lock = b; sfx('ui'); } };
+/* Ctrl sprints: tap it to keep sprinting until you stop, or hold it. Browsers close the tab on Ctrl+W and
+   a page cannot stop that, so the tap means Ctrl need not stay down, and the browser asks first if it is */
+let ctrlT = 0, ctrlDown = false; const isCtrl = k => k === 'ControlLeft' || k === 'ControlRight';
+addEventListener('keydown', e => { if (G.mode !== 'play') return; if (isCtrl(e.code)) { if (!e.repeat) { ctrlDown = true; ctrlT = performance.now(); G.player.runOn = !G.player.runOn; } } else if (e.ctrlKey && /^(Key[SDAFEHQ]|Digit\d)$/.test(e.code)) e.preventDefault(); }, true);
+addEventListener('keyup', e => { if (!isCtrl(e.code)) return; ctrlDown = false; if (performance.now() - ctrlT > 350 && G.player) G.player.runOn = false; });
+addEventListener('beforeunload', e => { if (ctrlDown && G.mode === 'play') { save(); e.preventDefault(); } });
 addEventListener('keydown', e => {
   const k = e.code; if (G.mode === 'choice') return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyM' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
   if (G.mode === 'cut' || G.mode === 'talk') { if (k === 'Escape' && G.mode === 'cut') CUT.skip(); else if (['Space', 'Enter', 'KeyE'].includes(k)) DLG.next(); return; }
   if (UI.open) { if (k === 'Escape' || k === 'Key' + UI.open) closePanel(); else if (UI.open !== 'pause' && ['KeyI', 'KeyK', 'KeyJ'].includes(k)) openPanel(k.slice(3)); return; }
-  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'KeyQ') buffer({ k: 'swap', t: .7 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
+  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'KeyQ') buffer({ k: 'swap', t: .7 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
 });
 addEventListener('keyup', e => { G.input[e.code] = false; });
 
@@ -2714,7 +2737,7 @@ const DLG = {
 };
 /* the last frame breaks into flying shards */
 function shatter() {
-  composer.render(); const w = innerWidth, h = innerHeight, src = makeCanvas(w, h), c = makeCanvas(w, h), x = c.getContext('2d'); src.getContext('2d').drawImage(renderer.domElement, 0, 0, w, h); c.style.cssText = 'position:fixed;inset:0;z-index:4;pointer-events:none'; document.body.append(c);
+  drawFrame(); const w = innerWidth, h = innerHeight, src = makeCanvas(w, h), c = makeCanvas(w, h), x = c.getContext('2d'); src.getContext('2d').drawImage(renderer.domElement, 0, 0, w, h); c.style.cssText = 'position:fixed;inset:0;z-index:4;pointer-events:none'; document.body.append(c);
   const cx = w * .52, cy = h * .46, R = [0, .09, .2, .38, .62, 1].map(r => r * Math.hypot(w, h) * .62), N = 13, pt = R.map((r, i) => Array.from({ length: N }, (_, k) => { const a = (k + rand(-.3, .3) + i * .5) / N * TAU, q = r * rand(.85, 1.15); return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; })), T = []; for (let i = 0; i < R.length - 1; i++) for (let k = 0; k < N; k++) { const m = (k + 1) % N; for (const p of [[pt[i][k], pt[i + 1][k], pt[i + 1][m]], [pt[i][k], pt[i + 1][m], pt[i][m]]]) { const mx = (p[0][0] + p[1][0] + p[2][0]) / 3, my = (p[0][1] + p[1][1] + p[2][1]) / 3; T.push({ p, mx, my, vx: (mx - cx) * rand(.7, 1.6), vy: (my - cy) * rand(.7, 1.4) - 90, w: rand(-3, 3), d: i * .035 }); } }
   const t0 = performance.now(); (function draw() { const t = (performance.now() - t0) / 1000; x.clearRect(0, 0, w, h); if (t > 1.5) { c.remove(); return; } for (const s of T) { const q = Math.max(0, t - .16 - s.d), a = 1 - clamp((q - .5) / .6); if (a <= 0) continue; x.save(); x.globalAlpha = a; x.translate(s.mx + s.vx * q, s.my + s.vy * q + 900 * q * q); x.rotate(s.w * q); x.beginPath(); s.p.forEach(([X, Y], i) => x[i ? 'lineTo' : 'moveTo'](X - s.mx, Y - s.my)); x.closePath(); x.lineWidth = 2; x.strokeStyle = '#fff'; x.stroke(); x.clip(); x.drawImage(src, -s.mx, -s.my); x.restore(); } requestAnimationFrame(draw); })();
   if (!G.reduceFlash) impactFlash('#fff', 1);
@@ -2746,9 +2769,14 @@ async function fillNpcs() {
   // passers-by only appear once a civilian model exists: a street of capsules helps nobody
   if (D.civilians) { const first = await acquire('civilian'); if (first.isPlaceholder || run !== G.pop) release('civilian', first); else for (let i = 0; i < Math.min(5, D.civilians); i++) { const ch = i ? await acquire('civilian') : first; if (run !== G.pop) { release('civilian', ch); break; } let x, z, k = 0; const B = G.world.bounds; do { x = rand(B[0] + 4, B[1] - 4); z = rand(-14, B[3] - 6); } while (!walkable(null, x, z) && ++k < 30); ch.runStyle = 'pump'; G.civs.push({ ch, pos: v3(x, 0, z), yaw: rand(TAU), t: rand(3, 8), sp: rand(.9, 1.3) }); } }
 }
+/* people far away or behind the camera are posed on every second or fourth frame; nobody can see the difference */
+function poseLife(a, dt, speed) {
+  const x = a.pos.x - camera.position.x, z = a.pos.z - camera.position.z, d = Math.hypot(x, z), f = camera.getWorldDirection(_camV), seen = x * f.x + z * f.z > d * .4; a.poseT = (a.poseT || 0) + dt; a.poseN = (a.poseN ?? a.ch.root.id) + 1;
+  if (a.poseN % (d < 8 ? 1 : !seen ? 4 : d > 18 ? 2 : 1)) return; a.ch.update(a.poseT, speed); a.poseT = 0;
+}
 function stepLife(dt) {
-  const p = G.player; for (const n of G.npcs) { if (!n.ch.root.visible) continue; const d = dist2D(n.pos, p.pos); n.yaw = dampAng(n.yaw, d < 4 ? faceTo(n, p.pos) : n.base, 4, dt); n.ch.root.position.copy(n.pos); n.ch.root.rotation.y = n.yaw; if (d < 40) n.ch.update(dt, 0); }
-  for (const c of G.civs) { c.t -= dt; const ox = c.pos.x, oz = c.pos.z, f = fwd(c.yaw); moveActor(c, f.x * c.sp * dt, f.z * c.sp * dt, .4); if (c.t <= 0 || Math.hypot(c.pos.x - ox, c.pos.z - oz) < c.sp * dt * .4) { c.t = rand(5, 12); c.yaw += rand(1.2, 4.6); } c.ch.root.position.copy(c.pos); c.ch.root.rotation.y = dampAng(c.ch.root.rotation.y, c.yaw, 5, dt); c.ch.update(dt, c.sp); }
+  const p = G.player; for (const n of G.npcs) { if (!n.ch.root.visible) continue; const d = dist2D(n.pos, p.pos); n.yaw = dampAng(n.yaw, d < 4 ? faceTo(n, p.pos) : n.base, 4, dt); n.ch.root.position.copy(n.pos); n.ch.root.rotation.y = n.yaw; if (d < 40) poseLife(n, dt, 0); }
+  for (const c of G.civs) { c.t -= dt; const ox = c.pos.x, oz = c.pos.z, f = fwd(c.yaw); moveActor(c, f.x * c.sp * dt, f.z * c.sp * dt, .4); if (c.t <= 0 || Math.hypot(c.pos.x - ox, c.pos.z - oz) < c.sp * dt * .4) { c.t = rand(5, 12); c.yaw += rand(1.2, 4.6); } c.ch.root.position.copy(c.pos); c.ch.root.rotation.y = dampAng(c.ch.root.rotation.y, c.yaw, 5, dt); poseLife(c, dt, c.sp); }
   const R = G.D.roam; if (R && !G.fight && !CUT.on) { G.roam ||= R.at.slice(0, R.n).map(at => ({ at, e: null, t: 0, busy: false })); for (const r of G.roam) { if (r.busy) continue; if (onQuestSpot(r.at)) { if (r.e && !r.e.dead && !r.e.awake) { vanish([r.e]); r.e = null; } continue; } if (r.e && !r.e.gone && !r.e.dead) continue; if (r.e) { r.e = null; r.t = R.respawn; } r.t -= dt; if (r.t <= 0 && dist2D({ x: r.at[0], z: r.at[1] }, p.pos) > 11 && walkable(null, ...r.at)) { r.busy = true; spawnEnemy(R.enemy, r.at[0], r.at[1], { home: r.at, quiet: true, yaw: rand(TAU) }).then(e => { r.busy = false; r.e = e; }); } } }
 }
 /* wandering Hollowed stay away from the place a quest fight is about to happen, and from the person you are sent to */
@@ -2777,7 +2805,12 @@ async function talk(n) {
   const who = n.who, st = step(), quest = st?.type === 'talk' && st.npc === who, pool = DIALOGUE_DATA[who].filter(x => !x.if || S.flags[x.if]), i = S.talk[who] || 0, heard = ((S.heard ||= {})[who] ||= {}), fresh = pool.find(x => x.if && !heard[x.if]), d = quest ? st : fresh || pool[i % pool.length];
   if (!await converse(d.lines, n)) return; if (!quest) { if (fresh) heard[fresh.if] = 1; else S.talk[who] = i + 1; } if (d.gives === 'charm') { if (S.charms < 3) { S.charms = Math.min(3, S.charms + 2); sfx('heal'); toast('Akane hands you healing charms (H)'); } else toast('Akane checks your charms and nods. You have plenty.'); } save(); if (quest) { advance(); return; } if (who === 'kuroda' && S.flags.tree1) openPanel('shrine'); if (who === 'broker') openPanel('shop');
 }
-function talkCamera(dt) { const p = G.player, n = G.talkTo, a = faceTo(p, n.pos), h = Math.min(dist2D(p.pos, n.pos), 3) / 2, mx = n.pos.x - Math.sin(a) * h, mz = n.pos.z - Math.cos(a) * h, s = _camT.set(mx - Math.sin(a) * 1.5 + Math.cos(a) * 1.7, 1.75, mz - Math.cos(a) * 1.5 - Math.sin(a) * 1.7), k = G.talkCut ? 1 : 1 - Math.exp(-dt * 6); G.talkCut = false; camera.position.lerp(s, k); CAM.look.lerp(_camV.set(mx * .4 + n.pos.x * .6, 1.32, mz * .4 + n.pos.z * .6), k); camera.lookAt(CAM.look); setFov(damp(camera.fov, 42, 6, dt));
+/* Renji by himself: a shot of his face, from whichever side has room */
+function aloneCamera(dt) {
+  const p = G.player, n = G.talkTo, y = n.side ??= [.45, -.45, 1.1, -1.1, 1.8, -1.8].find(a => [.8, 1.5, 2.2].every(r => walkable(null, p.pos.x + Math.sin(p.yaw + a) * r, p.pos.z + Math.cos(p.yaw + a) * r))) ?? .45, f = fwd(p.yaw + y), k = G.talkCut ? 1 : 1 - Math.exp(-dt * 6); G.talkCut = false;
+  camera.position.lerp(_camT.set(p.pos.x + f.x * 2.1, 1.5, p.pos.z + f.z * 2.1), k); CAM.look.lerp(_camV.set(p.pos.x + f.z * .5, 1.36, p.pos.z - f.x * .5), k); camera.lookAt(CAM.look); setFov(damp(camera.fov, 42, 6, dt));
+}
+function talkCamera(dt) { if (G.talkTo.alone) return aloneCamera(dt); const p = G.player, n = G.talkTo, a = faceTo(p, n.pos), h = Math.min(dist2D(p.pos, n.pos), 3) / 2, mx = n.pos.x - Math.sin(a) * h, mz = n.pos.z - Math.cos(a) * h, s = _camT.set(mx - Math.sin(a) * 1.5 + Math.cos(a) * 1.7, 1.75, mz - Math.cos(a) * 1.5 - Math.sin(a) * 1.7), k = G.talkCut ? 1 : 1 - Math.exp(-dt * 6); G.talkCut = false; camera.position.lerp(s, k); CAM.look.lerp(_camV.set(mx * .4 + n.pos.x * .6, 1.32, mz * .4 + n.pos.z * .6), k); camera.lookAt(CAM.look); setFov(damp(camera.fov, 42, 6, dt));
   // a friend standing between the camera and the speaker steps out of the picture
   const X = camera.position, lx = n.pos.x - X.x, lz = n.pos.z - X.z, L = Math.hypot(lx, lz) || 1; for (const o of G.allies) { const t = ((o.pos.x - X.x) * lx + (o.pos.z - X.z) * lz) / L, side = Math.abs((o.pos.x - X.x) * lz - (o.pos.z - X.z) * lx) / L; o.ch.root.visible = o === n || t > L || (t < 0 ? t < -.8 : side > .75 && Math.hypot(o.pos.x - X.x, o.pos.z - X.z) > 1.7); } }
 
@@ -2798,10 +2831,9 @@ let preN = 0; async function preload(list) { const n = ++preN, need = {}; for (c
    ===================================================================================== */
 const arc = () => STORY_ARC_DATA[S.arc], step = () => arc()?.playable ? arc().steps[S.step] : null;
 const stepHome = st => { const has = d => DISTRICT_DATA[d].npcs?.some(n => (n.who || n.id) === st.npc), home = arc().district; return st.in || (st.type !== 'talk' || has(home) ? home : ORDER.find(has)); };
-const names = L => L.map(id => SPEAKERS[id][0]).join(' and ');
 function objective() {
-  const F = G.fight, st = step(); if (F) { const left = F.list.filter(e => !e.dead).length + F.pending; return { head: F.title, text: F.kind === 'boss' ? `Defeat ${F.name}` : F.wait > 0 || !left ? 'It is over' : `${F.goal}, ${left} left`, note: F.st?.with ? `With ${names(F.st.with)}` : '' }; }
-  if (!st) return { head: ENDING_DATA[S.flags.ending]?.title || 'The story is over', text: 'Take bounties, call back old bosses from the journal, or finish your deck', note: 'Every district is open' }; const home = stepHome(st), A = arc(), part = `Part ${S.step + 1} of ${A.steps.length}${st.with ? `, with ${names(st.with)}` : ''}`;
+  const F = G.fight, st = step(); if (F) { const left = F.list.filter(e => !e.dead).length + F.pending; return { head: F.title, text: F.kind === 'boss' ? `Defeat ${F.name}` : F.wait > 0 || !left ? 'It is over' : `${F.goal}, ${left} left`, note: 'Solo' }; }
+  if (!st) return { head: ENDING_DATA[S.flags.ending]?.title || 'The story is over', text: 'Take bounties, call back old bosses from the journal, or finish your deck', note: 'Every district is open' }; const home = stepHome(st), A = arc(), part = `Part ${S.step + 1} of ${A.steps.length}`;
   if (G.district === home) { const n = st.type === 'talk' && G.npcs.find(n => n.who === st.npc); return { head: A.quest, text: st.text, note: part, at: n ? [n.pos.x, n.pos.z] : st.type === 'warp' ? placeOf(gateToward(st.to)?.id, st.at) : st.type === 'slay' ? st.at : arenaC() }; }
   const g = gateToward(home); return { head: A.quest, text: st.text, note: `Travel to ${DISTRICT_DATA[home].name}`, at: g && placeOf(g.id, g.at) };
 }
@@ -2827,10 +2859,10 @@ async function startSlay(s) {
   const st = s.st, key = `${S.arc}.${S.step}`; G.stage = null; const F = G.fight = { kind: 'slay', title: arc().quest, goal: st.fight, st, list: s.list, pending: 0, wait: 0, ring: null }; for (const e of F.list) { e.home = null; e.awake = false; }
   if (st.say && S.said !== key) { if (!await converse(st.say, F.list[0])) return; S.said = key; } for (const e of F.list) wake(e); sfx('bossAura', null, .4);
 }
-/* who the camera looks at after a fight: a friend if one is there */
-const listener = () => { const p = G.player, a = G.allies[0], f = fwd(p.yaw); return a && dist2D(a.pos, p.pos) > .8 ? a : { pos: v3(p.pos.x + f.x * 1.8, 0, p.pos.z + f.z * 1.8) }; };
+/* who the camera looks at after a fight: Renji, unless a friend is there for the ending */
+const listener = () => { const p = G.player, a = G.allies[0], f = fwd(p.yaw); return a && dist2D(a.pos, p.pos) > .8 ? a : { alone: true, pos: v3(p.pos.x + f.x * 1.8, 0, p.pos.z + f.z * 1.8) }; };
 const finishStep = async st => { if (st.flag) { S.flags[st.flag] = 1; syncNpcs(); } if (st.after && !await converse(st.after, listener())) return; advance(); };
-function startHunt() { const F = beginFight({ kind: 'hunt', title: G.D.hunt.title, goal: 'Collect the bounty' }); spawnSet(pick(G.D.hunt.pools)); sfx('bossAura', null, .4); return F; }
+function startHunt() { const F = beginFight({ kind: 'hunt', title: G.D.hunt.title, goal: 'Collect the bounty' }); syncParty(); spawnSet(pick(G.D.hunt.pools)); sfx('bossAura', null, .4); return F; }
 function stepFight(dt) {
   const F = G.fight, p = G.player; if (p.dead) return; if (!F) {
     const st = step(); if (!st || G.district !== stepHome(st)) return; if (st.type === 'choice') { const c = arenaC(); if (Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z) < G.D.arena.r - 2) lastChoice(st); return; } if (st.type === 'boss') { const c = arenaC(); if (Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z) < G.D.arena.r - 2) startBoss(st.enemy, st); return; } if (st.type !== 'slay') return;
@@ -2841,7 +2873,7 @@ function stepFight(dt) {
   if (F.pending || !F.list.length || F.list.some(e => !e.dead)) return;
   if (F.kind === 'slay') { F.wait = 1.5; F.next = () => { endFight(); finishStep(F.st); }; }
   else if (F.kind === 'boss') { F.wait = 2.6; F.next = () => { endFight(); G.skyWant = null; if (F.st) finishStep(F.st); else { toast(`${F.name} falls again`); syncParty(); save(); } }; }
-  else { const y = 120 + S.lvl * 25; S.yen += y; F.wait = .4; F.next = () => { endFight(); toast(`Bounty paid, ¥${y}`); save(); }; }
+  else { const y = 120 + S.lvl * 25; S.yen += y; F.wait = .4; F.next = () => { endFight(); toast(`Bounty paid, ¥${y}`); syncParty(); save(); }; }
 }
 /* the last decision: two slabs, then the ending it leads to */
 let choosing = false;
@@ -2859,12 +2891,12 @@ function credits(E) {
 }
 /* call a fallen boss back, from the journal */
 async function rematch(i) { const a = STORY_ARC_DATA[i], id = a.steps.find(s => s.type === 'boss').enemy; closePanel(); if (G.district !== a.district) await enterDistrict(a.district); if (step()?.type === 'boss' && G.district === arc().district) return; clearCombat(); clearStage(); endFight(); clearRoam(); await toArena(); startBoss(id, null); }
-/* friends walk with you exactly when the quest says so */
-function syncParty() { const want = step()?.with || []; for (const id of G.allies.map(a => a.id)) if (!want.includes(id) && !G.debugAlly?.[id]) dropAlly(id); for (const id of want) addAlly(id); }
+/* every quest is played alone. Allies exist only for the ending's farewell and the debug menu */
+function syncParty() { for (const id of G.allies.map(a => a.id)) if (!G.debugAlly?.[id]) dropAlly(id); }
 /* boss entrance: 3.5 seconds, cannot be skipped */
 async function startBoss(id, st) {
-  if (G.bossBusy) return; G.bossBusy = true; const D = ENEMY_DATA[id], c = arenaC(), p = G.player, F = beginFight({ kind: 'boss', title: st ? st.text : 'Rematch', name: D.name, st }); F.pending = 1; for (const a of [...G.allies]) if (!G.debugAlly?.[a.id]) dropAlly(a.id);
-  const [bx, bz] = placeOf('boss', G.D.bossSpot), e = await spawnEnemy(id, bx, bz, { quiet: true }); G.bossBusy = false; if (!e || G.fight !== F) return; F.pending = 0; F.list = [e]; e.intro = true; e.alliesAt = st?.alliesAt || .5; e.partners = st?.allies || ['riku', 'akane']; G.introE = e; G.introT = 0; G.mode = 'intro'; G.input = {}; p.act = null; p.ch.stop(); if (dist2D(p.pos, e.pos) < 7) { const y = Math.atan2(c[0] - bx, c[1] - bz); p.pos.set(bx + Math.sin(y) * 9, 0, bz + Math.cos(y) * 9); } p.yaw = faceTo(p, e.pos); e.yaw = faceTo(e, p.pos); p.sync(); e.sync(); e.ch.play('aura'); G.skyWant = D.phase?.sky || null; H.cut.classList.add('on'); sfx('bossAura');
+  if (G.bossBusy) return; G.bossBusy = true; const D = ENEMY_DATA[id], c = arenaC(), p = G.player, F = beginFight({ kind: 'boss', title: st ? st.text : 'Rematch', name: D.name, st }); F.pending = 1; syncParty();
+  const [bx, bz] = placeOf('boss', G.D.bossSpot), e = await spawnEnemy(id, bx, bz, { quiet: true }); G.bossBusy = false; if (!e || G.fight !== F) return; F.pending = 0; F.list = [e]; e.intro = true; G.introE = e; G.introT = 0; G.mode = 'intro'; G.input = {}; p.act = null; p.ch.stop(); if (dist2D(p.pos, e.pos) < 7) { const y = Math.atan2(c[0] - bx, c[1] - bz); p.pos.set(bx + Math.sin(y) * 9, 0, bz + Math.cos(y) * 9); } p.yaw = faceTo(p, e.pos); e.yaw = faceTo(e, p.pos); p.sync(); e.sync(); e.ch.play('aura'); G.skyWant = D.phase?.sky || null; H.cut.classList.add('on'); sfx('bossAura');
 }
 const INTRO = 3.5;
 function stepIntro(dt) {
@@ -2873,7 +2905,6 @@ function stepIntro(dt) {
   const k = t < 1.35 ? smooth(0, 1.35, t) : 1, d = t < 1.35 ? lerp(3.4, 2.3, k) : lerp(4.6, 5.1, (t - 1.35) / 2.15), s = t < 1.35 ? .7 : -1.1; camera.position.set(e.pos.x + f.x * d + f.z * s, t < 1.35 ? lerp(.35, 1.1, k) : .55, e.pos.z + f.z * d - f.x * s); camera.lookAt(e.pos.x, t < 1.35 ? lerp(.4, 1.72, k) : 1.45, e.pos.z); camera.rotateZ((t < 1.35 ? -4 : 7) * DEG + rand(-.01, .01) * G.shake); setFov(t < 1.35 ? 34 : 50);
   if (t >= INTRO) { e.intro = false; e.ch.stop(); G.boss = e; e.cool = .8; G.mode = 'play'; G.introE = null; H.cut.classList.remove('on'); G.skyWant = null; CAM.yaw = e.yaw; CAM.pitch = .22; CAM.snap = true; G.lock = e; G.combatT = 5; }
 }
-G.onBossPhase = b => { if (b.joined || b.hp > b.max * b.alliesAt) return; b.joined = true; for (const a of b.partners || []) addAlly(a); if (b.partners?.length) toast(`${names(b.partners)} join the fight`); };
 function playerDown() { const p = G.player; if (p.dead) return; p.dead = true; endAct(p, true); p.dashing = 0; p.st = 0; p.modes = {}; p.ch.play('dead'); sfx('slam'); G.timeScale = .25; G.tsT = .9; G.lock = null; impactFrame(1); G.downT = 2.6; toast('You go down'); }
 async function getUp() { const p = G.player, line = pick(['Akane drags you out by the collar', 'Riku carried you. He will never let you forget it']); G.debugAlly = null; refreshStats(true); await enterDistrict(G.district); p.hp = p.max; p.sp = maxSP(); toast(line); }
 
@@ -2914,12 +2945,12 @@ async function boot() {
   await Promise.race([Promise.all(['900 40px Satoshi', '700 20px Satoshi', '500 16px Satoshi'].map(f => document.fonts.load(f, '刀A'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
   let old = null; try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (j?.v === 1) old = j; } catch { /* unreadable save: start fresh */ }
   say('Loading district…'); await showDistrict('kurosawa'); say('Loading characters…'); await loadProps(); const p = await makePlayer(), [x, z, yaw] = placeOf('spawn', G.D.spawn); p.place(x, z, yaw || 0); await fillNpcs(); syncGate(); say('Drawing cards…'); await PAPER.load(); $('#title').prepend(...el2(PAPER.ring())); prewarm();
-  const timer = new THREE.Timer(); timer.connect(document); renderer.setAnimationLoop(() => { timer.update(); if (window.VEIL.hold) return; if (G.mode === 'play') GFX.frame(timer.getDelta()); try { tick(clamp(timer.getDelta(), 0, .05)); composer.render(); } catch (e) { fail(e); } });
+  const timer = new THREE.Timer(); timer.connect(document); renderer.setAnimationLoop(() => { timer.update(); if (window.VEIL.hold) return; if (G.mode === 'play') GFX.frame(timer.getDelta()); try { tick(clamp(timer.getDelta(), 0, .05)); drawFrame(); } catch (e) { fail(e); } });
   const start = fn => { AudioSys.start(); show(H.title, false); fn(); }; say('New game'); go.disabled = false; go.classList.toggle('lt', !old); go.onclick = () => start(() => { S = freshSave(); refreshStats(true); equipVisual(); save(); CUT.play(); }); H.skip.onclick = () => CUT.skip();
   if (old) { const b = $('#bCont'); show(b, true); b.onclick = () => start(() => { S = Object.assign(freshSave(), upgradeSave(old)); refreshStats(true); equipVisual(); if (S.flags.opened) enterDistrict(S.district); else CUT.play(); }); } window.READY = 1;
 }
 /* console handle for tuning and automated playtests */
-window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: () => composer.render(), startAct, castSkill, setMode, hurt, gainItem, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
+window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: drawFrame, composer, startAct, castSkill, setMode, hurt, gainItem, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
 boot().catch(fail);
 
 </script></body></html>

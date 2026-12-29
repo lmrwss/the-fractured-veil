@@ -59,7 +59,7 @@ function arenaFloor(bounds, film = 0) {
         float f=1.-exp(-uFogD*uFogD*dist*dist);gl_FragColor=vec4(mix(c*uDim,uFog,f),1.);}` } });
   Object.assign(m.material.uniforms, { uTime: SH.uTime, uDim: SH.uDim, uFog: { value: scene.fog.color } }); m.material.uniforms.uB.value.set(...bounds); m.onBeforeRender = (f => function (...a) { m.material.uniforms.uFogD.value = scene.fog.density; f.apply(this, a); })(m.onBeforeRender);
   m.getReflectionCamera(camera).layers.set(MIRROR);
-  if (film) { Object.assign(m.material, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.material.defines = { FILM: film.toFixed(2) }; m.renderOrder = -1; g.add(m); g.rotation.x = -Math.PI / 2; g.position.set(cx, .012, cz); return g; }
+  if (film) { m.mirror = m.onBeforeRender; m.onBeforeRender = () => {}; g.userData.mirror = m; Object.assign(m.material, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.material.defines = { FILM: film.toFixed(2) }; m.renderOrder = -1; g.add(m); g.rotation.x = -Math.PI / 2; g.position.set(cx, .012, cz); return g; }
   const sh = new THREE.Mesh(m.geometry, new THREE.ShadowMaterial({ opacity: .5, depthWrite: false })); sh.receiveShadow = true; sh.position.y = .004; g.add(m, sh); g.rotation.x = -Math.PI / 2; g.position.set(cx, 0, cz); sh.position.set(0, 0, .004); return g;
 }
 
@@ -129,6 +129,14 @@ async function showDistrict(id) {
   if (G.world) G.world.root.visible = false; w.root.visible = true; G.D = D; G.district = id; G.world = w;
   scene.fog.color.set(L.fog[0]); scene.fog.density = L.fog[1]; scene.environment = w.sky?.environment || null; scene.background = w.sky?.background || scene.fog.color; G.sunOff = v3(...L.sun[2]);
   G.skyWant = null; skyW.blood = skyW.ink = 0; weather.set(w.missing ? 'rain' : D.weather); return w;
+}
+/* Draws one picture. The street's mirror is drawn before the picture and not in the middle of it, which
+   would make three.js set up every material twice. Mirror and shadows take turns, one each per frame. */
+let drawTurn = 0;
+function drawFrame() {
+  for (const o of scene.children) if (o.visible) o.updateMatrixWorld(); camera.updateMatrixWorld(); drawTurn ^= 1; const w = G.world, m = w?.root.visible && w.film?.visible ? w.film.userData.mirror : null, sm = renderer.shadowMap;
+  scene.matrixWorldAutoUpdate = false; sm.autoUpdate = false; if (m && drawTurn) m.mirror(renderer, scene, camera); else if (!GFX.level || drawTurn) sm.needsUpdate = true;
+  try { composer.render(); } finally { scene.matrixWorldAutoUpdate = sm.autoUpdate = true; }
 }
 /* the wet street mirrors the player and the two nearest people; everyone else would cost more than they show */
 let mirrorT = 0;

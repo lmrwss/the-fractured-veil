@@ -65,6 +65,7 @@ const SFX_DATA = {
   blackflash: [['o', 'sawtooth', 210, 24, .75, .5, 0], ['o', 'sine', 130, 26, .85, 1.3, 0], ['n', 'highpass', 7600, 1300, .06, .95, 0, 1], ['m', 3700, .14, .14, 0]],
   overclock: [['o', 'sine', 74, 38, .2, 1.4, 0], ['o', 'sine', 66, 34, .28, 1.4, .24], ['n', 'highpass', 5400, 2100, .85, .4, .32, 1]],
   eclipse: [['m', 940, .06, .4, 0], ['m', 720, .08, .34, .36], ['o', 'sawtooth', 58, 55, 2.3, .22, .4], ['o', 'sawtooth', 58.8, 56, 2.3, .22, .4], ['n', 'bandpass', 330, 250, 2.1, .16, .4, 9]],
+  jump: [['n', 'bandpass', 420, 1300, .14, .24, 0, 1.1]], land: [['n', 'lowpass', 520, 120, .12, .34, 0, 1]],
   dash: [['n', 'bandpass', 520, 2700, .17, .42, 0, 1.2]], perfect: [['m', 2637, .75, .16, 0], ['m', 3951, .5, .08, .05], ['n', 'highpass', 6000, 1500, .3, .2, 0, 1]],
   hurt: [['o', 'sawtooth', 170, 58, .2, .32, 0], ['n', 'lowpass', 1300, 200, .2, .6, 0, 1]], claw: [['n', 'bandpass', 1400, 360, .18, .5, 0, 2]], rift: [['n', 'lowpass', 1900, 100, .36, .85, 0, 2], ['o', 'sawtooth', 84, 40, .3, .35, 0]], bite: [['n', 'bandpass', 700, 230, .16, .7, 0, 3], ['o', 'square', 100, 46, .15, .16, 0]],
   thud: [['o', 'sine', 105, 34, .4, 1, 0], ['n', 'lowpass', 1100, 110, .28, .8, 0, 1]], chains: [['r', ['m', 820, .13, .09, 0], 14, .055], ['r', ['m', 1430, .1, .06, .02], 12, .061]], gaze: [['o', 'sine', 880, 830, .8, .22, 0], ['o', 'sine', 932, 890, .8, .22, 0]], glint: [['m', 3520, .22, .16, 0]],
@@ -210,13 +211,18 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .4
 bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace('gl_FragColor = mix( outputColor, texel, alpha );', 'gl_FragColor = mix( outputColor, min( texel, vec4( 4. ) ), alpha );');
 composer.addPass(new OutputPass());
 const grade = new ShaderPass(GradeShader); composer.addPass(grade); const GU = grade.uniforms; GU.uAsp.value = innerWidth / innerHeight;
-/* Picture quality steps down by itself when the frame rate stays low, so the game keeps moving on
-   slower graphics cards: first the street's mirror goes, then the picture is drawn a little smaller. */
+/* Picture quality aims for 60 frames a second. When the game stays below that for four seconds, first
+   the street's mirror goes, then the picture is drawn a little smaller. If even the last step gains
+   nothing, the graphics card was never the problem and full quality comes back. */
 const GFX = {
-  mode: localStorage.getItem('fractured-veil-gfx') || 'auto', level: 0, t: 0, n: 0, base: renderer.getPixelRatio(), scale: [1, 1, .85, .7],
-  set(l) { this.level = l; this.t = this.n = 0; const r = this.base * this.scale[l]; if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); } },
-  pick(m) { this.mode = m; localStorage.setItem('fractured-veil-gfx', m); this.set(m === 'light' ? 2 : 0); },
-  frame(dt) { if (this.mode !== 'auto' || this.level > 2 || dt > .25 || document.hidden) return; this.t += dt; this.n++; if (this.t < 2) return; const ms = this.t / this.n * 1000; if (ms > 24) this.set(this.level + 1); else this.t = this.n = 0; },
+  mode: localStorage.getItem('fractured-veil-gfx') || 'auto', level: 0, t: 0, n: 0, slow: 0, from: 0, done: false, base: renderer.getPixelRatio(), scale: [1, 1, .85, .7],
+  set(l) { this.level = l; this.t = this.n = this.slow = 0; const r = this.base * this.scale[l]; if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); } },
+  pick(m) { this.mode = m; this.from = 0; this.done = false; localStorage.setItem('fractured-veil-gfx', m); this.set(m === 'light' ? 2 : 0); },
+  frame(dt) {
+    if (this.mode !== 'auto' || this.done || dt > .25 || document.hidden) return; this.t += dt; this.n++; if (this.t < 2) return; const ms = this.t / this.n * 1000; this.t = this.n = 0;
+    if (ms < 18.2) { this.slow = 0; return; } if (++this.slow < 2) return; this.from ||= ms;
+    if (this.level < 3) this.set(this.level + 1); else { this.done = true; if (ms > this.from * .9) this.set(0); }
+  },
 }; if (GFX.mode === 'light') GFX.set(2);
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); GU.uAsp.value = camera.aspect; });
 

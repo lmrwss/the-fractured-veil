@@ -157,5 +157,5 @@ const cardTex = new Map(); const cardTexture = ref => cached(cardTex, ref, () =>
 const KEEPERS = new THREE.Group();
 function prewarm() {
   if (!KEEPERS.children.length) { for (const k in FX_SHADERS) { const geo = k === 'bolt' ? (() => { const g = FXG.quad.clone(); g.setAttribute('k', new THREE.Float32BufferAttribute([0, 0, 1, 1], 1)); return g; })() : FXG.quad; KEEPERS.add(new THREE.Mesh(geo, fxMat(k))); } for (const k in SPIKE_LOOK) KEEPERS.add(new THREE.InstancedMesh(FXG.spike, spikeMat(k), 1)); KEEPERS.add(new THREE.Mesh(FXG.quad, portalMat('#ffffff', '#ffb52e'))); KEEPERS.children.forEach(m => { m.frustumCulled = false; m.scale.setScalar(.001); }); scene.add(KEEPERS); }
-  KEEPERS.visible = true; KEEPERS.position.copy(camera.position); composer.render(); KEEPERS.visible = false;
+  KEEPERS.visible = true; KEEPERS.position.copy(camera.position); drawFrame(); KEEPERS.visible = false;
 }

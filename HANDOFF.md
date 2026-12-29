@@ -1,6 +1,6 @@
-# The Fractured Veil: handoff (2026-12-28)
+# The Fractured Veil: handoff (2026-12-29)
 
-The game is complete: five districts, one connected story of 37 quest parts, two endings with credits, then free roam and boss rematches. There are no waves; every fight belongs to a person, an enemy or a friend in the story.
+The game is complete: five districts, one connected story of 37 quest parts, two endings with credits, then free roam and boss rematches. There are no waves; every fight belongs to the story and is fought alone. Friends give quests, advice and charms but never join a fight; they stand beside Renji only for the last conversation. The game is for PC, with keyboard and mouse.
 
 Start it with `npx --yes serve -l 5173 --no-clipboard .` in this folder, then open http://localhost:5173.
 
@@ -14,7 +14,7 @@ Start it with `npx --yes serve -l 5173 --no-clipboard .` in this folder, then op
 | 4 | Kurogane Spire | 7 | Raizen | about 43 |
 | 5 | Fractured Dream | 7 | The Nameless Architect | about 53 |
 
-Each arc is a list of connected parts (`talk`, `slay`, `boss`, `warp`) in `src/02_data.js` (arcs 1 and 2) or `src/02a_late_arcs.js` (arcs 3 to 5), each with its people, enemies and friends. The last choice leads to the `shatter` or `control` ending.
+Each arc is a list of connected parts (`talk`, `slay`, `boss`, `warp`) in `src/02_data.js` (arcs 1 and 2) or `src/02a_late_arcs.js` (arcs 3 to 5), each with its people and enemies. The last choice leads to the `shatter` or `control` ending.
 
 ## Code map
 
@@ -42,19 +42,25 @@ Edit `src/` or `data/assets.json`, then run `node tools/build.mjs`. It writes `i
 Scripted browser runs on Windows with an RTX 3050:
 
 - All five arcs from start to end, both endings, credits, free roam, rematch, reload and continue. Fights in these runs were won by the script.
-- Every boss, fought for real by a simple bot at the levels above with its stat points spent. A careful bot and a sloppy one both won all five, usually with every healing charm used. With stat points left unspent, the bot lost to the last three bosses.
+- Every boss, fought for real and alone by a simple bot at the levels above with its stat points spent, once dodging often and once rarely. It won 7 of 10 fights. Dodging often it lost to Vespera; dodging rarely it lost to Kagero and Soryu. Boss health was lowered by 17 to 38% when friends left the fights.
 - Skills, resonance chains, panels, shops, shrine, death and revival, and old saves.
 - The interface at 1920x1080, 1024x600, 2560x1080 and 420x860.
 
-Time per frame at 1080p, in milliseconds (the game lowers its own graphics level when frames are slow):
+Time per frame at 1080p, in milliseconds, on the RTX 3050 with nothing else running (60 frames a second needs 16.7 or less):
 
 | District | Full quality | Lightest |
 | --- | --- | --- |
-| Kurosawa Ward | 21.5 | 12.0 |
-| Shirono Sanctum | 5.7 | 4.3 |
-| Ash Dunes | 7.8 | 5.7 |
-| Kurogane Spire | 10.0 | 6.1 |
-| Fractured Dream | 7.6 | 6.3 |
+| Kurosawa Ward | 10.1 | 7.6 |
+| Shirono Sanctum | 5.2 | 3.6 |
+| Ash Dunes | 6.6 | 4.5 |
+| Kurogane Spire | 7.3 | 4.8 |
+| Fractured Dream | 6.5 | 5.0 |
+
+`drawFrame()` in `src/05_world.js` draws the street mirror before the picture and lets mirror and shadows take turns; drawing the mirror inside the main render made three.js prepare every material twice. `GFX` in `src/03_core.js` lowers quality when frames stay slower than 60 a second.
+
+## Controls
+
+Shift dodges and sprints while held. Ctrl sprints too: a tap lasts until you stop. Space jumps. The full list is in the Esc menu. Browsers close the tab on Ctrl+W and a page cannot block it, so the page asks before closing if Ctrl is down during play.
 
 ## Not done or not tested
 

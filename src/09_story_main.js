@@ -8,7 +8,7 @@ function playCamera(dt) {
   const want = CAM.dist + (G.boss ? 1.3 : 0) + (L ? .5 : 0), t = _camT.set(p.pos.x, p.pos.y * .7 + 1.38, p.pos.z); if (L) t.lerp(_camV.set(L.pos.x, 1.2, L.pos.z), clamp(1.6 / (dist2D(p.pos, L.pos) + 1), 0, .3)); if (CAM.snap) CAM.look.copy(t); else CAM.look.lerp(t, 1 - Math.exp(-dt * 13));
   const cp = Math.cos(CAM.pitch), dx = Math.sin(CAM.yaw) * cp, dy = Math.sin(CAM.pitch), dz = Math.cos(CAM.yaw) * cp; let free = want; for (let d = .5; d <= want; d += .22) if (wallAt(CAM.look.x + dx * d, CAM.look.y + dy * d, CAM.look.z + dz * d)) { free = Math.max(.7, d - .3); break; }
   CAM.cur = CAM.snap || free < CAM.cur ? free : damp(CAM.cur, free, 5, dt); CAM.snap = false; camera.position.set(CAM.look.x + dx * CAM.cur, Math.max(.22, CAM.look.y + dy * CAM.cur), CAM.look.z + dz * CAM.cur); camera.lookAt(CAM.look);
-  const s = G.shake * G.shake * .22; if (s > .0005) { camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.rotateZ(rand(-s, s) * .25); } CAM.fov = damp(CAM.fov, 56 + (p.dashing > 0 ? 7 : 0) + (Object.keys(p.modes).length ? 3 : 0), 9, dt); setFov(CAM.fov);
+  const s = G.shake * G.shake * .22; if (s > .0005) { camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.rotateZ(rand(-s, s) * .25); } CAM.fov = damp(CAM.fov, 56 + (p.dashing > 0 ? 7 : p.sprint ? 5 : 0) + (Object.keys(p.modes).length ? 3 : 0), 9, dt); setFov(CAM.fov);
 }
 const _camT = v3(), _camV = v3(), setFov = f => { if (Math.abs(camera.fov - f) > .02) { camera.fov = f; camera.updateProjectionMatrix(); } };
 G.input = {}; const cv0 = renderer.domElement; let dragging = false;
@@ -21,13 +21,19 @@ addEventListener('wheel', e => { if (G.mode === 'play') CAM.dist = clamp(CAM.dis
 document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement && ['choice', 'panel', 'pause', 'talk'].includes(G.mode)) { G.noPause = true; document.exitPointerLock(); return; } // a capture asked for just before a screen opened
   document.documentElement.classList.toggle('locked', !!document.pointerLockElement); if (!document.pointerLockElement && G.mode === 'play' && document.hasFocus() && !G.noPause) openPanel('pause'); G.noPause = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play' && G.player && !G.player.dead) save(); });
-addEventListener('blur', () => { G.input = {}; dragging = false; });
+addEventListener('blur', () => { G.input = {}; dragging = false; ctrlDown = false; if (G.player) G.player.runOn = false; });
 const lockOn = () => { if (G.lock) { G.lock = null; return; } const p = G.player; let b = null, s = 1e9; for (const e of foesOf(p)) { const d = dist2D(p.pos, e.pos); if (d > 20) continue; const q = d + Math.abs(angDiff(CAM.yaw + Math.PI, faceTo(p, e.pos))) * 6; if (q < s) { s = q; b = e; } } if (b) { G.lock = b; sfx('ui'); } };
+/* Ctrl sprints: tap it to keep sprinting until you stop, or hold it. Browsers close the tab on Ctrl+W and
+   a page cannot stop that, so the tap means Ctrl need not stay down, and the browser asks first if it is */
+let ctrlT = 0, ctrlDown = false; const isCtrl = k => k === 'ControlLeft' || k === 'ControlRight';
+addEventListener('keydown', e => { if (G.mode !== 'play') return; if (isCtrl(e.code)) { if (!e.repeat) { ctrlDown = true; ctrlT = performance.now(); G.player.runOn = !G.player.runOn; } } else if (e.ctrlKey && /^(Key[SDAFEHQ]|Digit\d)$/.test(e.code)) e.preventDefault(); }, true);
+addEventListener('keyup', e => { if (!isCtrl(e.code)) return; ctrlDown = false; if (performance.now() - ctrlT > 350 && G.player) G.player.runOn = false; });
+addEventListener('beforeunload', e => { if (ctrlDown && G.mode === 'play') { save(); e.preventDefault(); } });
 addEventListener('keydown', e => {
   const k = e.code; if (G.mode === 'choice') return; if (['Tab', 'Space', 'F9'].includes(k) || (G.mode === 'play' && k.startsWith('Digit'))) e.preventDefault(); if (e.repeat) return; if (k === 'KeyM' && G.mode !== 'title') toast(AudioSys.mute() ? 'Sound off' : 'Sound on');
   if (G.mode === 'cut' || G.mode === 'talk') { if (k === 'Escape' && G.mode === 'cut') CUT.skip(); else if (['Space', 'Enter', 'KeyE'].includes(k)) DLG.next(); return; }
   if (UI.open) { if (k === 'Escape' || k === 'Key' + UI.open) closePanel(); else if (UI.open !== 'pause' && ['KeyI', 'KeyK', 'KeyJ'].includes(k)) openPanel(k.slice(3)); return; }
-  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'KeyQ') buffer({ k: 'swap', t: .7 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
+  if (G.mode !== 'play') return; G.input[k] = true; const n = +k.slice(5); if (k.startsWith('Digit') && n >= 1 && n <= 4) buffer({ k: 'skill', i: n - 1 }); else if (k.startsWith('Shift')) buffer({ k: 'dash' }); else if (k === 'Space') buffer({ k: 'jump', t: .2 }); else if (k === 'KeyQ') buffer({ k: 'swap', t: .7 }); else if (k === 'Tab') lockOn(); else if (k === 'KeyH') useCharm(); else if (k === 'KeyE') { if (G.near) G.near.use(); } else if (k === 'KeyI' || k === 'KeyK' || k === 'KeyJ') openPanel(k.slice(3)); else if (k === 'F9') toggleDebug(); else if (k === 'Escape') openPanel('pause');
 });
 addEventListener('keyup', e => { G.input[e.code] = false; });
 
@@ -44,7 +50,7 @@ const DLG = {
 };
 /* the last frame breaks into flying shards */
 function shatter() {
-  composer.render(); const w = innerWidth, h = innerHeight, src = makeCanvas(w, h), c = makeCanvas(w, h), x = c.getContext('2d'); src.getContext('2d').drawImage(renderer.domElement, 0, 0, w, h); c.style.cssText = 'position:fixed;inset:0;z-index:4;pointer-events:none'; document.body.append(c);
+  drawFrame(); const w = innerWidth, h = innerHeight, src = makeCanvas(w, h), c = makeCanvas(w, h), x = c.getContext('2d'); src.getContext('2d').drawImage(renderer.domElement, 0, 0, w, h); c.style.cssText = 'position:fixed;inset:0;z-index:4;pointer-events:none'; document.body.append(c);
   const cx = w * .52, cy = h * .46, R = [0, .09, .2, .38, .62, 1].map(r => r * Math.hypot(w, h) * .62), N = 13, pt = R.map((r, i) => Array.from({ length: N }, (_, k) => { const a = (k + rand(-.3, .3) + i * .5) / N * TAU, q = r * rand(.85, 1.15); return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; })), T = []; for (let i = 0; i < R.length - 1; i++) for (let k = 0; k < N; k++) { const m = (k + 1) % N; for (const p of [[pt[i][k], pt[i + 1][k], pt[i + 1][m]], [pt[i][k], pt[i + 1][m], pt[i][m]]]) { const mx = (p[0][0] + p[1][0] + p[2][0]) / 3, my = (p[0][1] + p[1][1] + p[2][1]) / 3; T.push({ p, mx, my, vx: (mx - cx) * rand(.7, 1.6), vy: (my - cy) * rand(.7, 1.4) - 90, w: rand(-3, 3), d: i * .035 }); } }
   const t0 = performance.now(); (function draw() { const t = (performance.now() - t0) / 1000; x.clearRect(0, 0, w, h); if (t > 1.5) { c.remove(); return; } for (const s of T) { const q = Math.max(0, t - .16 - s.d), a = 1 - clamp((q - .5) / .6); if (a <= 0) continue; x.save(); x.globalAlpha = a; x.translate(s.mx + s.vx * q, s.my + s.vy * q + 900 * q * q); x.rotate(s.w * q); x.beginPath(); s.p.forEach(([X, Y], i) => x[i ? 'lineTo' : 'moveTo'](X - s.mx, Y - s.my)); x.closePath(); x.lineWidth = 2; x.strokeStyle = '#fff'; x.stroke(); x.clip(); x.drawImage(src, -s.mx, -s.my); x.restore(); } requestAnimationFrame(draw); })();
   if (!G.reduceFlash) impactFlash('#fff', 1);
@@ -76,9 +82,14 @@ async function fillNpcs() {
   // passers-by only appear once a civilian model exists: a street of capsules helps nobody
   if (D.civilians) { const first = await acquire('civilian'); if (first.isPlaceholder || run !== G.pop) release('civilian', first); else for (let i = 0; i < Math.min(5, D.civilians); i++) { const ch = i ? await acquire('civilian') : first; if (run !== G.pop) { release('civilian', ch); break; } let x, z, k = 0; const B = G.world.bounds; do { x = rand(B[0] + 4, B[1] - 4); z = rand(-14, B[3] - 6); } while (!walkable(null, x, z) && ++k < 30); ch.runStyle = 'pump'; G.civs.push({ ch, pos: v3(x, 0, z), yaw: rand(TAU), t: rand(3, 8), sp: rand(.9, 1.3) }); } }
 }
+/* people far away or behind the camera are posed on every second or fourth frame; nobody can see the difference */
+function poseLife(a, dt, speed) {
+  const x = a.pos.x - camera.position.x, z = a.pos.z - camera.position.z, d = Math.hypot(x, z), f = camera.getWorldDirection(_camV), seen = x * f.x + z * f.z > d * .4; a.poseT = (a.poseT || 0) + dt; a.poseN = (a.poseN ?? a.ch.root.id) + 1;
+  if (a.poseN % (d < 8 ? 1 : !seen ? 4 : d > 18 ? 2 : 1)) return; a.ch.update(a.poseT, speed); a.poseT = 0;
+}
 function stepLife(dt) {
-  const p = G.player; for (const n of G.npcs) { if (!n.ch.root.visible) continue; const d = dist2D(n.pos, p.pos); n.yaw = dampAng(n.yaw, d < 4 ? faceTo(n, p.pos) : n.base, 4, dt); n.ch.root.position.copy(n.pos); n.ch.root.rotation.y = n.yaw; if (d < 40) n.ch.update(dt, 0); }
-  for (const c of G.civs) { c.t -= dt; const ox = c.pos.x, oz = c.pos.z, f = fwd(c.yaw); moveActor(c, f.x * c.sp * dt, f.z * c.sp * dt, .4); if (c.t <= 0 || Math.hypot(c.pos.x - ox, c.pos.z - oz) < c.sp * dt * .4) { c.t = rand(5, 12); c.yaw += rand(1.2, 4.6); } c.ch.root.position.copy(c.pos); c.ch.root.rotation.y = dampAng(c.ch.root.rotation.y, c.yaw, 5, dt); c.ch.update(dt, c.sp); }
+  const p = G.player; for (const n of G.npcs) { if (!n.ch.root.visible) continue; const d = dist2D(n.pos, p.pos); n.yaw = dampAng(n.yaw, d < 4 ? faceTo(n, p.pos) : n.base, 4, dt); n.ch.root.position.copy(n.pos); n.ch.root.rotation.y = n.yaw; if (d < 40) poseLife(n, dt, 0); }
+  for (const c of G.civs) { c.t -= dt; const ox = c.pos.x, oz = c.pos.z, f = fwd(c.yaw); moveActor(c, f.x * c.sp * dt, f.z * c.sp * dt, .4); if (c.t <= 0 || Math.hypot(c.pos.x - ox, c.pos.z - oz) < c.sp * dt * .4) { c.t = rand(5, 12); c.yaw += rand(1.2, 4.6); } c.ch.root.position.copy(c.pos); c.ch.root.rotation.y = dampAng(c.ch.root.rotation.y, c.yaw, 5, dt); poseLife(c, dt, c.sp); }
   const R = G.D.roam; if (R && !G.fight && !CUT.on) { G.roam ||= R.at.slice(0, R.n).map(at => ({ at, e: null, t: 0, busy: false })); for (const r of G.roam) { if (r.busy) continue; if (onQuestSpot(r.at)) { if (r.e && !r.e.dead && !r.e.awake) { vanish([r.e]); r.e = null; } continue; } if (r.e && !r.e.gone && !r.e.dead) continue; if (r.e) { r.e = null; r.t = R.respawn; } r.t -= dt; if (r.t <= 0 && dist2D({ x: r.at[0], z: r.at[1] }, p.pos) > 11 && walkable(null, ...r.at)) { r.busy = true; spawnEnemy(R.enemy, r.at[0], r.at[1], { home: r.at, quiet: true, yaw: rand(TAU) }).then(e => { r.busy = false; r.e = e; }); } } }
 }
 /* wandering Hollowed stay away from the place a quest fight is about to happen, and from the person you are sent to */
@@ -107,7 +118,12 @@ async function talk(n) {
   const who = n.who, st = step(), quest = st?.type === 'talk' && st.npc === who, pool = DIALOGUE_DATA[who].filter(x => !x.if || S.flags[x.if]), i = S.talk[who] || 0, heard = ((S.heard ||= {})[who] ||= {}), fresh = pool.find(x => x.if && !heard[x.if]), d = quest ? st : fresh || pool[i % pool.length];
   if (!await converse(d.lines, n)) return; if (!quest) { if (fresh) heard[fresh.if] = 1; else S.talk[who] = i + 1; } if (d.gives === 'charm') { if (S.charms < 3) { S.charms = Math.min(3, S.charms + 2); sfx('heal'); toast('Akane hands you healing charms (H)'); } else toast('Akane checks your charms and nods. You have plenty.'); } save(); if (quest) { advance(); return; } if (who === 'kuroda' && S.flags.tree1) openPanel('shrine'); if (who === 'broker') openPanel('shop');
 }
-function talkCamera(dt) { const p = G.player, n = G.talkTo, a = faceTo(p, n.pos), h = Math.min(dist2D(p.pos, n.pos), 3) / 2, mx = n.pos.x - Math.sin(a) * h, mz = n.pos.z - Math.cos(a) * h, s = _camT.set(mx - Math.sin(a) * 1.5 + Math.cos(a) * 1.7, 1.75, mz - Math.cos(a) * 1.5 - Math.sin(a) * 1.7), k = G.talkCut ? 1 : 1 - Math.exp(-dt * 6); G.talkCut = false; camera.position.lerp(s, k); CAM.look.lerp(_camV.set(mx * .4 + n.pos.x * .6, 1.32, mz * .4 + n.pos.z * .6), k); camera.lookAt(CAM.look); setFov(damp(camera.fov, 42, 6, dt));
+/* Renji by himself: a shot of his face, from whichever side has room */
+function aloneCamera(dt) {
+  const p = G.player, n = G.talkTo, y = n.side ??= [.45, -.45, 1.1, -1.1, 1.8, -1.8].find(a => [.8, 1.5, 2.2].every(r => walkable(null, p.pos.x + Math.sin(p.yaw + a) * r, p.pos.z + Math.cos(p.yaw + a) * r))) ?? .45, f = fwd(p.yaw + y), k = G.talkCut ? 1 : 1 - Math.exp(-dt * 6); G.talkCut = false;
+  camera.position.lerp(_camT.set(p.pos.x + f.x * 2.1, 1.5, p.pos.z + f.z * 2.1), k); CAM.look.lerp(_camV.set(p.pos.x + f.z * .5, 1.36, p.pos.z - f.x * .5), k); camera.lookAt(CAM.look); setFov(damp(camera.fov, 42, 6, dt));
+}
+function talkCamera(dt) { if (G.talkTo.alone) return aloneCamera(dt); const p = G.player, n = G.talkTo, a = faceTo(p, n.pos), h = Math.min(dist2D(p.pos, n.pos), 3) / 2, mx = n.pos.x - Math.sin(a) * h, mz = n.pos.z - Math.cos(a) * h, s = _camT.set(mx - Math.sin(a) * 1.5 + Math.cos(a) * 1.7, 1.75, mz - Math.cos(a) * 1.5 - Math.sin(a) * 1.7), k = G.talkCut ? 1 : 1 - Math.exp(-dt * 6); G.talkCut = false; camera.position.lerp(s, k); CAM.look.lerp(_camV.set(mx * .4 + n.pos.x * .6, 1.32, mz * .4 + n.pos.z * .6), k); camera.lookAt(CAM.look); setFov(damp(camera.fov, 42, 6, dt));
   // a friend standing between the camera and the speaker steps out of the picture
   const X = camera.position, lx = n.pos.x - X.x, lz = n.pos.z - X.z, L = Math.hypot(lx, lz) || 1; for (const o of G.allies) { const t = ((o.pos.x - X.x) * lx + (o.pos.z - X.z) * lz) / L, side = Math.abs((o.pos.x - X.x) * lz - (o.pos.z - X.z) * lx) / L; o.ch.root.visible = o === n || t > L || (t < 0 ? t < -.8 : side > .75 && Math.hypot(o.pos.x - X.x, o.pos.z - X.z) > 1.7); } }
 
@@ -128,10 +144,9 @@ let preN = 0; async function preload(list) { const n = ++preN, need = {}; for (c
    ===================================================================================== */
 const arc = () => STORY_ARC_DATA[S.arc], step = () => arc()?.playable ? arc().steps[S.step] : null;
 const stepHome = st => { const has = d => DISTRICT_DATA[d].npcs?.some(n => (n.who || n.id) === st.npc), home = arc().district; return st.in || (st.type !== 'talk' || has(home) ? home : ORDER.find(has)); };
-const names = L => L.map(id => SPEAKERS[id][0]).join(' and ');
 function objective() {
-  const F = G.fight, st = step(); if (F) { const left = F.list.filter(e => !e.dead).length + F.pending; return { head: F.title, text: F.kind === 'boss' ? `Defeat ${F.name}` : F.wait > 0 || !left ? 'It is over' : `${F.goal}, ${left} left`, note: F.st?.with ? `With ${names(F.st.with)}` : '' }; }
-  if (!st) return { head: ENDING_DATA[S.flags.ending]?.title || 'The story is over', text: 'Take bounties, call back old bosses from the journal, or finish your deck', note: 'Every district is open' }; const home = stepHome(st), A = arc(), part = `Part ${S.step + 1} of ${A.steps.length}${st.with ? `, with ${names(st.with)}` : ''}`;
+  const F = G.fight, st = step(); if (F) { const left = F.list.filter(e => !e.dead).length + F.pending; return { head: F.title, text: F.kind === 'boss' ? `Defeat ${F.name}` : F.wait > 0 || !left ? 'It is over' : `${F.goal}, ${left} left`, note: 'Solo' }; }
+  if (!st) return { head: ENDING_DATA[S.flags.ending]?.title || 'The story is over', text: 'Take bounties, call back old bosses from the journal, or finish your deck', note: 'Every district is open' }; const home = stepHome(st), A = arc(), part = `Part ${S.step + 1} of ${A.steps.length}`;
   if (G.district === home) { const n = st.type === 'talk' && G.npcs.find(n => n.who === st.npc); return { head: A.quest, text: st.text, note: part, at: n ? [n.pos.x, n.pos.z] : st.type === 'warp' ? placeOf(gateToward(st.to)?.id, st.at) : st.type === 'slay' ? st.at : arenaC() }; }
   const g = gateToward(home); return { head: A.quest, text: st.text, note: `Travel to ${DISTRICT_DATA[home].name}`, at: g && placeOf(g.id, g.at) };
 }
@@ -157,10 +172,10 @@ async function startSlay(s) {
   const st = s.st, key = `${S.arc}.${S.step}`; G.stage = null; const F = G.fight = { kind: 'slay', title: arc().quest, goal: st.fight, st, list: s.list, pending: 0, wait: 0, ring: null }; for (const e of F.list) { e.home = null; e.awake = false; }
   if (st.say && S.said !== key) { if (!await converse(st.say, F.list[0])) return; S.said = key; } for (const e of F.list) wake(e); sfx('bossAura', null, .4);
 }
-/* who the camera looks at after a fight: a friend if one is there */
-const listener = () => { const p = G.player, a = G.allies[0], f = fwd(p.yaw); return a && dist2D(a.pos, p.pos) > .8 ? a : { pos: v3(p.pos.x + f.x * 1.8, 0, p.pos.z + f.z * 1.8) }; };
+/* who the camera looks at after a fight: Renji, unless a friend is there for the ending */
+const listener = () => { const p = G.player, a = G.allies[0], f = fwd(p.yaw); return a && dist2D(a.pos, p.pos) > .8 ? a : { alone: true, pos: v3(p.pos.x + f.x * 1.8, 0, p.pos.z + f.z * 1.8) }; };
 const finishStep = async st => { if (st.flag) { S.flags[st.flag] = 1; syncNpcs(); } if (st.after && !await converse(st.after, listener())) return; advance(); };
-function startHunt() { const F = beginFight({ kind: 'hunt', title: G.D.hunt.title, goal: 'Collect the bounty' }); spawnSet(pick(G.D.hunt.pools)); sfx('bossAura', null, .4); return F; }
+function startHunt() { const F = beginFight({ kind: 'hunt', title: G.D.hunt.title, goal: 'Collect the bounty' }); syncParty(); spawnSet(pick(G.D.hunt.pools)); sfx('bossAura', null, .4); return F; }
 function stepFight(dt) {
   const F = G.fight, p = G.player; if (p.dead) return; if (!F) {
     const st = step(); if (!st || G.district !== stepHome(st)) return; if (st.type === 'choice') { const c = arenaC(); if (Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z) < G.D.arena.r - 2) lastChoice(st); return; } if (st.type === 'boss') { const c = arenaC(); if (Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z) < G.D.arena.r - 2) startBoss(st.enemy, st); return; } if (st.type !== 'slay') return;
@@ -171,7 +186,7 @@ function stepFight(dt) {
   if (F.pending || !F.list.length || F.list.some(e => !e.dead)) return;
   if (F.kind === 'slay') { F.wait = 1.5; F.next = () => { endFight(); finishStep(F.st); }; }
   else if (F.kind === 'boss') { F.wait = 2.6; F.next = () => { endFight(); G.skyWant = null; if (F.st) finishStep(F.st); else { toast(`${F.name} falls again`); syncParty(); save(); } }; }
-  else { const y = 120 + S.lvl * 25; S.yen += y; F.wait = .4; F.next = () => { endFight(); toast(`Bounty paid, ¥${y}`); save(); }; }
+  else { const y = 120 + S.lvl * 25; S.yen += y; F.wait = .4; F.next = () => { endFight(); toast(`Bounty paid, ¥${y}`); syncParty(); save(); }; }
 }
 /* the last decision: two slabs, then the ending it leads to */
 let choosing = false;
@@ -189,12 +204,12 @@ function credits(E) {
 }
 /* call a fallen boss back, from the journal */
 async function rematch(i) { const a = STORY_ARC_DATA[i], id = a.steps.find(s => s.type === 'boss').enemy; closePanel(); if (G.district !== a.district) await enterDistrict(a.district); if (step()?.type === 'boss' && G.district === arc().district) return; clearCombat(); clearStage(); endFight(); clearRoam(); await toArena(); startBoss(id, null); }
-/* friends walk with you exactly when the quest says so */
-function syncParty() { const want = step()?.with || []; for (const id of G.allies.map(a => a.id)) if (!want.includes(id) && !G.debugAlly?.[id]) dropAlly(id); for (const id of want) addAlly(id); }
+/* every quest is played alone. Allies exist only for the ending's farewell and the debug menu */
+function syncParty() { for (const id of G.allies.map(a => a.id)) if (!G.debugAlly?.[id]) dropAlly(id); }
 /* boss entrance: 3.5 seconds, cannot be skipped */
 async function startBoss(id, st) {
-  if (G.bossBusy) return; G.bossBusy = true; const D = ENEMY_DATA[id], c = arenaC(), p = G.player, F = beginFight({ kind: 'boss', title: st ? st.text : 'Rematch', name: D.name, st }); F.pending = 1; for (const a of [...G.allies]) if (!G.debugAlly?.[a.id]) dropAlly(a.id);
-  const [bx, bz] = placeOf('boss', G.D.bossSpot), e = await spawnEnemy(id, bx, bz, { quiet: true }); G.bossBusy = false; if (!e || G.fight !== F) return; F.pending = 0; F.list = [e]; e.intro = true; e.alliesAt = st?.alliesAt || .5; e.partners = st?.allies || ['riku', 'akane']; G.introE = e; G.introT = 0; G.mode = 'intro'; G.input = {}; p.act = null; p.ch.stop(); if (dist2D(p.pos, e.pos) < 7) { const y = Math.atan2(c[0] - bx, c[1] - bz); p.pos.set(bx + Math.sin(y) * 9, 0, bz + Math.cos(y) * 9); } p.yaw = faceTo(p, e.pos); e.yaw = faceTo(e, p.pos); p.sync(); e.sync(); e.ch.play('aura'); G.skyWant = D.phase?.sky || null; H.cut.classList.add('on'); sfx('bossAura');
+  if (G.bossBusy) return; G.bossBusy = true; const D = ENEMY_DATA[id], c = arenaC(), p = G.player, F = beginFight({ kind: 'boss', title: st ? st.text : 'Rematch', name: D.name, st }); F.pending = 1; syncParty();
+  const [bx, bz] = placeOf('boss', G.D.bossSpot), e = await spawnEnemy(id, bx, bz, { quiet: true }); G.bossBusy = false; if (!e || G.fight !== F) return; F.pending = 0; F.list = [e]; e.intro = true; G.introE = e; G.introT = 0; G.mode = 'intro'; G.input = {}; p.act = null; p.ch.stop(); if (dist2D(p.pos, e.pos) < 7) { const y = Math.atan2(c[0] - bx, c[1] - bz); p.pos.set(bx + Math.sin(y) * 9, 0, bz + Math.cos(y) * 9); } p.yaw = faceTo(p, e.pos); e.yaw = faceTo(e, p.pos); p.sync(); e.sync(); e.ch.play('aura'); G.skyWant = D.phase?.sky || null; H.cut.classList.add('on'); sfx('bossAura');
 }
 const INTRO = 3.5;
 function stepIntro(dt) {
@@ -203,7 +218,6 @@ function stepIntro(dt) {
   const k = t < 1.35 ? smooth(0, 1.35, t) : 1, d = t < 1.35 ? lerp(3.4, 2.3, k) : lerp(4.6, 5.1, (t - 1.35) / 2.15), s = t < 1.35 ? .7 : -1.1; camera.position.set(e.pos.x + f.x * d + f.z * s, t < 1.35 ? lerp(.35, 1.1, k) : .55, e.pos.z + f.z * d - f.x * s); camera.lookAt(e.pos.x, t < 1.35 ? lerp(.4, 1.72, k) : 1.45, e.pos.z); camera.rotateZ((t < 1.35 ? -4 : 7) * DEG + rand(-.01, .01) * G.shake); setFov(t < 1.35 ? 34 : 50);
   if (t >= INTRO) { e.intro = false; e.ch.stop(); G.boss = e; e.cool = .8; G.mode = 'play'; G.introE = null; H.cut.classList.remove('on'); G.skyWant = null; CAM.yaw = e.yaw; CAM.pitch = .22; CAM.snap = true; G.lock = e; G.combatT = 5; }
 }
-G.onBossPhase = b => { if (b.joined || b.hp > b.max * b.alliesAt) return; b.joined = true; for (const a of b.partners || []) addAlly(a); if (b.partners?.length) toast(`${names(b.partners)} join the fight`); };
 function playerDown() { const p = G.player; if (p.dead) return; p.dead = true; endAct(p, true); p.dashing = 0; p.st = 0; p.modes = {}; p.ch.play('dead'); sfx('slam'); G.timeScale = .25; G.tsT = .9; G.lock = null; impactFrame(1); G.downT = 2.6; toast('You go down'); }
 async function getUp() { const p = G.player, line = pick(['Akane drags you out by the collar', 'Riku carried you. He will never let you forget it']); G.debugAlly = null; refreshStats(true); await enterDistrict(G.district); p.hp = p.max; p.sp = maxSP(); toast(line); }
 
@@ -244,10 +258,10 @@ async function boot() {
   await Promise.race([Promise.all(['900 40px Satoshi', '700 20px Satoshi', '500 16px Satoshi'].map(f => document.fonts.load(f, '刀A'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
   let old = null; try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (j?.v === 1) old = j; } catch { /* unreadable save: start fresh */ }
   say('Loading district…'); await showDistrict('kurosawa'); say('Loading characters…'); await loadProps(); const p = await makePlayer(), [x, z, yaw] = placeOf('spawn', G.D.spawn); p.place(x, z, yaw || 0); await fillNpcs(); syncGate(); say('Drawing cards…'); await PAPER.load(); $('#title').prepend(...el2(PAPER.ring())); prewarm();
-  const timer = new THREE.Timer(); timer.connect(document); renderer.setAnimationLoop(() => { timer.update(); if (window.VEIL.hold) return; if (G.mode === 'play') GFX.frame(timer.getDelta()); try { tick(clamp(timer.getDelta(), 0, .05)); composer.render(); } catch (e) { fail(e); } });
+  const timer = new THREE.Timer(); timer.connect(document); renderer.setAnimationLoop(() => { timer.update(); if (window.VEIL.hold) return; if (G.mode === 'play') GFX.frame(timer.getDelta()); try { tick(clamp(timer.getDelta(), 0, .05)); drawFrame(); } catch (e) { fail(e); } });
   const start = fn => { AudioSys.start(); show(H.title, false); fn(); }; say('New game'); go.disabled = false; go.classList.toggle('lt', !old); go.onclick = () => start(() => { S = freshSave(); refreshStats(true); equipVisual(); save(); CUT.play(); }); H.skip.onclick = () => CUT.skip();
   if (old) { const b = $('#bCont'); show(b, true); b.onclick = () => start(() => { S = Object.assign(freshSave(), upgradeSave(old)); refreshStats(true); equipVisual(); if (S.flags.opened) enterDistrict(S.district); else CUT.play(); }); } window.READY = 1;
 }
 /* console handle for tuning and automated playtests */
-window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: () => composer.render(), startAct, castSkill, setMode, hurt, gainItem, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
+window.VEIL = { G, GFX, STORY_ARC_DATA, DISTRICT_DATA, walkable, objective, step, ASSET, INTERIM, loadCharacter, propFiles, refreshPerks, equipVisual, toggleDebug, get S() { return S; }, CAM, CUT, DLG, UI, FX, tick, render: drawFrame, composer, startAct, castSkill, setMode, hurt, gainItem, gainXP, enterDistrict, startBoss, startHunt, advance, addAlly, spawnEnemy, slotsOf, openPanel, closePanel, SKILL_DATA, ENEMY_DATA, WEAPON_DATA, POOL, renderer, camera, scene };
 boot().catch(fail);

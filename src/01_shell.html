@@ -240,7 +240,6 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);fo
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}#hud.off{opacity:0}#hud.off button{pointer-events:none}
 #obj{--face:var(--bone);--back:var(--ink);color:var(--ink)}#boss .nm h3{font-size:inherit}
-#hint{position:absolute;left:1.9rem;top:13.2rem;display:grid;grid-template-columns:auto 1fr;gap:.34rem .6rem;align-items:center;font-weight:700;font-size:.95rem;padding:.7rem 1.7rem .8rem 0;isolation:isolate}#hint::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -1.9rem;background:var(--ink);opacity:.82;clip-path:polygon(0 0,100% 0,calc(100% - 1rem) 100%,0 100%)}#hint kbd{justify-self:end}
 #modes{display:grid;gap:.35rem;margin:0 0 .7rem .2rem;width:15rem}#modes div{position:relative;padding:.2rem .8rem .34rem;font-weight:900;background:var(--ink);clip-path:var(--slant);font-size:1.02rem}#modes div i{position:absolute;left:0;bottom:0;height:.2rem;width:100%;transform-origin:0 0;background:var(--flare)}
 #wep svg{width:7rem;height:2.1rem}#lv div{position:relative}#lv span{display:block}
 .slot.ready .im{animation:rdy .3s cubic-bezier(.16,1,.3,1)}@keyframes rdy{from{transform:translateY(-.7rem)}}
@@ -254,7 +253,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 #toast div{--back:var(--crimson)}body.scene #toast{top:1rem}
 #hurt{position:absolute;inset:0;opacity:0}#hurt svg{width:100%;height:100%}
 /* a new card: lands at the side, never stops the fight */
-#reveal{position:fixed;right:2.4rem;top:12.4rem;pointer-events:none;z-index:4}body.scene #reveal{visibility:hidden}body.scene #reveal *{animation-play-state:paused}
+#reveal{position:fixed;right:2.4rem;top:14.4rem;pointer-events:none;z-index:4}body.scene #reveal{visibility:hidden}body.scene #reveal *{animation-play-state:paused}
 #reveal .pz{display:grid;justify-items:end;animation:prize 3.1s both}#reveal .pz.q{animation-duration:2s}#reveal .card{--w:9.6rem;animation:flip .55s .08s cubic-bezier(.3,.9,.2,1) both}#reveal .card .bk{display:block;background:var(--ink)}
 #reveal .rb{margin:.55rem -2.4rem 0 0;padding:.4rem 2.6rem .55rem 2rem;text-align:right;z-index:2;--face:var(--crimson);--back:var(--ink);--cut:polygon(1.2rem 0,100% 0,100% 100%,0 100%);font-weight:900;font-size:1.35rem;letter-spacing:-.03em;line-height:1.1}#reveal .rb small{display:block;font-size:.92rem;font-weight:700;letter-spacing:0}
 @keyframes flip{from{transform:rotateY(-92deg) rotate(-7deg)}}@keyframes prize{0%{transform:translateX(120%)}9%,88%{transform:none}100%{transform:translateX(120%)}}
@@ -288,13 +287,13 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 
 }
 @media (max-width:980px){
-  #hint{display:none}.chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
+  .chrow{grid-template-columns:1fr}.chslab{min-height:11rem}
   #boss{width:min(27rem,34vw)}#obj{width:17rem}#vit{width:20rem}
 }
 @media (max-width:760px){
   #hud{padding:0}#obj{left:.8rem;top:.8rem;width:min(16rem,60vw)}#obj p{font-size:1.1rem}#purse{right:.8rem;top:.8rem;display:grid;gap:0;justify-items:end;font-size:.88rem;padding:.3rem .6rem .35rem 1.1rem}#menus{right:.8rem;top:6.6rem}
   #vit{left:.8rem;right:.8rem;bottom:10.6rem;width:auto}#pals{margin-bottom:.5rem}#dock{left:.8rem;right:.8rem;bottom:.9rem;gap:.5rem}#wepwrap{width:5.4rem;height:5.2rem;padding:.6rem .4rem}#wepwrap svg{width:4.4rem}#slots{flex:1;gap:.35rem}.slot{flex:1;width:auto;min-width:0}.slot .im,.slot .bk,.slot .cd{height:5.2rem}.slot .c{font-size:max(11px,.8rem)}
-  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}
+  #chain{width:100%;bottom:calc(100% + .8rem)}#boss{top:14.6rem;width:calc(100vw - 1.6rem)}#boss .nm{font-size:1.2rem}#prompt{bottom:20.5rem}#skillname{bottom:23rem;font-size:1.7rem}#toast{top:27%;width:92vw}#reveal{top:38%}
   #dlg .bu{left:1rem;bottom:11rem;height:15rem}#dlg.me .bu{right:1rem}#dlg .strip,#dlg.me .strip{left:0;right:0;min-height:10.4rem;padding:1.7rem 1.4rem 2.6rem;--cut:polygon(0 4%,100% 0,100% 97%,0 100%);bottom:1rem}#dlg .strip p{font-size:1.2rem}#dlg .who,#dlg.me .who{left:1rem}#dlg .nx{right:1.4rem;bottom:.8rem}
   #title h1{font-size:19vw}#title .go{flex-wrap:wrap}#title .ring{opacity:.22}
 }
@@ -311,9 +310,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
   <div id="way" class="hide"><i></i><span></span></div>
   <div id="lock" class="hide"><svg viewBox="0 0 48 48"><g fill="#eadfc9" stroke="#0e0c0f" stroke-width="1.5"><path d="M24 0l5 11h-10zM24 48l5-11h-10zM0 24l11-5v10zM48 24l-11-5v10z"/></g></svg></div>
   <div id="obj" class="slab"><em></em><p></p><small></small><div class="ticks"></div></div>
-  <div id="hint" class="hide"></div>
   <div id="purse" class="slab"></div>
-  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button></nav>
+  <nav id="menus"><button class="slab" data-open="I">Gear<kbd>I</kbd></button><button class="slab" data-open="K">Skill tree<kbd>K</kbd></button><button class="slab" data-open="J">Journal<kbd>J</kbd></button><button class="slab" data-open="pause">Menu<kbd>Esc</kbd></button></nav>
   <div id="vit"><div id="modes"></div><div id="pals"></div>
     <div id="life" class="slab"><div id="lv"><svg viewBox="0 0 100 100"><path fill="#b08a45" d="M50 0L100 50 50 100 0 50Z"/><path fill="#eadfc9" d="M50 6L94 50 50 94 6 50Z"/><path fill="none" stroke="#0e0c0f" stroke-width="1.5" d="M50 12L88 50 50 88 12 50Z"/></svg><div><small>Level</small><span>1</span></div></div>
       <div class="n"><b></b><span></span><em></em></div><div class="bar" id="hp"><b></b><i></i></div><div class="bar" id="sp"><i></i></div>
